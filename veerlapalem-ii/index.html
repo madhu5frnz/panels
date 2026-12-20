@@ -1,11 +1,1112 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Veerlapalem-II LIS panels explained (coming soon)</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veerlapalem-II HT, LT and Emergency panels explained</title>
+<meta name="claude:search" content="A beginner's illustrated guide to the single line diagrams (SLDs) of the Veerlapalem-II lift irrigation pump house: the 11 kV HT panel, the 415 V LT panel and the Emergency panel with DG, AMF, battery charger and 110 V DC board. Water-pipe comparisons, every symbol explained, clickable panels, animated current flow for normal start-up and faults, and a relay lab where each protection relay (50/51, 50N/51N, 87B, 87T, 27/59, 99 MPR, 86/95/80) can be made to operate step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head>
-<body><main>
-<p><a href="../">&larr; All LIS guides</a></p>
-<h1>Veerlapalem-II LIS panels explained</h1>
-<p class="lede">This guide is not written yet. The HT, LT and emergency panel SLDs for Veerlapalem-II are awaited. Once they arrive, this page will get the same step-by-step explanation, current-flow animation and relay-trip simulator as the DBC and BW guides.</p>
-<p>Meanwhile, the <a href="../dbc/">DBC guide</a> covers the same kind of panels and is a good place to start.</p>
-</main></body></html>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#e9eaec);--mute:light-dark(#5b6168,#a3a9b0);
+--line:light-dark(#d9dcdf,#2c3036);--panel:light-dark(#f4f5f6,#1b1e22);
+--hv:light-dark(#7b1fa2,#ce93d8);--mv:light-dark(#d32f2f,#ff7b72);--lv:light-dark(#1565c0,#64b5f6);
+--ct:light-dark(#2e7d32,#81c784);--pt:light-dark(#e65100,#ffb74d);--il:light-dark(#c2185b,#f48fb1);
+--dg:light-dark(#b8860b,#f2c14e);--off:light-dark(#b9bec4,#4a5058);
+--flt:light-dark(#ef6c00,#ffb300);--dc:light-dark(#6d4c41,#c8a99a);--dgbg:light-dark(#fbf6e6,#221d10);--mvbg:light-dark(#fdecec,#2a1717);--lvbg:light-dark(#e8f1fc,#14202e);--hvbg:light-dark(#f5e9f8,#241a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+h2{font-size:clamp(26px,3.6vw,38px);max-width:26ch}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{background:var(--mvbg);padding:40px 0 32px}
+.lead{font-size:19px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+svg{display:block;max-width:100%;height:auto;fill:currentColor}
+svg text{font-family:inherit}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;white-space:nowrap;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+nav a:hover,nav a:focus-visible{background:var(--mv);color:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.g21{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+@media(max-width:820px){.grid2,.grid2.g21{grid-template-columns:minmax(0,1fr)}}
+.analog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:24px;background:var(--line);border:1px solid var(--line)}
+.analog div{background:var(--bg);padding:14px 16px}
+.analog b{display:block;font-size:15px}
+.analog span{font-size:14.5px;color:var(--mute)}
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.sym{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.sym svg{width:72px;height:72px}
+.sym b{display:block}
+.sym p{font-size:14.5px;margin:2px 0 0}
+.sym i{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:4px}
+.board{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel)}
+.board svg .hit{cursor:pointer}
+.board svg .hit:focus{outline:none}
+.board svg .hit:focus-visible .sel,.board svg .hit.on .sel{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.info{border-left:4px solid var(--mv);padding:6px 0 6px 18px;min-height:220px}
+.info.lv{border-color:var(--lv)}
+.info h3{margin-bottom:.3em}
+.info dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
+.info dt{color:var(--mute)}
+.info dd{margin:0}
+.msg{font-size:15px;min-height:1.6em;margin:10px 0 0;font-weight:500}
+.msg.bad{color:var(--il)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pt);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:20px 0;counter-reset:s}
+.steps div{padding:14px 16px 14px 16px;border-top:4px solid var(--ct);background:var(--panel);margin-right:2px;margin-bottom:2px}
+.steps div:nth-child(3){border-color:var(--il)}.steps div:nth-child(4),.steps div:nth-child(5){border-color:var(--mv)}
+.steps b{display:block;font-size:15.5px}
+.steps span{font-size:14.5px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.code{font-weight:700;white-space:nowrap;width:6em}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:var(--panel);margin-left:6px}
+.cond td,.cond th{text-align:center}
+.cond td:first-child,.cond th:first-child{text-align:left}
+.cond tr.cur td{background:var(--lvbg);font-weight:700}
+.on1{color:var(--ct);font-weight:700}.off1{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0}
+.chips span{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.chips i{display:inline-block;width:28px;height:5px;border-radius:2px}
+.note{background:var(--panel);border-left:4px solid var(--dg);padding:14px 18px;margin:18px 0;max-width:80ch}
+.note p:last-child{margin:0}
+ol.plain,ul.plain{padding-left:1.2em;max-width:72ch}
+ol.plain li,ul.plain li{margin-bottom:.5em}
+.big{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1;color:var(--mv)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.nums div{border-top:2px solid var(--ink);padding-top:10px}
+.nums p{font-size:14.5px;margin:6px 0 0}
+.gloss{columns:2 300px;column-gap:36px}
+.gloss p{break-inside:avoid;font-size:15px;margin-bottom:.7em}
+.wide{overflow-x:auto}@media(max-width:700px){.wide>svg{min-width:780px}.wide::after{content:"Swipe sideways to see the whole diagram";display:block;font-size:13px;color:var(--mute);position:sticky;left:0}}
+.simgrid{display:grid;gap:14px;margin-top:14px}.simside{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 28px;align-items:start;min-height:200px}.simside>*{grid-column:1}.simside .btns,.simside .keyrow,.simside>.small{grid-column:2}.simside .btns{grid-row:1/3;margin-top:0}
+@media(max-width:800px){.simside{grid-template-columns:minmax(0,1fr)}.simside>*,.simside .btns,.simside .keyrow,.simside>.small{grid-column:1;grid-row:auto}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}.tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepno{font-size:14px;color:var(--mute);margin:0 0 4px}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 6px}.keyrow span{display:inline-flex;align-items:center;gap:6px}.keyrow i{display:inline-block;width:22px;height:5px;border-radius:2px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:3px;margin-top:10px}
+.chain div{padding:12px 14px;background:var(--panel);border-top:5px solid var(--off);transition:background .3s,border-color .3s}
+.chain div b{display:block}.chain div span{font-size:14px;color:var(--mute)}
+.chain div.go{border-color:var(--mv);background:var(--mvbg)}.chain div.x{border-color:var(--il);background:var(--panel);outline:2px dashed var(--il);outline-offset:-2px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.readout div{border-top:2px solid var(--ink);padding-top:6px}.readout span{display:block;font-size:13.5px;color:var(--mute)}.readout b{font-size:18px;line-height:1.2}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--mv)}
+label.lab{display:block;margin-top:12px;font-size:15px}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;margin:10px 0;min-height:44px;font-size:15px}.chk input{width:22px;height:22px}
+.octrack{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}.octrack i{display:block;height:100%;width:0;background:var(--mv)}
+.tlr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:14px 0;font-size:14px}
+.tlb{position:relative;height:24px;background:var(--panel);border-radius:4px;border:1px solid var(--line)}
+.tlb i{position:absolute;left:0;top:0;bottom:0;background:var(--off);opacity:.6;border-radius:4px}.tlb i.hit{background:var(--mv);opacity:1}
+.tlb b{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}.tlr em{font-style:normal;color:var(--mute)}
+.log{font-size:14.5px;padding-left:1.4em;margin:12px 0 0;min-height:1.5em}.log li{margin-bottom:4px}
+.info.dg{border-color:var(--dg)}.labpanel{margin-top:14px}
+button:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:no-preference){.fflow{stroke-dasharray:12 6;animation:fl .35s linear infinite}.spin{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.pulse{animation:pu 1s ease-in-out infinite}@keyframes pu{50%{opacity:.3}}}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.info dl{grid-template-columns:minmax(0,1fr)}.info dt{margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a href="../" style="position:fixed;top:10px;right:10px;z-index:9999;font:500 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:#17191c;color:#fff;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">← All LIS guides</a>
+
+<header class="hero">
+<div class="wrap">
+<h1>From the grid to the pumps: the Veerlapalem-II HT, LT and Emergency panels, from scratch</h1>
+<p class="lead">Power arrives from the EB at 33 kV, is stepped down to 11 kV and shared out by the <b style="color:var(--mv)">HT panel</b> to the three 400 kW pump motors. A small slice is stepped down again to 415 V, and the <b style="color:var(--lv)">LT panel</b> shares that out to the EOPD drives and the Emergency panel. The <b style="color:var(--dg)">Emergency panel</b> keeps lighting, the crane, drainage pumps and the 110 V DC battery going, with a 160 kVA DG as backup. Nearly every drawing on this page can be clicked, and the current-flow and relay sections play step by step.</p>
+
+<figure style="margin:20px 0 0">
+<div class="wide"><svg viewBox="0 0 1000 350" role="img" aria-label="Power flow: 33 kV EB supply, two 33/11 kV 2500 kVA power transformers, 11 kV HT panel feeding three 400 kW motors, two 250 kVA auxiliary transformers to the 415 V LT panel, which feeds the emergency panel and the EOPD drives; a 160 kVA DG backs up the emergency panel.">
+<g font-size="14">
+<rect x="10" y="38" width="130" height="74" rx="4" fill="var(--hvbg)" stroke="var(--hv)" stroke-width="2"/>
+<text x="75" y="68" text-anchor="middle" font-weight="700" fill="var(--hv)">EB supply</text>
+<text x="75" y="88" text-anchor="middle" fill="var(--hv)">33 kV, TGSPDCL</text>
+<line class="flow" x1="140" y1="75" x2="198" y2="75" stroke="var(--hv)" stroke-width="5"/>
+<circle cx="220" cy="75" r="22" fill="none" stroke="var(--hv)" stroke-width="3"/>
+<circle cx="250" cy="75" r="22" fill="none" stroke="var(--mv)" stroke-width="3"/>
+<text x="235" y="126" text-anchor="middle" font-weight="700">2 power transformers</text>
+<text x="235" y="144" text-anchor="middle" fill="var(--mute)">33 → 11 kV, 2500 kVA each</text>
+<line class="flow" x1="272" y1="75" x2="338" y2="75" stroke="var(--mv)" stroke-width="5"/>
+<rect x="340" y="28" width="250" height="100" rx="4" fill="var(--mvbg)" stroke="var(--mv)" stroke-width="2.5"/>
+<line x1="355" y1="96" x2="575" y2="96" stroke="var(--mv)" stroke-width="6"/>
+<text x="465" y="58" text-anchor="middle" font-weight="700" font-size="20" fill="var(--mv)">HT panel · 11 kV</text>
+<text x="465" y="80" text-anchor="middle">11 panels in a row, one busbar</text>
+<text x="465" y="118" text-anchor="middle" fill="var(--mute)" font-size="13">busbar</text>
+<path class="flow" d="M590,75 H650 V36 H727 M650,75 H727 M650,75 V114 H727" fill="none" stroke="var(--mv)" stroke-width="5"/>
+<circle cx="746" cy="36" r="18" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/><text x="746" y="42" text-anchor="middle" font-weight="700" font-size="16">M</text>
+<circle cx="746" cy="75" r="18" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/><text x="746" y="81" text-anchor="middle" font-weight="700" font-size="16">M</text>
+<circle cx="746" cy="114" r="18" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/><text x="746" y="120" text-anchor="middle" font-weight="700" font-size="16">M</text>
+<text x="776" y="58" font-weight="700">Pump motors M-1, M-2, M-3</text><text x="776" y="78" fill="var(--mute)">11 kV, 400 kW each,</text><text x="776" y="96" fill="var(--mute)">FCMA soft starters</text>
+<text x="776" y="150" fill="var(--mute)" font-size="13">+ 140 kVAR capacitor on each motor,</text>
+<text x="776" y="168" fill="var(--mute)" font-size="13">85 kVAR on the bus</text>
+<line class="flow" x1="465" y1="128" x2="465" y2="168" stroke="var(--mv)" stroke-width="4"/>
+<circle cx="465" cy="184" r="16" fill="none" stroke="var(--mv)" stroke-width="3"/>
+<circle cx="465" cy="206" r="16" fill="none" stroke="var(--lv)" stroke-width="3"/>
+<text x="494" y="190" font-weight="700">2 auxiliary transformers</text>
+<text x="494" y="208" fill="var(--mute)">11 kV → 415 V, 250 kVA, dry type</text>
+<line class="flow" x1="465" y1="222" x2="465" y2="252" stroke="var(--lv)" stroke-width="4"/>
+<rect x="340" y="252" width="250" height="84" rx="4" fill="var(--lvbg)" stroke="var(--lv)" stroke-width="2.5"/>
+<text x="465" y="282" text-anchor="middle" font-weight="700" font-size="20" fill="var(--lv)">LT panel · 415 V</text>
+<text x="465" y="304" text-anchor="middle">one busbar, two incomers</text>
+<text x="465" y="324" text-anchor="middle" fill="var(--mute)" font-size="13">only one incomer closed at a time</text>
+<line class="flow" x1="590" y1="294" x2="672" y2="294" stroke="var(--lv)" stroke-width="4"/>
+<rect x="672" y="252" width="318" height="84" rx="4" fill="var(--bg)" stroke="var(--lv)" stroke-width="1.5"/>
+<text x="688" y="280" font-weight="700">Station loads</text>
+<text x="688" y="300" fill="var(--mute)">EOPD-1, 2, 3 drives (reversing starters),</text>
+<text x="688" y="318" fill="var(--mute)">spare feeders</text>
+<line class="flow" x1="340" y1="294" x2="262" y2="294" stroke="var(--lv)" stroke-width="4"/>
+<rect x="10" y="252" width="252" height="84" rx="4" fill="var(--bg)" stroke="var(--dg)" stroke-width="2"/>
+<text x="24" y="280" font-weight="700">Emergency panel</text>
+<text x="24" y="300" fill="var(--mute)">lighting, EOT crane, drainage pumps,</text>
+<text x="24" y="318" fill="var(--mute)">battery charger (110 V DC)</text>
+<rect x="40" y="168" width="190" height="50" rx="4" fill="var(--bg)" stroke="var(--dg)" stroke-width="2"/>
+<text x="135" y="190" text-anchor="middle" font-weight="700" fill="var(--dg)">DG set 160 kVA</text>
+<text x="135" y="208" text-anchor="middle" fill="var(--mute)" font-size="13">backup if mains fails</text>
+<line x1="135" y1="218" x2="135" y2="252" stroke="var(--dg)" stroke-width="4" stroke-dasharray="5 4"/>
+</g>
+</svg></div>
+<figcaption class="small mute" style="margin-top:8px">The whole Veerlapalem-II pump house on one page. Colours match the colour A1 sheets: purple 33 kV, red 11 kV, blue 415 V.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#basics">Basics</a><a href="#sld">What an SLD is</a><a href="#symbols">Symbols</a><a href="#flow">Current flow</a><a href="#ht">HT panel</a><a href="#feeder">Inside a feeder</a><a href="#lab">Relay lab</a><a href="#relays">Relay numbers</a><a href="#lt">LT panel</a><a href="#emergency">Emergency panel</a><a href="#drawing">Reading the A1 sheet</a><a href="#advisor">Advisor conditions</a><a href="#glossary">Glossary</a>
+</nav>
+
+<main>
+<section id="basics"><div class="wrap">
+<h2>Think of electricity as water in a pipe network</h2>
+<p>You already know lift irrigation hydraulics, so use that. Every electrical idea on these drawings has a water twin. Keep this table in mind and the rest of the page reads easily.</p>
+<div class="analog">
+<div><b>Voltage (kV, V)</b><span>Pressure head. 11 kV is "high pressure" for big machines; 415 V is "low pressure" for ordinary equipment.</span></div>
+<div><b>Current (A)</b><span>Discharge. How much is flowing through a conductor right now.</span></div>
+<div><b>Power (kW, MVA)</b><span>The work done, like head × discharge. 400 kW is one pump motor.</span></div>
+<div><b>Transformer</b><span>A pressure reducing station. 33 kV in, 11 kV out. It changes voltage, not power.</span></div>
+<div><b>Busbar</b><span>The common header pipe. One fat aluminium bar every panel taps into.</span></div>
+<div><b>Circuit breaker</b><span>A valve that shuts itself in a fraction of a second when something is wrong.</span></div>
+<div><b>CT (current transformer)</b><span>A flow meter clamped on the pipe. It sends a small copy of the current to meters and relays.</span></div>
+<div><b>Relay</b><span>The watchman. Reads the CT and PT, decides "this is a fault", and tells the breaker to trip.</span></div>
+</div>
+<div class="nums">
+<div><span class="big">HT</span><p><b>High tension</b>: here 11 kV. Used for the three pump motors because at high voltage the current, and so the cable size, stays small.</p></div>
+<div><span class="big" style="color:var(--lv)">LT</span><p><b>Low tension</b>: here 415 V (three-phase) and 230 V (one phase). Everything else in the building.</p></div>
+<div><span class="big" style="color:var(--ink)">≈ 26 A</span><p>What one 400 kW motor draws at 11 kV. The same motor at 415 V would need about 700 A and cables 25 times fatter, which is why these pumps are HT.</p></div>
+</div>
+</div></section>
+
+<section id="sld"><div class="wrap grid2">
+<div>
+<h2>An SLD draws three wires as one line</h2>
+<p>Real power circuits have three phase conductors, called R, Y and B (red, yellow, blue). Drawing all three everywhere would triple the clutter, so a <b>single line diagram</b> draws one line that stands for all three. The SLD shows <b>what is connected to what</b>, with ratings. It does not show where things physically sit (that is the general arrangement drawing) or every control wire (that is the schematic).</p>
+<p>Read an SLD like a river: start at the supply at the top, follow the line down through the switches into the busbar, then down each branch to its load.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 480 230" role="img" aria-label="Three phase conductors R, Y and B each with a breaker on the left are equal to one line with one breaker on the right.">
+<g font-size="14" stroke-width="3">
+<line x1="40" y1="20" x2="40" y2="210" stroke="#d32f2f"/><line x1="80" y1="20" x2="80" y2="210" stroke="#e0a800"/><line x1="120" y1="20" x2="120" y2="210" stroke="#1565c0"/>
+<rect x="30" y="95" width="20" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><rect x="70" y="95" width="20" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><rect x="110" y="95" width="20" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="40" y="226" text-anchor="middle" stroke="none" fill="currentColor">R</text><text x="80" y="226" text-anchor="middle" stroke="none" fill="currentColor">Y</text><text x="120" y="226" text-anchor="middle" stroke="none" fill="currentColor">B</text>
+<text x="80" y="14" text-anchor="middle" stroke="none" fill="var(--mute)">what is really there</text>
+<text x="215" y="120" text-anchor="middle" stroke="none" fill="currentColor" font-size="30">=</text>
+<line x1="350" y1="20" x2="350" y2="210" stroke="var(--mv)" stroke-width="4"/>
+<line x1="338" y1="60" x2="362" y2="48" stroke="currentColor" stroke-width="2"/><line x1="338" y1="68" x2="362" y2="56" stroke="currentColor" stroke-width="2"/><line x1="338" y1="76" x2="362" y2="64" stroke="currentColor" stroke-width="2"/>
+<rect x="337" y="95" width="26" height="30" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="374" y="66" stroke="none" fill="var(--mute)">3 phases</text>
+<text x="374" y="114" stroke="none" fill="currentColor">breaker</text>
+<text x="350" y="14" text-anchor="middle" stroke="none" fill="var(--mute)">how the SLD draws it</text>
+</g>
+</svg>
+</figure>
+</div></section>
+
+<section id="symbols"><div class="wrap">
+<h2>The symbols, one by one</h2>
+<p>These are the shapes you will meet on the Veerlapalem-II HT, LT and Emergency sheets. The water comparison is in grey under each.</p>
+<div class="syms" id="syms"></div>
+</div></section>
+
+<section id="flow" style="background:var(--panel)"><div class="wrap">
+<h2>Watch the current flow, one step at a time</h2>
+<p>This is the whole Veerlapalem-II station on one drawing: grid, HT panel, LT panel, Emergency panel, DG and battery. Pick a story, then press <b>Next</b>. Live conductors glow in their voltage colour with moving dashes showing the direction of flow. Dead conductors turn grey. A fault shows as a yellow flash, and the <b style="color:var(--flt)">orange path</b> is the fault current.</p>
+<div class="scroll tabs" role="tablist" aria-label="Stories" id="simtabs"></div>
+<div class="simgrid"><div class="simside">
+<p class="stepno" id="simno"></p>
+<h3 id="simt"></h3>
+<p id="simd"></p>
+<div class="btns"><button type="button" id="simprev">Previous</button><button type="button" id="simnext">Next</button><button type="button" id="simplay">Play all</button></div>
+<div class="keyrow small mute"><span><i style="background:var(--hv)"></i>33 kV</span><span><i style="background:var(--mv)"></i>11 kV</span><span><i style="background:var(--lv)"></i>415 V</span><span><i style="background:var(--dg)"></i>DG</span><span><i style="background:var(--dc)"></i>110 V DC</span><span><i style="background:var(--flt)"></i>fault current</span></div>
+<p class="small mute">Breakers: filled square is closed, hollow is open, red outline with "TRIP" means a relay opened it.</p>
+</div>
+<div class="board"><div class="wide"><svg id="simsvg" viewBox="0 0 1100 660" role="img" aria-label="Animated single line diagram of the whole station showing which parts are live for the chosen story and step."></svg></div></div>
+</div>
+</div></section>
+
+<section id="ht" style="background:var(--mvbg)"><div class="wrap">
+<h2>The HT panel: eleven cubicles on one 11 kV busbar</h2>
+<p>The HT panel ("11 kV indoor switchgear") is a row of eleven steel cubicles standing side by side, named F1 to F11 from left to right, exactly as on the drawing. A single aluminium busbar (1000 A, 40 kA for 1 s, 100 × 10 mm) runs through all of them. Two cubicles bring power <b>in</b> (the incomers F5 and F6), nine send it <b>out</b>. <b>Click any cubicle</b> to read what it does. Click an incomer's breaker to open or close it.</p>
+<div class="grid2 g21">
+<div class="board"><div class="wide"><svg id="htsvg" viewBox="0 0 1000 430" role="img" aria-label="Interactive HT panel: two incomers F5 and F6 from the top feed an 11 kV busbar; nine outgoing feeders F1 to F4 and F7 to F11 go down to capacitors, auxiliary transformers, three motors and spares."></svg></div>
+<p id="htmsg" class="msg" aria-live="polite"></p>
+<div class="btns"><button id="b1" type="button">Close or open I/C-1 breaker</button><button id="b2" type="button">Close or open I/C-2 breaker</button></div>
+</div>
+<div class="info" id="htinfo" aria-live="polite"></div>
+</div>
+<div class="note"><p><b>Why only one incomer at a time?</b> Note 15 on the HT drawing says the two incomers are "energised individually for power redundancy only, not for any kind of paralleling". Two 2500 kVA transformers in parallel would double the fault current the switchgear must break, and a small difference in their voltages would make current circulate between them. So an electrical and mechanical interlock (the dashed line between F5 and F6 on the drawing) lets only one incomer VCB be closed. The other is a standby. Try closing both above.</p></div>
+</div></section>
+
+<section id="feeder"><div class="wrap">
+<h2>Inside one feeder: follow the line from busbar to load</h2>
+<div class="grid2">
+<figure style="margin:0">
+<svg viewBox="0 0 520 470" role="img" aria-label="One HT motor feeder from top to bottom: busbar, vacuum circuit breaker with lamps, PT for voltage, CT with three cores to meter, relay and spare, bus differential CT, cable, soft starter and motor. Relay output goes to master trip relay 86 and back to the breaker trip coil.">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--il)"/></marker></defs>
+<g font-size="14">
+<line x1="40" y1="30" x2="480" y2="30" stroke="var(--mv)" stroke-width="8"/>
+<text x="480" y="20" text-anchor="end" fill="var(--mv)" font-weight="700">11 kV busbar</text>
+<line x1="150" y1="30" x2="150" y2="420" stroke="var(--mv)" stroke-width="4"/>
+<rect x="132" y="70" width="36" height="44" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+<text x="150" y="98" text-anchor="middle" font-size="12" font-weight="700">VCB</text>
+<text x="128" y="88" text-anchor="end" font-weight="700">1  Breaker</text>
+<text x="128" y="106" text-anchor="end" fill="var(--mute)" font-size="13">630 A, 40 kA</text>
+<circle cx="150" cy="150" r="5" fill="var(--mv)"/>
+<line x1="150" y1="150" x2="90" y2="150" stroke="var(--pt)" stroke-width="2"/>
+<circle cx="78" cy="150" r="11" fill="none" stroke="var(--pt)" stroke-width="2"/><circle cx="78" cy="164" r="11" fill="none" stroke="var(--pt)" stroke-width="2"/>
+<text x="62" y="192" text-anchor="middle" font-weight="700">2  PT</text>
+<text x="62" y="208" text-anchor="middle" fill="var(--mute)" font-size="13">voltage copy</text>
+<g fill="none" stroke="var(--ct)" stroke-width="2.5"><ellipse cx="150" cy="230" rx="14" ry="6"/><ellipse cx="150" cy="246" rx="14" ry="6"/><ellipse cx="150" cy="262" rx="14" ry="6"/></g>
+<text x="128" y="244" text-anchor="end" font-weight="700">3  CT, 3 cores</text>
+<text x="128" y="262" text-anchor="end" fill="var(--mute)" font-size="13">50/5 A</text>
+<line x1="164" y1="230" x2="290" y2="230" stroke="var(--ct)" stroke-width="1.5"/>
+<line x1="164" y1="246" x2="290" y2="246" stroke="var(--ct)" stroke-width="1.5"/>
+<line x1="164" y1="262" x2="290" y2="262" stroke="var(--ct)" stroke-width="1.5"/>
+<line x1="90" y1="158" x2="300" y2="158" stroke="var(--pt)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="300" y1="158" x2="300" y2="208" stroke="var(--pt)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="290" y="208" width="190" height="64" rx="3" fill="var(--bg)" stroke="var(--line)"/>
+<text x="300" y="226" font-size="13"><tspan font-weight="700">core 1</tspan> → meters (A, V, kW, pf)</text>
+<text x="300" y="244" font-size="13"><tspan font-weight="700">core 2</tspan> → relay 99 (MPR)</text>
+<text x="300" y="262" font-size="13"><tspan font-weight="700">core 3</tspan> → spare</text>
+<rect x="330" y="96" width="130" height="40" rx="3" fill="var(--bg)" stroke="var(--il)" stroke-width="2"/>
+<text x="395" y="121" text-anchor="middle" font-weight="700" fill="var(--il)">86 master trip</text>
+<path d="M395,208 V140" fill="none" stroke="var(--il)" stroke-width="2" marker-end="url(#ar2)"/>
+<path d="M330,116 H175" fill="none" stroke="var(--il)" stroke-width="2" marker-end="url(#ar2)"/>
+<text x="250" y="110" text-anchor="middle" fill="var(--il)" font-size="12">trip coil, 110 V DC</text>
+<text x="404" y="180" fill="var(--il)" font-size="12">"fault!"</text>
+<ellipse cx="150" cy="306" rx="14" ry="6" fill="none" stroke="var(--ct)" stroke-width="2.5"/>
+<line x1="164" y1="306" x2="290" y2="306" stroke="var(--ct)" stroke-width="1.5"/>
+<text x="296" y="311" font-size="13">150/5 A PS → 87B bus differential</text>
+<text x="128" y="311" text-anchor="end" font-weight="700">4  Separate CT</text>
+<g stroke="var(--mv)" stroke-width="2"><line x1="140" y1="336" x2="160" y2="344"/><line x1="140" y1="344" x2="160" y2="352"/></g>
+<text x="128" y="350" text-anchor="end" font-weight="700">5  Cable</text>
+<text x="128" y="366" text-anchor="end" fill="var(--mute)" font-size="13">11 kV Al XLPE</text>
+<rect x="134" y="374" width="32" height="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+<text x="176" y="389" font-size="13">FCMA soft starter</text>
+<circle cx="150" cy="430" r="24" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/>
+<text x="150" y="436" text-anchor="middle" font-weight="700" font-size="18">M</text>
+<text x="186" y="436" font-weight="700">6  Motor 400 kW</text>
+</g>
+</svg>
+<figcaption class="small mute">Motor feeder F4 (M-1), simplified. Numbers follow the order you meet things walking down the line. The 140 kVAR capacitor branch on this feeder is left out here; it is described in step 6.</figcaption>
+</figure>
+<div>
+<ol class="plain">
+<li><b>Breaker (VCB).</b> A vacuum circuit breaker mounted on a wheeled truck. It can be racked to <i>service</i> (connected), <i>test</i> (control wiring only, for trial operations) or <i>isolated</i>. Lamps on the door show ON, OFF, AUTO TRIP, SPRING CHARGED, TEST and SERVICE. It closes and trips with 110 V DC from the battery, so it still trips when AC is gone. The spring that closes it is wound by a small 110 V DC motor.</li>
+<li><b>PT (potential transformer).</b> Steps 11 kV down to 110 V so meters and relays can read voltage safely.</li>
+<li><b>CT with several cores.</b> "50/5 A" means 50 A in the main conductor makes 5 A in the secondary. Each <b>core</b> is a separate winding with its own job: class 0.5 cores are precise for metering; 5P10 cores stay within 5 % up to 10 times rated current, which is what relays need during a fault; PS cores are special-class for differential protection.</li>
+<li><b>A separate CT for 87B.</b> Every Veerlapalem-II cubicle has its own extra 150/5 A, class PS CT whose only job is the bus differential relay (explained below). A separate CT instead of one more core is what the Advisor asked for.</li>
+<li><b>Cable</b> to the load. Its size is written beside the line, for example "1R × 3C × 70 sq mm" means 1 run of 3-core 70 sq mm cable.</li>
+<li><b>Load.</b> Here the 400 kW pump motor, started gently by the FCMA soft starter. Two more CTs (50/5 A, class PS) sit at the motor end and feed the 99 relay for motor differential (87M). A 140 kVAR capacitor bank also hangs off this feeder through an 11 kV, 400 A vacuum contactor and 20 A HRC fuses, with its own 51 and 64 relay, to improve the motor's power factor.</li>
+</ol>
+</div>
+</div>
+<h3 style="margin-top:28px">How a fault trips the breaker</h3>
+<div class="steps">
+<div><b>CT / PT sense</b><span>Current jumps or voltage falls.</span></div>
+<div><b>Relay decides</b><span>For example 51 sees overcurrent for too long.</span></div>
+<div><b>86 master trip</b><span>Latches the trip and blocks re-closing until someone resets it.</span></div>
+<div><b>Trip coil</b><span>110 V DC from the battery energises the coil.</span></div>
+<div><b>VCB opens</b><span>In about 3 to 5 cycles (60 to 100 ms). AUTO TRIP lamp lights.</span></div>
+</div>
+<p class="small mute">Relays 95-1 and 95-2 watch the two trip coils all the time, so a broken trip wire is found before a fault, not during one. Relay 80 raises an alarm if the DC supply fails.</p>
+</div></section>
+
+<section id="lab"><div class="wrap">
+<h2>Relay lab: make each relay operate yourself</h2>
+<p>A relay never touches the 11 kV conductor. It only looks at the small copies of current (from CTs) and voltage (from PTs), compares them with its <b>setting</b>, and when the setting is crossed for long enough it closes a contact. That contact starts the trip chain you saw above. Each tab below lets you push one relay over its setting and watch it act.</p>
+<div class="note"><p>The settings used here (pick-up values, curve, delays) are typical teaching values so the behaviour is realistic. Veerlapalem-II's real settings will come from the approved relay setting chart, not from this page.</p></div>
+<div class="scroll tabs" role="tablist" aria-label="Relays" id="labtabs"></div>
+<div id="labpanel" class="labpanel" role="tabpanel"></div>
+<h3 style="margin-top:28px">The trip chain for this tab</h3>
+<div class="chain" id="chain"></div>
+<p class="msg" id="chainmsg" aria-live="polite"></p>
+</div></section>
+
+<section id="relays"><div class="wrap">
+<h2>Relay numbers are a standard code</h2>
+<p>The circles with numbers in them (50, 51, 87…) are ANSI device numbers, used worldwide. Once you know the dozen on these sheets, the protection reads like a sentence. "N" after a number means the earth (neutral) version of it.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Code</th><th>Name</th><th>What it watches for, in plain words</th><th>Where on Veerlapalem-II</th></tr></thead>
+<tbody id="relaybody"></tbody>
+</table></div>
+</div></section>
+
+<section id="lt" style="background:var(--lvbg)"><div class="wrap">
+<h2>The LT panel: one busbar, two incomers, only one closed</h2>
+<p>The LT panel (the "station auxiliary board") is fed by the two 250 kVA auxiliary transformers hanging off HT feeders F2 and F9. Unlike DBC, it has a <b>single busbar</b> and <b>no bus coupler</b>. Both incomers, F5 and F6, are 630 A air circuit breakers (ACBs) on the same bus, so an electrical and mechanical interlock lets only one of them be closed at a time. Normally I/C-1 runs and I/C-2 waits as the standby. <b>Click a feeder</b> to read about it, and use the two buttons to try the changeover.</p>
+<div class="grid2 g21">
+<div class="board"><div class="wide"><svg id="ltsvg" viewBox="0 0 1000 430" role="img" aria-label="Interactive LT panel: incomers F5 and F6 feed one 415 V busbar through interlocked ACBs; feeders F1 to F4 on the left and F7 to F10 on the right."></svg></div>
+<p id="ltmsg" class="msg" aria-live="polite"></p>
+<div class="btns"><button id="l1" type="button">I/C-1 ACB (F5)</button><button id="l2" type="button">I/C-2 ACB (F6)</button></div>
+</div>
+<div class="info lv" id="ltinfo" aria-live="polite"></div>
+</div>
+<h3 style="margin-top:24px">The allowed conditions (note 8 on the LT drawing)</h3>
+<div class="scroll"><table class="cond"><thead><tr><th>Condition</th><th>Incomer 1</th><th>Incomer 2</th><th>Meaning</th></tr></thead><tbody id="condbody"></tbody></table></div>
+<p class="small mute" style="margin-top:10px">Both incomers closed together is never allowed: it would put the two auxiliary transformers in parallel. The interlock blocks the second ACB from closing.</p>
+<div class="note"><p><b>Watch the bus rating.</b> The approved sheet draws the LT busbar as 400 A, 25 kA, 50 × 10 mm aluminium, but each incomer ACB is 630 A and one 250 kVA transformer gives about 348 A at full load. The Advisor asked for the bus to be rated 630 A (condition A2 on the LT sheet), so check the bus size on the panel as supplied.</p></div>
+</div></section>
+
+<section id="emergency" style="background:var(--dgbg)"><div class="wrap">
+<h2>The Emergency panel: two sources, never together</h2>
+<p>The Emergency panel (sheet 03/03, "emergency board") keeps the essentials running in a blackout. It has <b>two incomers</b>: normal supply from LT panel feeder F1, and a <b>160 kVA, 415 V DG set</b> through an <b>AMF panel</b> (automatic mains failure). Each incomer has a <b>250 A 4-pole MCCB</b> followed by a <b>250 A power contactor</b>. The contactors are electrically interlocked (note 6), so mains and DG can never be connected together. The busbar is 250 A, 25 kA, 50 × 6 mm aluminium.</p>
+<p><b>Click any feeder</b> to read about it. Then press <b>Mains fails</b> and watch the AMF do its job by itself.</p>
+<div class="grid2 g21">
+<div class="board"><div class="wide"><svg id="emsvg" viewBox="0 0 1000 470" role="img" aria-label="Interactive emergency panel: mains incomer from LT F1 and DG incomer via AMF, each with MCCB and contactor, feed a 415 V bus with 18 outgoing feeders."></svg></div>
+<div class="btns"><button type="button" id="emfail">Mains fails</button><button type="button" id="emback" disabled>Mains returns</button></div>
+<ol class="log" id="emlog" aria-live="polite"></ol>
+</div>
+<div class="info dg" id="eminfo" aria-live="polite"></div>
+</div>
+
+<h3 style="margin-top:36px">A DOL starter panel, the way a drainage pump is started</h3>
+<div class="grid2">
+<figure style="margin:0">
+<svg viewBox="-150 0 610 400" role="img" aria-label="DOL starter panel: MCCB, power contactor, overload relay, then cable through a junction box to the pump motor with a power factor capacitor. Start and stop push buttons work the contactor coil.">
+<g font-size="14">
+<line x1="120" y1="10" x2="120" y2="350" stroke="var(--lv)" stroke-width="4"/>
+<text x="130" y="24" fill="var(--lv)" font-weight="700">from emergency bus, MCCB 32 A</text>
+<rect x="104" y="50" width="32" height="34" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="120" y="72" text-anchor="middle" font-size="11" font-weight="700">MCCB</text>
+<text x="96" y="72" text-anchor="end">isolate + short circuit</text>
+<g stroke="currentColor" stroke-width="2.5"><line x1="104" y1="120" x2="136" y2="120"/><line x1="104" y1="130" x2="136" y2="130"/></g>
+<text x="96" y="130" text-anchor="end">power contactor</text>
+<text x="96" y="148" text-anchor="end" class="mute" font-size="12" fill="var(--mute)">16 A (5 kW) / 25 A (10 kW)</text>
+<rect x="112" y="170" width="16" height="30" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="96" y="190" text-anchor="end">OLR overload relay</text>
+<line x1="120" y1="230" x2="250" y2="230" stroke="var(--lv)" stroke-width="2.5"/>
+<line x1="250" y1="230" x2="250" y2="300" stroke="var(--lv)" stroke-width="2.5"/>
+<g stroke="currentColor" stroke-width="2.5"><line x1="236" y1="300" x2="264" y2="300"/><line x1="236" y1="310" x2="264" y2="310"/></g>
+<text x="274" y="310">2 or 5 kVAR capacitor</text>
+<rect x="96" y="262" width="48" height="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="120" y="277" text-anchor="middle" font-size="11">J-box</text>
+<circle cx="120" cy="372" r="22" fill="var(--bg)" stroke="var(--lv)" stroke-width="3"/><text x="120" y="378" text-anchor="middle" font-weight="700" font-size="17">M</text>
+<text x="152" y="370" font-weight="700">drainage 5 kW</text><text x="152" y="388" fill="var(--mute)">or dewatering 10 kW</text>
+<rect x="300" y="80" width="150" height="120" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+<circle cx="330" cy="114" r="12" fill="var(--ct)"/><text x="350" y="119">PB4 start</text>
+<circle cx="330" cy="150" r="12" fill="var(--mv)"/><text x="350" y="155">PB3 stop</text>
+<text x="314" y="186" font-size="12" fill="var(--mute)">L/R selector: local / remote</text>
+<path d="M300,125 H140" stroke="var(--il)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+<text x="220" y="118" text-anchor="middle" font-size="12" fill="var(--il)">coil</text>
+</g>
+</svg>
+</figure>
+<div>
+<ol class="plain">
+<li><b>Start:</b> pressing PB4 energises the contactor coil. The contactor closes and the motor starts directly on line (full voltage, about 6 to 7 times its running current for a few seconds).</li>
+<li><b>Hold-in:</b> an auxiliary contact of the contactor keeps the coil energised after you release the button.</li>
+<li><b>Overload:</b> if the motor draws too much for too long (choked impeller, low voltage), the OLR heats up and opens the coil circuit. The contactor drops and the motor stops.</li>
+<li><b>Short circuit:</b> a cable or winding fault is too fast for the OLR, so the MCCB's magnetic trip clears it.</li>
+<li><b>Stop:</b> PB3 breaks the coil circuit. On a mains failure the coil also drops out by itself, so the pump will not restart with a jolt when DG power arrives; it must be started again.</li>
+</ol>
+</div>
+</div>
+
+<h3 style="margin-top:36px">The 110 V DC system: the station's "never off" supply</h3>
+<div class="grid2">
+<figure style="margin:0">
+<svg viewBox="0 0 520 410" role="img" aria-label="DC system: emergency panel feeder through 40 A isolator to the float cum boost battery charger, then DC bus with two 100 A MCCBs to the 110 V 200 Ah battery of 55 cells and to the DCDB, which feeds HT panel, LT panel, two soft starters, SCADA and PLC through 10 A MCBs.">
+<g font-size="14">
+<line x1="60" y1="10" x2="60" y2="88" stroke="var(--lv)" stroke-width="4"/>
+<text x="72" y="24" fill="var(--lv)" font-weight="700">415 V AC from emergency panel</text>
+<text x="72" y="44" fill="var(--mute)" font-size="13">MCCB 125 A, then 40 A isolator</text>
+<rect x="30" y="88" width="60" height="44" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><path d="M38,124 L82,96" stroke="currentColor" stroke-width="1.5"/><text x="46" y="106" font-size="12">~</text><text x="70" y="126" font-size="12">=</text>
+<text x="100" y="108" font-weight="700">FCBC battery charger</text><text x="100" y="126" fill="var(--mute)" font-size="13">float cum boost: AC → 110 V DC</text>
+<line x1="60" y1="132" x2="60" y2="170" stroke="var(--dc)" stroke-width="4"/>
+<line x1="20" y1="170" x2="500" y2="170" stroke="var(--dc)" stroke-width="6"/>
+<text x="500" y="160" text-anchor="end" fill="var(--dc)" font-weight="700">110 V DC bus</text>
+<line x1="90" y1="170" x2="90" y2="250" stroke="var(--dc)" stroke-width="3"/>
+<rect x="78" y="190" width="24" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor" stroke-width="2.5"><line x1="70" y1="256" x2="110" y2="256"/><line x1="80" y1="264" x2="100" y2="264"/><line x1="70" y1="272" x2="110" y2="272"/><line x1="80" y1="280" x2="100" y2="280"/></g>
+<text x="120" y="262" font-weight="700">Battery bank</text><text x="120" y="280" fill="var(--mute)" font-size="13">110 V, 200 Ah, 55 cells × 2 V</text>
+<text x="120" y="206" fill="var(--mute)" font-size="12">MCCB 2P 100 A</text>
+<line x1="380" y1="170" x2="380" y2="220" stroke="var(--dc)" stroke-width="3"/>
+<rect x="368" y="186" width="24" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<rect x="330" y="220" width="100" height="30" fill="var(--bg)" stroke="var(--dc)" stroke-width="2"/><text x="380" y="240" text-anchor="middle" font-weight="700">DCDB</text>
+<g stroke="var(--dc)" stroke-width="2"><line x1="290" y1="250" x2="290" y2="300"/><line x1="330" y1="250" x2="330" y2="300"/><line x1="370" y1="250" x2="370" y2="300"/><line x1="410" y1="250" x2="410" y2="300"/><line x1="450" y1="250" x2="450" y2="300"/><line x1="490" y1="250" x2="490" y2="300"/><line x1="290" y1="250" x2="490" y2="250"/></g>
+<g font-size="11.5" font-weight="700"><text transform="translate(294,306) rotate(70)">HT panel</text><text transform="translate(334,306) rotate(70)">LT panel</text><text transform="translate(374,306) rotate(70)">Soft starters ×2</text><text transform="translate(414,306) rotate(70)">SCADA ×2</text><text transform="translate(454,306) rotate(70)">PLC</text><text transform="translate(494,306) rotate(70)">Spares ×3</text></g>
+<text x="20" y="330" fill="var(--mute)" font-size="13">10 A, 2-pole MCB on every DCDB outgoing</text>
+</g>
+</svg>
+</figure>
+<div>
+<p>Every HT breaker closes and trips with <b>110 V DC</b> (closing coil, tripping coil and spring-charge motor), and every relay is powered by it. If DC came from the same AC supply that fails during a fault, the breakers could not trip at the moment they are needed most. So DC comes from a <b>battery</b>, which the charger keeps full.</p>
+<ul class="plain">
+<li><b>Normal:</b> the charger supplies the DC load and "floats" the battery at full charge.</li>
+<li><b>AC fails:</b> the battery carries the DC load alone. Breakers can still trip and close, relays still work, SCADA and PLC stay on.</li>
+<li><b>AC returns:</b> the charger "boosts" the battery back to full, then returns to float.</li>
+<li><b>Watch it:</b> relay 80 in every HT panel raises the "DC fail" alarm and buzzer if DC is lost. Treat that alarm as urgent: without DC, a fault would not be cleared by that breaker.</li>
+<li><b>Check on site:</b> the DCDB has 10 A feeders for only two 400 kW soft starters, but there are three motors. Ask where soft starter-3 takes its 110 V DC from.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="drawing"><div class="wrap">
+<h2>Reading the colour A1 sheets</h2>
+<p>The three colour site copies (Veerlapalem-II LIS HT, LT and Emergency Panel SLD, colour A1) are redrawn from the approved R3 drawing IE/J070/V/SLD/25-26, sheets 01/03 to 03/03, dated 29.07.2026. Only colour, tables and site checklists were added; the signed drawing governs. This is the colour code:</p>
+<div class="chips">
+<span><i style="background:var(--hv)"></i>33 kV supply from EB</span>
+<span><i style="background:var(--mv)"></i>11 kV power and bus</span>
+<span><i style="background:var(--lv)"></i>415 V power and bus</span>
+<span><i style="background:var(--ct)"></i>CT secondary, protection</span>
+<span><i style="background:var(--pt)"></i>PT secondary, voltage</span>
+<span><i style="background:var(--dg)"></i>DG / AMF source</span>
+<span><i style="background:var(--dc)"></i>110 V DC</span>
+<span><i style="background:var(--il);height:3px;border-top:2px dashed var(--il);background:none"></i>Interlock</span>
+</div>
+<h3>Where things are on the sheet</h3>
+<ul class="plain">
+<li><b>Top left:</b> the colour code, then the orange-headed box of Advisor (LIS) conditions and a box of site operation points taken from the drawing notes.</li>
+<li><b>Top centre:</b> the supply arrives (on HT the two 33/11 kV transformers, on LT the two auxiliary transformers). Follow each incomer down through its PT, CT cores, relays and breaker to the thick horizontal busbar.</li>
+<li><b>Middle band:</b> each vertical line hanging from the bus is one cubicle, labelled F1, F2… just above the bus, with its breaker, lamps, CT cores, meters and relay circles stacked under it.</li>
+<li><b>Bottom of each line:</b> a coloured tag box naming the feeder (incomer, motor, aux transformer, capacitor, spare).</li>
+<li><b>Top right:</b> the feeder schedule table, a one-line summary of every cubicle. It is the quickest way to check a rating.</li>
+<li><b>Bottom strip:</b> indication lamps, legend, relay codes, symbols and the numbered notes. Read the notes; they carry rules such as "no paralleling". <b>Bottom right:</b> site verification checklist and the title block.</li>
+<li><b>Grid letters A–I across and numbers 1–6 up the side</b> let you say "look at E4" on the phone, like a map.</li>
+</ul>
+<h3>How to read a rating label</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Written on drawing</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td><b>11kV, 1000A, 40kA/1s VCB</b></td><td>Vacuum breaker for 11 kV, carries 1000 A all day, can survive and break a 40,000 A fault for 1 second.</td></tr>
+<tr><td><b>CT1-CT3: 150/5-5A</b></td><td>Three CTs (one per phase), 150 A primary, two or more 5 A secondaries.</td></tr>
+<tr><td><b>Core-2: CL 5P10, 5VA</b></td><td>Protection class core, 5 % error up to 10 × rated current, can drive 5 VA of relay burden.</td></tr>
+<tr><td><b>Core-1: CL PS, 5VA</b></td><td>Special class for differential relays (87B, 87T, 87M), where both ends must match closely.</td></tr>
+<tr><td><b>11kV/√3 / 110V/√3</b></td><td>PT ratio, phase to earth: 6,350 V becomes 63.5 V.</td></tr>
+<tr><td><b>A 0-50A-100A</b></td><td>Ammeter scale: reads to 50 A normally, compressed scale up to 100 A for overloads and starting.</td></tr>
+<tr><td><b>1R x 3C x 150 sq.mm</b></td><td>1 run of 3-core, 150 sq mm cable.</td></tr>
+<tr><td><b>MCCB, 4P, 250A</b></td><td>Moulded case breaker, 4 poles (3 phases + neutral), 250 A.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="advisor"><div class="wrap">
+<h2>What the Advisor (LIS) asked to change, in plain words</h2>
+<p>The SLDs were approved by the Advisor (LIS) on 23.10.2026 with conditions. The list below is as written in the yellow box of each colour sheet; the colour sheets still draw the diagram exactly as R3, so the changes have to be checked on the panels as supplied.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Applies to</th><th>Condition</th><th>Why, in plain words</th></tr></thead>
+<tbody>
+<tr><td>HT, LT, Emergency</td><td>Fuses for the bus phase indication lamps</td><td>So a shorted lamp or its wiring cannot become a fault on the busbar.</td></tr>
+<tr><td>HT, LT, Emergency</td><td>Individual CTs for all feeders instead of separate cores of one CT</td><td>One failed CT then takes out only one function, not metering and protection together.</td></tr>
+<tr><td>HT</td><td>Remove the bus CT (there is no bus coupler in this panel)</td><td>Bus differential compares every current going in with every current going out. A CT on the bus itself adds nothing. The colour sheet still shows a 150/5 A bus CT to 87B, as R3 does.</td></tr>
+<tr><td>HT</td><td>Wire all incomer and feeder CTs to 87B</td><td>So the 87B zone covers the whole busbar with no gap.</td></tr>
+<tr><td>LT</td><td>Bus rated 630 A instead of 400 A, bar size to suit</td><td>So the bus is as strong as the 630 A incomer ACBs.</td></tr>
+<tr><td>LT</td><td>Two 100 A spare feeders (F9, F10) for a 415 V capacitor bank, one as its spare</td><td>Power factor correction on the LT side.</td></tr>
+<tr><td>Emergency</td><td>No comments</td><td>Cleared as drawn.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Points to check on site</h3>
+<ul class="plain">
+<li><b>Bus CT on HT:</b> still drawn on the sheet; the Advisor asked for it to be removed.</li>
+<li><b>LT bus rating:</b> 400 A on the sheet against 630 A incomers; 630 A asked for.</li>
+<li><b>Relay 94 on the LT incomers</b> is not defined in the drawing's relay table. Ask the panel maker what it does.</li>
+<li><b>DC for soft starter-3:</b> the DCDB lists soft starter-1 and -2 only, for three motors.</li>
+<li><b>MPR functions 40 (field failure) and 64R (rotor earth fault)</b> are listed in the 99 relay on the drawing, though no excitation panel is drawn for these motors. Confirm with the relay maker whether they apply.</li>
+<li><b>Pump tags:</b> on the Emergency sheet both the drainage and the dewatering pumps are tagged M-1 and M-2. Site tags such as DR-M1, DR-M2, DW-M1, DW-M2 avoid mix-ups.</li>
+<li><b>Title blocks</b> of all three approved sheets read "Over all single line diagram HT panel" and "Veerlapalem LIS"; the sheets are the HT, LT and Emergency panels of Veerlapalem-II LIS.</li>
+</ul>
+</div></section>
+
+<section id="glossary"><div class="wrap">
+<h2>Glossary</h2>
+<div class="gloss">
+<p><b>ACB</b> Air circuit breaker. Big LT breaker (630 A here) for the two LT incomers.</p>
+<p><b>VCB</b> Vacuum circuit breaker. HT breaker; the arc is put out inside a vacuum bottle.</p>
+<p><b>MCCB / MCB</b> Moulded case / miniature circuit breaker. Smaller LT breakers with built-in thermal and short-circuit trips.</p>
+<p><b>VC</b> Vacuum contactor. Switches a capacitor bank often; the HRC fuses below it clear faults.</p>
+<p><b>HRC fuse</b> High rupturing capacity fuse. Melts on a heavy fault.</p>
+<p><b>RDOL</b> Reversing direct-on-line starter. Runs a motor forward or backward, as the EOPD drives need (PB1 forward, PB2 reverse, PB3 stop).</p>
+<p><b>AMF</b> Automatic mains failure panel. Starts the DG and changes over when mains fails.</p>
+<p><b>MPR</b> Motor protection relay (99). One numerical relay doing many motor protections.</p>
+<p><b>MFM</b> Multi-function meter. Digital meter showing A, V, kW, kWh, pf, kVA, kVAR; talks to SCADA over RS485.</p>
+<p><b>TVM / ASS / VSS</b> Tri-vector meter (energy) / ammeter selector switch / voltmeter selector switch.</p>
+<p><b>kVAR, capacitor bank</b> Reactive power. The 140 kVAR bank on each motor and the 85 kVAR bus bank improve power factor so the grid supplies less wasted current.</p>
+<p><b>FCMA soft starter</b> Starts an 11 kV motor gently by raising its voltage step by step, so the starting current and the voltage dip are smaller.</p>
+<p><b>Annunciator</b> Window panel that lights and buzzes to say which alarm or trip happened.</p>
+<p><b>REF (64N)</b> Restricted earth fault. A sensitive earth-fault relay for the transformer winding and the cable up to the incomer.</p>
+<p><b>kA / 1 sec</b> Short-circuit withstand: the fault current the equipment survives for that time.</p>
+<p><b>Incomer / outgoing</b> Cubicle that brings power to the bus / cubicle that sends it out to a load.</p>
+<p><b>SCADA / PLC / UPS</b> Remote monitoring system / programmable controller / uninterruptible supply for them.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Source: colour A1 site copies of the Veerlapalem-II LIS HT SLD (sheet 01/03), LT SLD (02/03) and Emergency panel SLD (03/03), drawing IE/J070/V/SLD/25-26 R3 dt 29.07.2026, with the Advisor (LIS) conditions of 23.10.2026 as listed on those sheets; checked against the scanned approved Emergency panel sheet. Simplified for learning; the signed drawing governs. Relay settings shown are teaching values.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* ---------- symbols ---------- */
+const S=(b)=>`<svg viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke-width="2.5">${b}</g></svg>`;
+const syms=[
+['Busbar',S('<line x1="6" y1="36" x2="66" y2="36" stroke="var(--mv)" stroke-width="7"/>'),'Thick horizontal line. The common conductor every cubicle connects to.','The header pipe.'],
+['Transformer',S('<circle cx="36" cy="26" r="14" stroke="var(--hv)"/><circle cx="36" cy="46" r="14" stroke="var(--mv)"/>'),'Two overlapping circles. Changes voltage: 33 → 11 kV, or 11 kV → 415 V.','A pressure reducing station.'],
+['Circuit breaker (VCB, ACB)',S('<line x1="36" y1="4" x2="36" y2="20" stroke="var(--mv)"/><rect x="24" y="20" width="24" height="32" stroke="currentColor"/><line x1="36" y1="52" x2="36" y2="68" stroke="var(--mv)"/>'),'A square on the line. Opens automatically on a fault and can be operated by hand or remotely.','A self-closing valve.'],
+['MCCB / MCB',S('<line x1="36" y1="4" x2="36" y2="24" stroke="var(--lv)"/><path d="M36,24 L48,46" stroke="currentColor"/><path d="M42,32 a8,8 0 0 1 10,4" stroke="currentColor"/><line x1="36" y1="48" x2="36" y2="68" stroke="var(--lv)"/>'),'Smaller LT breakers with their own built-in trip. Used on LT feeders.','A smaller self-closing valve.'],
+['Current transformer (CT)',S('<line x1="36" y1="4" x2="36" y2="68" stroke="var(--mv)"/><ellipse cx="36" cy="30" rx="13" ry="5" stroke="var(--ct)"/><ellipse cx="36" cy="42" rx="13" ry="5" stroke="var(--ct)"/>'),'Rings around the line. Each ring is one core feeding meters or relays.','A flow meter on the pipe.'],
+['Potential transformer (PT)',S('<line x1="10" y1="16" x2="36" y2="16" stroke="var(--mv)"/><line x1="36" y1="16" x2="36" y2="26" stroke="var(--mv)"/><circle cx="36" cy="36" r="10" stroke="var(--pt)"/><circle cx="36" cy="50" r="10" stroke="var(--pt)"/>'),'Small transformer tapped off the line. Gives meters and relays 110 V.','A pressure gauge tapping.'],
+['Motor',S('<line x1="36" y1="4" x2="36" y2="18" stroke="var(--mv)"/><circle cx="36" cy="40" r="20" stroke="var(--mv)"/><text x="36" y="47" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor" stroke="none">M</text>'),'Circle with M. On Veerlapalem-II, three 11 kV 400 kW pump motors.','The pump itself.'],
+['Capacitor',S('<line x1="36" y1="4" x2="36" y2="30" stroke="var(--mv)"/><line x1="20" y1="30" x2="52" y2="30" stroke="currentColor"/><line x1="20" y1="40" x2="52" y2="40" stroke="currentColor"/><line x1="36" y1="40" x2="36" y2="58" stroke="currentColor"/><line x1="26" y1="58" x2="46" y2="58" stroke="currentColor"/>'),'Two parallel plates. Supplies reactive power (kVAR) to improve power factor.','A surge tank that reduces wasted flow.'],
+['Earthing',S('<line x1="36" y1="8" x2="36" y2="38" stroke="currentColor"/><line x1="18" y1="38" x2="54" y2="38" stroke="currentColor"/><line x1="24" y1="46" x2="48" y2="46" stroke="currentColor"/><line x1="30" y1="54" x2="42" y2="54" stroke="currentColor"/>'),'Three shrinking lines. Connection to the earth mat for safety.','The drain to ground.'],
+['Fuse',S('<line x1="36" y1="4" x2="36" y2="68" stroke="currentColor" stroke-width="1.5"/><rect x="28" y="22" width="16" height="28" stroke="currentColor"/>'),'Small rectangle on the line. Melts and opens on a heavy fault.','A burst disc.'],
+['Relay',S('<circle cx="36" cy="36" r="18" stroke="var(--ct)"/><text x="36" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" stroke="none">51</text>'),'Circle with a number. The number says what it protects against (see relay table).','The watchman.'],
+['Interlock',S('<line x1="6" y1="36" x2="66" y2="36" stroke="var(--il)" stroke-dasharray="7 5"/>'),'Dashed pink line between two breakers. Stops them both being closed together.','Two valves that cannot both be open.']
+];
+$('syms').innerHTML=syms.map(([n,s,m,a])=>`<div class="sym">${s}<div><b>${n}</b><p>${m}</p><i>${a}</i></div></div>`).join('');
+
+/* ---------- relays ---------- */
+const relays=[
+['50 / 51','Instantaneous / time overcurrent (IDMT)','A big fault current trips at once (50); a moderate overload trips after a delay that shortens as the current rises (51).','HT incomers and all HT outgoing feeders; LT and Emergency incomers'],
+['50N / 51N','Earth fault, instant / time','Current leaking to earth.','All HT outgoing feeders; LT and Emergency incomers'],
+['64N','Restricted earth fault (REF)','A sensitive earth-fault check on the transformer winding and cable up to the incomer CT.','HT incomers'],
+['87T','Transformer differential','Compares current in and out of a power transformer; a difference means an internal fault.','HT incomers'],
+['87B','Bus differential','Adds all currents into and out of the busbar. They should sum to zero; if not, the fault is on the bus and the whole board trips.','All 11 HT cubicles, each with its own 150/5 A PS CT'],
+['87M','Motor differential','Same idea across the motor winding, using CTs at both ends.','Inside MPR, with the 50/5 A motor-end CT'],
+['27 / 59','Under / over voltage','Supply voltage too low or too high.','Every HT cubicle PT and bus PT; LT and Emergency incomers'],
+['99','Motor protection relay','One numerical relay containing 32, 40, 46, 49, 50, 51, 50N, 51N, 64R, 64S, 81H/L, 50Z and 87M, as listed on the drawing.','Motor feeders F3 (spare), F4, F7, F8'],
+['32','Under power','Motor drawing too little power, as when a pump runs dry or loses water.','Inside MPR'],
+['40','Field failure','The rotor field is lost. Listed on the drawing, but no excitation is drawn for these motors: confirm with the relay maker.','Inside MPR'],
+['46','Negative phase sequence','Unbalanced or missing phase, which overheats the rotor.','Inside MPR'],
+['49','Thermal overload','Motor running too hot for too long.','Inside MPR'],
+['64R / 64S','Rotor / stator earth fault','Insulation of the rotor or stator winding failing to earth.','Inside MPR'],
+['81H / 81L','Over / under frequency','Grid frequency out of range.','Inside MPR'],
+['50Z','Breaker failure','The breaker was told to trip but did not; trips the upstream breaker instead.','Inside MPR'],
+['51 / 64 (capacitor)','Capacitor overcurrent and earth fault','Protects each capacitor bank behind its vacuum contactor and HRC fuses.','140 kVAR banks on F4, F7, F8; 85 kVAR bus bank on F11'],
+['86','Master trip (lockout)','Receives every trip and holds the breaker open until reset by hand.','Every HT cubicle; LT incomers'],
+['95-1 / 95-2','Trip circuit supervision','Watches the trip coil wiring, healthy or broken.','Every HT cubicle; LT incomers'],
+['80','DC fail','The 110 V DC control supply is lost.','Every HT cubicle; LT incomers'],
+['23','Temperature scanner','8-channel scanner reading winding and bearing temperatures.','Motor feeders'],
+['94','Not defined on the drawing','Shown on both LT incomers but missing from the relay code table. Ask the panel maker.','LT incomers']
+];
+$('relaybody').innerHTML=relays.map(r=>`<tr><td class="code">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="mute">${r[3]}</td></tr>`).join('');
+
+/* ---------- info renderer ---------- */
+function info(el,d){el.innerHTML=`<h3>${d.t}</h3><p>${d.p}</p><dl>${d.r.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
+
+/* ---------- HT panel ---------- */
+const HT=[
+{n:1,k:'cap',lab:'Cap spare',t:'F1 · Bus capacitor spare',p:'A fully equipped spare cubicle, kept for a second bus capacitor bank or to stand in for F11.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A (metering, 5P10 protection, spare) plus a separate 150/5 A PS CT for 87B'],['Protection','50, 51, 50N, 51N, 86, 80, 95-1/95-2, 87B'],['Normally','Open (spare)']]},
+{n:2,k:'aux',lab:'Aux TF-1',t:'F2 · Auxiliary transformer-1',p:'Feeds a 250 kVA dry-type transformer that steps 11 kV down to 415 V. Its output is LT panel incomer-1 (LT F5). This is how the whole LT side normally gets power.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A (250 kVA is only about 13 A at 11 kV)'],['Cable','1R × 3C × 50 sq mm 11 kV Al XLPE'],['Protection','50, 51, 50N, 51N, 86, 80, 95-1/95-2, 87B'],['Goes to','LT panel I/C-1 (LT F5)']]},
+{n:3,k:'mot',lab:'Motor spare',t:'F3 · Motor feeder spare',p:'A complete motor cubicle with its own 99 motor protection relay, kept spare so a replacement motor can be connected without new switchgear.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A + separate 150/5 A PS for 87B'],['Protection','99 MPR, 86, 80, 23, 95-1/95-2, 87B'],['Normally','Open (spare)']]},
+{n:4,k:'mot',lab:'Motor-1',t:'F4 · Motor-1 (M-1)',p:'The first main pump: an 11 kV, 400 kW motor started gently through an FCMA soft starter. A 140 kVAR capacitor bank hangs off the same feeder to correct the motor\'s power factor.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A, 3 cores (meter, 99, spare); separate 150/5 A PS for 87B; 50/5 A PS at the motor end for 87M'],['Full load','About 26 A'],['Cable','1R × 3C × 70 sq mm to the soft starter and motor'],['Protection','99 MPR, 86, 80, 23 temperature scanner, 95-1/95-2, 87B'],['Capacitor','140 kVAR via 11 kV 400 A vacuum contactor and 20 A HRC fuses; 51 and 64 on its own 50/5 A CT; cable 1R × 3C × 16 sq mm']]},
+{n:5,k:'inc',lab:'I/C-1',t:'F5 · Incomer-1',p:'Brings 11 kV in from 33/11 kV, 2500 kVA power transformer-1. All the station load passes through it, so it has the biggest breaker and the most protection.',r:[['Breaker','11 kV, 1000 A, 40 kA VCB'],['Cable','1R × 3C × 150 sq mm 11 kV Al XLPE'],['Full load','2500 kVA ≈ 131 A at 11 kV'],['CT','150/5-5 A, five cores: metering, 50/51, 87T, 87B, spare'],['PT','11 kV/√3 / 110 V/√3, feeds meters and 27/59'],['Other relays','64N restricted earth fault, 86, 80, 95-1/95-2'],['Meters','TVM (energy), kW, kVAR, pf, ammeter'],['Interlock','Cannot close while I/C-2 is closed']]},
+{n:6,k:'inc',lab:'I/C-2',t:'F6 · Incomer-2',p:'Identical to incomer-1, from power transformer-2. It is the standby: the two are never paralleled.',r:[['Breaker','11 kV, 1000 A, 40 kA VCB'],['Cable','1R × 3C × 150 sq mm 11 kV Al XLPE'],['CT','150/5-5 A, five cores'],['Interlock','Cannot close while I/C-1 is closed']]},
+{n:7,k:'mot',lab:'Motor-2',t:'F7 · Motor-2 (M-2)',p:'The second main pump, the same as M-1: 11 kV, 400 kW, FCMA soft starter, 140 kVAR capacitor.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A, 3 cores (meter, 99, spare); separate 150/5 A PS for 87B; 50/5 A PS at the motor end for 87M'],['Full load','About 26 A'],['Cable','1R × 3C × 70 sq mm to the soft starter and motor'],['Protection','99 MPR, 86, 80, 23 temperature scanner, 95-1/95-2, 87B'],['Capacitor','140 kVAR via 11 kV 400 A vacuum contactor and 20 A HRC fuses; 51 and 64 on its own 50/5 A CT; cable 1R × 3C × 16 sq mm']]},
+{n:8,k:'mot',lab:'Motor-3',t:'F8 · Motor-3 (M-3)',p:'The third main pump, the same as M-1 and M-2.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A, 3 cores (meter, 99, spare); separate 150/5 A PS for 87B; 50/5 A PS at the motor end for 87M'],['Full load','About 26 A'],['Cable','1R × 3C × 70 sq mm to the soft starter and motor'],['Protection','99 MPR, 86, 80, 23 temperature scanner, 95-1/95-2, 87B'],['Capacitor','140 kVAR via 11 kV 400 A vacuum contactor and 20 A HRC fuses; 51 and 64 on its own 50/5 A CT; cable 1R × 3C × 16 sq mm'],['Check','The DCDB on sheet 03 has DC feeders for only two soft starters. Confirm where soft starter-3 gets its 110 V DC.']]},
+{n:9,k:'aux',lab:'Aux TF-2',t:'F9 · Auxiliary transformer-2',p:'The second 250 kVA, 11/0.415 kV dry-type transformer. Its output is LT panel incomer-2 (LT F6), the standby source for the LT side. It stays energised so the changeover is quick.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A'],['Cable','1R × 3C × 50 sq mm'],['Protection','50, 51, 50N, 51N, 86, 80, 95-1/95-2, 87B'],['Goes to','LT panel I/C-2 (LT F6)']]},
+{n:10,k:'aux',lab:'Aux spare',t:'F10 · Aux transformer spare feeder',p:'Spare cubicle for a future or replacement auxiliary transformer.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','50/5 A + 150/5 A PS for 87B'],['Normally','Open (spare)']]},
+{n:11,k:'cap',lab:'Capacitor',t:'F11 · Bus capacitor 85 kVAR',p:'A capacitor bank on the 11 kV bus to improve the power factor of the whole station. After the VCB it has a vacuum contactor (built for frequent switching) and 20 A HRC fuses.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['Then','11 kV 400 A vacuum contactor, 20 A HRC fuse unit'],['Protection','50, 51, 50N, 51N, 87B; bank 51 and 64 on its own 50/5 A CT'],['Cable','1R × 3C × 50 sq mm'],['Size','85 kVAR']]}
+];
+const BP={n:0,t:'Bus PT and busbar',p:'The busbar is 1000 A, 40 kA for 1 s, 100 × 10 mm aluminium. A PT on the bus (3 single-phase units, 11 kV/√3 / 110 V/√3) gives voltage to the 27/59 relay, the bus voltmeter, the PLC and the R-Y-B lamps that show the bus is live.',r:[['Bus rating','1000 A, 40 kA / 1 s, 11 kV'],['Bus PT','Core-1 class 0.1 metering, core-2 class 3P protection'],['Relays','27 under voltage, 59 over voltage'],['Bus CT','150/5 A to 87B is still drawn; the Advisor asked for it to be removed']]};
+let ic1=true,ic2=false,htSel=4;
+const hx=i=>52+(i-1)*89.6;
+function drawHT(){
+ const live=ic1||ic2, c=live?'var(--mv)':'var(--off)';
+ let s='';
+ s+=`<g class="hit" tabindex="0" role="button" aria-label="Bus PT and busbar" data-h="0"><rect class="sel" x="10" y="164" width="980" height="22" fill="transparent" stroke="none"/><line x1="14" y1="175" x2="986" y2="175" stroke="${c}" stroke-width="9"/><text x="14" y="160" font-size="13" fill="var(--mute)">11 kV busbar 1000 A</text></g>`;
+ HT.forEach(f=>{
+  const x=hx(f.n), on=htSel===f.n;
+  if(f.k==='inc'){
+   const cl=f.n===5?ic1:ic2, cc=cl?'var(--mv)':'var(--off)';
+   s+=`<g class="hit${on?' on':''}" tabindex="0" role="button" aria-label="${f.t}" data-h="${f.n}">
+   <rect class="sel" x="${x-40}" y="6" width="80" height="166" fill="transparent" stroke="none"/>
+   <text x="${x}" y="18" text-anchor="middle" font-size="12" fill="var(--hv)" font-weight="700">from TF-${f.n-4}</text>
+   <circle cx="${x}" cy="36" r="11" fill="none" stroke="var(--hv)" stroke-width="2.5"/><circle cx="${x}" cy="52" r="11" fill="none" stroke="var(--mv)" stroke-width="2.5"/>
+   <line x1="${x}" y1="63" x2="${x}" y2="94" stroke="var(--mv)" stroke-width="4"/>
+   <line x1="${x}" y1="126" x2="${x}" y2="175" stroke="${cc}" stroke-width="4"/>
+   <rect data-b="${f.n}" x="${x-15}" y="94" width="30" height="32" fill="${cl?'var(--mv)':'var(--bg)'}" stroke="currentColor" stroke-width="2"/>
+   <text x="${x}" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="${cl?'#fff':'currentColor'}">${cl?'ON':'OFF'}</text>
+   <text x="${x+20}" y="150" font-size="13" font-weight="700">F${f.n}</text></g>`;
+  } else {
+   const sp=/spare/i.test(f.lab), fc=(live&&!sp)?'var(--mv)':'var(--off)';
+   let load='';
+   if(f.k==='mot') load=`<circle cx="${x}" cy="350" r="19" fill="var(--bg)" stroke="${fc}" stroke-width="2.5"/><text x="${x}" y="356" text-anchor="middle" font-weight="700" font-size="16">M</text>${sp?'':`<path d="M${x},305H${x+26}V318" fill="none" stroke="${fc}" stroke-width="2"/><line x1="${x+18}" y1="318" x2="${x+34}" y2="318" stroke="currentColor" stroke-width="2"/><line x1="${x+18}" y1="324" x2="${x+34}" y2="324" stroke="currentColor" stroke-width="2"/>`}`;
+   else if(f.k==='aux') load=`<circle cx="${x}" cy="338" r="12" fill="none" stroke="${fc}" stroke-width="2.5"/><circle cx="${x}" cy="356" r="12" fill="none" stroke="${(live&&!sp)?'var(--lv)':'var(--off)'}" stroke-width="2.5"/>`;
+   else load=`<line x1="${x-14}" y1="340" x2="${x+14}" y2="340" stroke="currentColor" stroke-width="2.5"/><line x1="${x-14}" y1="350" x2="${x+14}" y2="350" stroke="currentColor" stroke-width="2.5"/><line x1="${x}" y1="350" x2="${x}" y2="364" stroke="currentColor" stroke-width="2"/>`;
+   s+=`<g class="hit${on?' on':''}" tabindex="0" role="button" aria-label="${f.t}" data-h="${f.n}">
+   <rect class="sel" x="${x-43}" y="190" width="86" height="236" fill="transparent" stroke="none"/>
+   <text x="${x}" y="206" text-anchor="middle" font-size="13" font-weight="700">F${f.n}</text>
+   <line x1="${x}" y1="175" x2="${x}" y2="${f.k==='mot'?331:f.k==='aux'?326:340}" stroke="${fc}" stroke-width="3.5" ${sp?'stroke-dasharray="6 5"':''}/>
+   <rect x="${x-13}" y="218" width="26" height="30" fill="${sp?'var(--bg)':(live?'var(--mv)':'var(--bg)')}" stroke="currentColor" stroke-width="2"/>
+   <ellipse cx="${x}" cy="266" rx="11" ry="4.5" fill="none" stroke="var(--ct)" stroke-width="2"/><ellipse cx="${x}" cy="284" rx="11" ry="4.5" fill="none" stroke="var(--ct)" stroke-width="2"/>
+   ${load}
+   <text x="${x}" y="398" text-anchor="middle" font-size="13" font-weight="700">${f.lab}</text>
+   <text x="${x}" y="416" text-anchor="middle" font-size="11.5" fill="var(--mute)">630 A VCB</text></g>`;
+  }
+ });
+ s+=`<line x1="${hx(5)+16}" y1="110" x2="${hx(6)-16}" y2="110" stroke="var(--il)" stroke-width="2" stroke-dasharray="6 4"/><text x="${(hx(5)+hx(6))/2}" y="88" text-anchor="middle" font-size="11" fill="var(--il)">interlock</text>`;
+ $('htsvg').innerHTML=s;
+ info($('htinfo'),htSel===0?BP:HT.find(f=>f.n===htSel));
+ $('b1').setAttribute('aria-pressed',ic1);$('b2').setAttribute('aria-pressed',ic2);
+}
+function toggleIC(n){
+ const m=$('htmsg');m.className='msg';
+ if(n===5){ if(!ic1&&ic2){m.className='msg bad';m.textContent='Blocked by interlock: open I/C-2 first. The two incomers are never paralleled.';return} ic1=!ic1 }
+ else { if(!ic2&&ic1){m.className='msg bad';m.textContent='Blocked by interlock: open I/C-1 first. The two incomers are never paralleled.';return} ic2=!ic2 }
+ m.textContent=(ic1||ic2)?`Bus is live from ${ic1?'I/C-1':'I/C-2'}. All working feeders are supplied.`:'Both incomers open: the 11 kV bus is dead, the three motors and the LT side lose supply.';
+ drawHT();
+}
+$('htsvg').addEventListener('click',e=>{
+ const b=e.target.closest('[data-b]'); if(b){toggleIC(+b.dataset.b);htSel=+b.dataset.b;drawHT();return}
+ const g=e.target.closest('[data-h]'); if(g){htSel=+g.dataset.h;drawHT()}
+});
+$('htsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-h]');if(g){e.preventDefault();htSel=+g.dataset.h;drawHT();$('htsvg').querySelector(`[data-h="${htSel}"]`)?.focus()}}});
+$('b1').addEventListener('click',()=>{htSel=5;toggleIC(5)});
+$('b2').addEventListener('click',()=>{htSel=6;toggleIC(6)});
+drawHT();
+
+/* ---------- LT panel ---------- */
+const LT=[
+{n:1,x:70,lab:'Emergency',d:'250 A MCCB',t:'F1 · Emergency panel',p:'The most important LT outgoing feeder. It supplies the Emergency panel (lighting, EOT crane, drainage and dewatering pumps, battery charger), which can also run on the DG.',r:[['Breaker','MCCB 4-pole 250 A (includes neutral)'],['CT','250/5 A, class 0.5'],['Ammeter','0-200-400 A'],['Cable','1R × 3.5C × 240 sq mm'],['Goes to','Emergency panel I/C-1']]},
+{n:2,x:160,lab:'Spare',d:'250 A MCCB',t:'F2 · Spare (250 A)',p:'A large spare, the same size as the Emergency panel feeder.',r:[['Breaker','MCCB 4-pole 250 A'],['CT','250/5 A']]},
+{n:3,x:250,lab:'EOPD-1',d:'32 A + RDOL',t:'F3 · EOPD-1',p:'Feeds a motor drive that must run both forward and reverse, so after the MCB comes a reversing DOL starter (RDOL): PB1 starts forward, PB2 starts reverse, PB3 stops. "EOPD" is written as on the approved drawing.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL (reversing direct-on-line)'],['CT','50/5 A, class 0.5'],['Ammeter','0-50-100 A']]},
+{n:4,x:340,lab:'EOPD-2',d:'32 A + RDOL',t:'F4 · EOPD-2',p:'Feeds a motor drive that must run both forward and reverse, so after the MCB comes a reversing DOL starter (RDOL): PB1 starts forward, PB2 starts reverse, PB3 stops. "EOPD" is written as on the approved drawing.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL (reversing direct-on-line)'],['CT','50/5 A, class 0.5'],['Ammeter','0-50-100 A']]},
+{n:7,x:660,lab:'EOPD-3',d:'32 A + RDOL',t:'F7 · EOPD-3',p:'Feeds a motor drive that must run both forward and reverse, so after the MCB comes a reversing DOL starter (RDOL): PB1 starts forward, PB2 starts reverse, PB3 stops. "EOPD" is written as on the approved drawing.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL (reversing direct-on-line)'],['CT','50/5 A, class 0.5'],['Ammeter','0-50-100 A']]},
+{n:8,x:750,lab:'EOPD spare',d:'32 A + RDOL',t:'F8 · EOPD spare',p:'Feeds a motor drive that must run both forward and reverse, so after the MCB comes a reversing DOL starter (RDOL): PB1 starts forward, PB2 starts reverse, PB3 stops. "EOPD" is written as on the approved drawing. Kept as a ready spare.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL (reversing direct-on-line)'],['CT','50/5 A, class 0.5'],['Ammeter','0-50-100 A']]},
+{n:9,x:840,lab:'Spare',d:'100 A MCCB',t:'F9 · Spare (100 A)',p:'Spare feeder. The Advisor asked that one of the two 100 A spares be used for a 415 V capacitor bank.',r:[['Breaker','MCCB 3-pole 100 A, built-in thermal and short-circuit release'],['CT','100/5 A, class 0.5'],['Ammeter','0-50-100 A']]},
+{n:10,x:930,lab:'Spare',d:'100 A MCCB',t:'F10 · Spare (100 A)',p:'Spare feeder, to be kept as the spare for the capacitor bank feeder.',r:[['Breaker','MCCB 3-pole 100 A'],['CT','100/5 A']]}
+];
+const LTI={
+5:{t:'F5 · Incomer-1 from aux TF-1',p:'Brings 415 V in from auxiliary transformer-1 (HT feeder F2) to the LT busbar. This is the normal running incomer.',r:[['Breaker','630 A ACB, 415 V, withdrawable'],['Cable','2R × 3.5C × 240 sq mm 1.1 kV Al'],['Full load','250 kVA ≈ 348 A at 415 V'],['CT','400/5 A: core-1 metering (TVM, kW, kVAR, ammeter), core-2 5P10 protection, core-3 spare'],['Relays','50, 51, 50N, 51N, 27/59, 86, 80, 95, 94 (94 not defined on the drawing)'],['Interlock','Cannot close while I/C-2 is closed']]},
+6:{t:'F6 · Incomer-2 from aux TF-2',p:'Brings 415 V in from auxiliary transformer-2 (HT feeder F9). Standby: closed only when I/C-1 is open.',r:[['Breaker','630 A ACB, 415 V'],['Cable','2R × 3.5C × 240 sq mm 1.1 kV Al'],['CT','400/5 A, three cores'],['Interlock','Cannot close while I/C-1 is closed']]}
+};
+let L1=true,L2=false,ltSel=5;
+const conds=[['Normal',1,0,'Aux TF-1 feeds the whole board. TF-2 is energised and waiting.'],['TF-1 out',0,1,'Aux TF-2 feeds the whole board.'],['Both open',0,0,'LT board dead. The Emergency panel changes over to the DG.']];
+function drawLT(){
+ const live=L1||L2, cb=live?'var(--lv)':'var(--off)';
+ const inc=(n,x,on,lbl)=>`<g class="hit${ltSel===n?' on':''}" tabindex="0" role="button" aria-label="${LTI[n].t}" data-l="${n}"><rect class="sel" x="${x-35}" y="4" width="70" height="168" fill="transparent" stroke="none"/>
+ <text x="${x}" y="18" text-anchor="middle" font-size="12" fill="var(--mv)" font-weight="700">${lbl}</text>
+ <circle cx="${x}" cy="36" r="11" fill="none" stroke="var(--mv)" stroke-width="2.5"/><circle cx="${x}" cy="52" r="11" fill="none" stroke="var(--lv)" stroke-width="2.5"/>
+ <line x1="${x}" y1="63" x2="${x}" y2="94" stroke="var(--lv)" stroke-width="4"/><line x1="${x}" y1="126" x2="${x}" y2="170" stroke="${on?'var(--lv)':'var(--off)'}" stroke-width="4"/>
+ <rect data-lb="${n-4}" x="${x-15}" y="94" width="30" height="32" fill="${on?'var(--lv)':'var(--bg)'}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="${on?'#fff':'currentColor'}">${on?'ON':'OFF'}</text>
+ <text x="${x+21}" y="150" font-size="13" font-weight="700">F${n}</text></g>`;
+ let s=inc(5,440,L1,'from HT F2')+inc(6,560,L2,'from HT F9');
+ s+=`<line x1="456" y1="110" x2="544" y2="110" stroke="var(--il)" stroke-width="2" stroke-dasharray="6 4"/><text x="500" y="88" text-anchor="middle" font-size="11" fill="var(--il)">interlock</text>`;
+ s+=`<line x1="30" y1="175" x2="970" y2="175" stroke="${cb}" stroke-width="9"/><text x="30" y="160" font-size="12" fill="var(--mute)">415 V busbar (one section)</text>`;
+ LT.forEach(f=>{
+  const sp=/spare/i.test(f.lab), fc=(live&&!sp)?'var(--lv)':'var(--off)', x=f.x;
+  s+=`<g class="hit${ltSel===f.n?' on':''}" tabindex="0" role="button" aria-label="${f.t}" data-l="${f.n}"><rect class="sel" x="${x-40}" y="190" width="80" height="236" fill="transparent" stroke="none"/>
+  <line x1="${x}" y1="175" x2="${x}" y2="370" stroke="${fc}" stroke-width="3" ${sp?'stroke-dasharray="6 5"':''}/>
+  <text x="${x}" y="238" text-anchor="middle" font-size="13" font-weight="700">F${f.n}</text>
+  <rect x="${x-10}" y="250" width="20" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+  <ellipse cx="${x}" cy="298" rx="9" ry="4" fill="none" stroke="var(--ct)" stroke-width="2"/>
+  ${/RDOL/.test(f.d)?`<rect x="${x-17}" y="318" width="34" height="16" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="${x}" y="330" text-anchor="middle" font-size="9.5" font-weight="700">RDOL</text>`:''}
+  <polygon points="${x-6},364 ${x+6},364 ${x},374" fill="${fc}"/>
+  <text x="${x}" y="394" text-anchor="middle" font-size="12" font-weight="700">${f.lab}</text>
+  <text x="${x}" y="412" text-anchor="middle" font-size="11" fill="var(--mute)">${f.d}</text></g>`;
+ });
+ $('ltsvg').innerHTML=s;
+ info($('ltinfo'),LTI[ltSel]||LT.find(f=>f.n===ltSel));
+ $('l1').setAttribute('aria-pressed',L1);$('l2').setAttribute('aria-pressed',L2);
+ const cur=conds.findIndex(c=>c[1]==+L1&&c[2]==+L2);
+ $('condbody').innerHTML=conds.map((c,i)=>`<tr class="${i===cur?'cur':''}"><td>${c[0]}</td>${[1,2].map(k=>`<td class="${c[k]?'on1':'off1'}">${c[k]?'ON':'OFF'}</td>`).join('')}<td style="text-align:left">${c[3]}</td></tr>`).join('');
+}
+function toggleLT(k){
+ const m=$('ltmsg');m.className='msg';
+ let a=L1,b=L2;
+ if(k===1)a=!a;else b=!b;
+ if(a&&b){m.className='msg bad';m.textContent=`Blocked by interlock: open I/C-${k===1?2:1} first. The two auxiliary transformers are never paralleled.`;return}
+ L1=a;L2=b;
+ m.textContent=L1?'LT bus live from aux TF-1 (normal).':L2?'LT bus live from aux TF-2 (standby source in service).':'Whole LT board is dead: EOPD drives stop and the Emergency panel feeder F1 has lost supply, so the AMF will start the DG.';
+ drawLT();
+}
+$('ltsvg').addEventListener('click',e=>{
+ const b=e.target.closest('[data-lb]'); if(b){const k=+b.dataset.lb;ltSel=k===1?5:6;toggleLT(k);return}
+ const g=e.target.closest('[data-l]'); if(g){ltSel=+g.dataset.l;drawLT()}
+});
+$('ltsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-l]');if(g){e.preventDefault();ltSel=+g.dataset.l;drawLT();$('ltsvg').querySelector(`[data-l="${ltSel}"]`)?.focus()}}});
+$('l1').addEventListener('click',()=>{ltSel=5;toggleLT(1)});
+$('l2').addEventListener('click',()=>{ltSel=6;toggleLT(2)});
+drawLT();
+
+/* ================= current flow simulator ================= */
+const NODES={
+G:[['M380,30H720','hv',6],['M420,30V70','hv'],['M660,30V70','hv']],
+T1:[['M420,116V140','mv']],T2:[['M660,116V140','mv']],
+HB:[['M60,200H1060','mv',8],['M420,166V200','mv'],['M660,166V200','mv'],['M120,200V225','mv'],['M340,200V225','mv'],['M560,200V225','mv'],['M700,200V225','mv'],['M840,200V225','mv'],['M980,200V225','mv']],
+fa1:[['M120,251V278','mv']],a1:[['M120,322V340','lv']],
+fa2:[['M340,251V278','mv']],a2:[['M340,322V340','lv']],
+LB:[['M40,400H460','lv',7],['M120,366V400','lv'],['M340,366V400','lv'],['M270,400V450','lv'],['M410,400V450','lv'],['M190,400V420','lv']],
+lf1:[['M190,446V490H600V500','lv']],
+EB:[['M560,540H1060','lv',7],['M600,526V540','lv'],['M1000,521V540','lv'],['M640,540V585','lv'],['M720,540V585','lv'],['M800,540V585','lv'],['M880,540V585','lv'],['M960,540V572','lv']],
+DGN:[['M1000,430V445','dg'],['M1000,467V495','dg']],
+m1:[['M560,251V278','mv']],m2:[['M700,251V278','mv']],m3:[['M840,251V278','mv']],cap:[['M980,251V288','mv']],
+DC:[['M975,582H1036','dc',4]]
+};
+const EDGES=[['G','T1'],['G','T2'],['T1','HB','I1'],['T2','HB','I2'],['HB','fa1','F2'],['fa1','a1'],['a1','LB','L1'],['HB','fa2','F9'],['fa2','a2'],['a2','LB','L2'],['HB','m1','F4'],['HB','m2','F7'],['HB','m3','F8'],['HB','cap','F11'],['LB','lf1','LF1'],['lf1','EB','C1'],['DGN','EB','C2']];
+const BRK={I1:[420,153,'I/C-1'],I2:[660,153,'I/C-2'],F2:[120,238,'F2'],F9:[340,238,'F9'],F4:[560,238,'F4'],F7:[700,238,'F7'],F8:[840,238,'F8'],F11:[980,238,'F11'],L1:[120,353,'LT I/C-1'],L2:[340,353,'LT I/C-2'],LF1:[190,433,'LT F1'],C1:[600,513,'mains contactor'],C2:[1000,508,'DG contactor']};
+const ALLC={I1:'c',I2:'o',F2:'c',F9:'c',F4:'c',F7:'c',F8:'c',F11:'c',L1:'c',L2:'o',LF1:'c',C1:'c',C2:'o'};
+const ALLO=Object.fromEntries(Object.keys(ALLC).map(k=>[k,'o']));
+const HTALL={I1:'t',F2:'t',F9:'t',F4:'t',F7:'t',F8:'t',F11:'t'};
+const STORIES=[
+{n:'Normal start-up',init:{...ALLO,grid:1,dg:'off'},steps:[
+{t:'33 kV arrives from the EB substation',d:'The 33 kV TGSPDCL line energises both 2500 kVA power transformers. Their 11 kV sides are live up to the incomer breakers, but every breaker is still open, so nothing else in the station has power yet.'},
+{p:{I1:'c'},t:'Close I/C-1: the 11 kV busbar comes alive',d:'The operator closes incomer-1 VCB (F5). Current can now reach the HT busbar. I/C-2 stays open as the standby; the interlock would refuse to close it now.'},
+{p:{F2:'c',F9:'c'},t:'Close F2 and F9: both auxiliary transformers are energised',d:'The two 250 kVA dry transformers take 11 kV and give 415 V. Even at full load each draws only about 13 A from the 11 kV bus. TF-2 is kept energised so it is ready the moment it is needed.'},
+{p:{L1:'c'},t:'Close LT I/C-1: the LT board is live',d:'LT incomer-1 (630 A ACB) puts aux TF-1 on the single LT busbar. LT I/C-2 stays open: with one bus and no coupler, the interlock allows only one LT incomer at a time.'},
+{p:{LF1:'c',C1:'c'},t:'Close LT F1 and the mains contactor: Emergency panel is live',d:'Lighting, crane, drainage pumps and the battery charger now run from mains. The charger keeps the 110 V DC battery full. The DG stays off.'},
+{p:{F11:'c',F4:'c',F7:'c',F8:'c'},t:'Capacitor in, then the three pumps start',d:'The 85 kVAR bus capacitor is switched in, then each 400 kW motor is started through its soft starter, one after the other, each with its own 140 kVAR capacitor. With all three pumps running, I/C-1 carries roughly 80 to 90 A, well inside its 131 A full-load rating.'}]},
+{n:'Fault on Motor-1 cable',init:{...ALLC,grid:1,dg:'off'},steps:[
+{f:[560,268],fp:['G:0,1','T1','HB:0,1,5','m1'],t:'The M-1 cable insulation fails',d:'A short circuit forms on the F4 cable. Around 2,000 A (about 15 times normal, limited by the 2500 kVA transformer) rushes from the grid through PT-1, I/C-1, the busbar and F4 into the fault (orange path). Voltage on the whole board dips.'},
+{f:[560,268],fp:['G:0,1','T1','HB:0,1,5','m1'],r:[[560,214,'99/50 picks up','trip'],[300,186,'87B: in = out, stays quiet','ok'],[420,128,'I/C-1 51 starts timing','info']],t:'Relays see it within milliseconds',d:'F4\'s motor protection relay (99) sees the huge current on its CT and its instantaneous element 50 operates. I/C-1\'s CT sees the same current, but its 51 is deliberately slower. 87B adds every feeder current: what enters through I/C-1 leaves through F4, so the sum is zero and 87B does not trip. The fault is outside the bus.'},
+{p:{F4:'t'},f:[560,268],r:[[560,214,'86 → trip coil → F4 open','trip']],t:'F4 trips: only Motor-1 is lost',d:'The 86 master trip relay energises F4\'s trip coil from the 110 V DC battery and the VCB opens in roughly 60 to 80 ms. The fault is gone, so I/C-1\'s 51 resets before its time runs out.'},
+{p:{F4:'t'},r:[[560,214,'locked out (86)','trip']],t:'Everything else keeps running',d:'Motor-2, Motor-3, the LT side and the Emergency panel never lost supply. F4 shows the AUTO TRIP lamp and an annunciator window. The 86 relay holds F4 locked out until someone inspects the cable and resets it by hand.'}]},
+{n:'Fault on 11 kV busbar',init:{...ALLC,grid:1,dg:'off'},steps:[
+{f:[250,200],fp:['G:0,1','T1','HB:0,1'],t:'A fault on the busbar itself',d:'Say a rat or a failed insulator shorts the 11 kV bus. Current pours in through I/C-1 but does not leave through any feeder.'},
+{f:[250,200],fp:['G:0,1','T1','HB:0,1'],r:[[250,186,'87B: in ≠ out → TRIP','trip']],t:'87B sees the mismatch',d:'The bus differential relay adds the CT currents of all 11 cubicles. Normally in = out. Now about 2,000 A comes in and nothing goes out, so the difference is huge and 87B operates instantly. This is the one relay that is allowed to switch the whole board off.'},
+{p:{...HTALL},f:[250,200],t:'Bus-zone lockout trips every HT breaker',d:'The 87B lockout relay trips I/C-1 and all outgoing feeders together. The bus is isolated from the grid. All three motors stop, and the LT and Emergency panels lose supply.'},
+{p:{...HTALL,C1:'o'},dg:'start',r:[[600,488,'27: no mains','info'],[1000,384,'AMF cranks DG','info']],t:'The AMF panel notices',d:'The undervoltage relay (27) on the Emergency panel mains incomer sees no voltage. After a short confirm delay the AMF opens the mains contactor and starts the DG.'},
+{p:{...HTALL,C1:'o',C2:'c'},dg:'on',t:'DG feeds the Emergency panel',d:'Within about 10 to 15 seconds the 160 kVA DG is at 415 V, 50 Hz and the AMF closes the DG contactor. Lights, crane, drainage pumps and the battery charger are back. Throughout all this the 110 V DC battery kept every relay and trip coil working. I/C-2 cannot help here: the fault is on the bus that both incomers feed.'}]},
+{n:'Power transformer-1 fails',init:{...ALLC,grid:1,dg:'off'},steps:[
+{f:[420,93],fp:['G:0,1'],t:'An internal fault inside PT-1',d:'A winding inside the 2500 kVA transformer fails. Current flows into its 33 kV side but does not come out of its 11 kV side in the same proportion.'},
+{p:{I1:'t'},f:[420,93],r:[[420,128,'87T / 64N → trip I/C-1','trip']],t:'87T trips the incomer',d:'The transformer differential relay compares the current in and out of PT-1. The mismatch makes it operate (a winding-to-earth fault would also be caught by 64N, the restricted earth fault relay). I/C-1 opens, and the 33 kV side breaker, which is not on this SLD, is tripped too. The 11 kV bus goes dead.'},
+{p:{I1:'t',F4:'o',F7:'o',F8:'o'},r:[[700,214,'motors: 27 undervoltage','info']],t:'Motors drop out on undervoltage',d:'With no voltage, the motor relays open F4, F7 and F8 on undervoltage (27), so the three motors will not all restart with a jolt when power returns.'},
+{p:{I1:'t',I2:'c',F4:'o',F7:'o',F8:'o'},t:'Change over to I/C-2',d:'I/C-1 is open, so the interlock now allows I/C-2 to close. After checking the 87T flag, the operator closes I/C-2 and the whole board is back on PT-2. The LT and Emergency panels are restored.'},
+{p:{I1:'t',I2:'c',F4:'c',F7:'c',F8:'c'},t:'Pumps restarted one at a time',d:'Each motor is restarted through its soft starter. The station is running fully on PT-2, with PT-1 locked out for repair.'}]},
+{n:'Aux transformer-1 fails',init:{...ALLC,grid:1,dg:'off'},steps:[
+{f:[120,300],fp:['G:0,1','T1','HB:0,1,3','fa1'],t:'A fault in auxiliary transformer-1',d:'The 250 kVA dry transformer develops an internal fault. Fault current flows from the 11 kV bus through F2 into it.'},
+{p:{F2:'t'},r:[[120,214,'50/51 → trip F2','trip']],t:'F2 trips on overcurrent',d:'F2\'s 50/51 relay operates and its VCB opens. Because LT I/C-1 was the only LT incomer closed, the whole LT board loses supply: the EOPD drives and the Emergency panel feeder F1 go dead.'},
+{p:{F2:'t',L1:'o'},r:[[120,340,'LT I/C-1 opens (27)','info']],t:'LT incomer-1 opens',d:'LT incomer-1 opens on undervoltage. The LT bus is dead and isolated from the failed transformer. If the changeover takes longer than the AMF delay, the DG starts and carries the Emergency panel meanwhile.'},
+{p:{F2:'t',L1:'o',L2:'c'},t:'Close LT I/C-2: the standby takes over',d:'With LT I/C-1 open, the interlock lets LT I/C-2 close. Aux TF-2, fed from HT F9 and already energised, now feeds the whole LT board. One 250 kVA transformer is enough for the station auxiliary load, which is why there are two.'}]},
+{n:'Grid power failure',init:{...ALLC,grid:1,dg:'off'},steps:[
+{g:0,t:'EB supply is lost',d:'The 33 kV line trips at the substation. Every AC conductor in the station goes dead. The pumps coast down. Only the 110 V DC battery is still live.'},
+{g:0,p:{I1:'o',F4:'o',F7:'o',F8:'o'},r:[[420,128,'27 → open','info'],[700,214,'27 → open','info']],t:'Undervoltage relays open the main breakers',d:'27 relays open I/C-1 and the three motor feeders, so nothing will restart all at once when power returns.'},
+{g:0,p:{I1:'o',F4:'o',F7:'o',F8:'o',C1:'o'},dg:'start',r:[[1000,384,'AMF: start DG','info']],t:'AMF opens mains contactor and cranks the DG',d:'After a few seconds to be sure it is not a momentary dip, the AMF panel opens the mains contactor and starts the 160 kVA DG.'},
+{g:0,p:{I1:'o',F4:'o',F7:'o',F8:'o',C1:'o',C2:'c'},dg:'on',t:'DG takes over the Emergency panel',d:'The DG reaches 415 V and 50 Hz and the AMF closes the DG contactor. Lighting, drainage and dewatering pumps, crane and battery charger are back. The interlock keeps the mains contactor open.'},
+{g:1,p:{I1:'o',F4:'o',F7:'o',F8:'o',C1:'o',C2:'c'},dg:'on',t:'EB supply returns',d:'The 33 kV is back. The power transformers are live again, but the HT bus stays dead until the operator closes I/C-1.'},
+{g:1,p:{I1:'c',F4:'o',F7:'o',F8:'o',C1:'c',C2:'o'},dg:'cool',t:'Back to mains',d:'The operator closes I/C-1, the LT panel comes back, and the AMF sees healthy mains for its set time. It opens the DG contactor, closes the mains contactor, and lets the DG run off-load for a few minutes to cool before stopping it. Then the pumps are restarted one by one.'}]}
+];
+let sIdx=0,sStep=0,sTimer=null;
+function simState(){
+ const st=STORIES[sIdx];const s={...st.init};
+ for(let i=0;i<=sStep;i++){const p=st.steps[i];if(p.p)Object.assign(s,p.p);if(p.g!==undefined)s.grid=p.g;if(p.dg)s.dg=p.dg}
+ return s;
+}
+function liveSet(s){
+ const live=new Set(['DC']);const q=[];
+ if(s.grid){live.add('G');q.push('G')} if(s.dg==='on'){live.add('DGN');q.push('DGN')}
+ while(q.length){const n=q.shift();for(const [a,b,k] of EDGES){if(k&&s[k]!=='c')continue;const o=a===n?b:b===n?a:null;if(o&&!live.has(o)){live.add(o);q.push(o)}}}
+ return live;
+}
+function drawSim(){
+ const st=STORIES[sIdx],step=st.steps[sStep],s=simState(),live=liveSet(s);
+ const col=(c,on)=>on?`var(--${c})`:'var(--off)';
+ let o='';
+ for(const [n,segs] of Object.entries(NODES))for(const [d,c0,w] of segs){const on=live.has(n),c=n==='EB'&&s.C2==='c'&&s.dg==='on'?'dg':c0;o+=`<path d="${d}" fill="none" stroke="${col(c,on)}" stroke-width="${w||3.5}" class="${on&&!w?'flow':''}"/>`}
+ if(step.fp)for(const f of step.fp){const [n,ix]=f.split(':');const ok=ix?ix.split(',').map(Number):null;NODES[n].forEach(([d],j)=>{if(!ok||ok.includes(j))o+=`<path d="${d}" fill="none" stroke="var(--flt)" stroke-width="7" stroke-opacity=".85" class="fflow"/>`})}
+ const tf=(x,y,n1,n2,c1,c2)=>`<circle cx="${x}" cy="${y-11}" r="12" fill="none" stroke="${col(c1,live.has(n1))}" stroke-width="2.5"/><circle cx="${x}" cy="${y+11}" r="12" fill="none" stroke="${col(c2,live.has(n2))}" stroke-width="2.5"/>`;
+ o+=tf(420,93,'G','T1','hv','mv')+tf(660,93,'G','T2','hv','mv')+tf(120,300,'fa1','a1','mv','lv')+tf(340,300,'fa2','a2','mv','lv');
+ const mot=(x,n,l)=>`<circle cx="${x}" cy="300" r="22" fill="var(--bg)" stroke="${col('mv',live.has(n))}" stroke-width="3"/><g class="${live.has(n)?'spin':''}" style="transform-origin:${x}px 300px"><path d="M${x-10},300H${x+10}M${x},290V310" stroke="currentColor" stroke-width="2"/></g><text x="${x+30}" y="296" font-weight="700">${l}</text><text x="${x+30}" y="313" font-size="12" fill="var(--mute)">${live.has(n)?'running':'stopped'}</text>`;
+ o+=mot(560,'m1','M-1')+mot(700,'m2','M-2')+mot(840,'m3','M-3');
+ o+=`<g stroke="${col('mv',live.has('cap'))}" stroke-width="3"><path d="M966,288H994M966,298H994"/></g><text x="1004" y="298" font-size="12">85 kVAR</text>`;
+ const dgc=s.dg==='on'?'var(--dg)':s.dg==='start'||s.dg==='cool'?'var(--dg)':'var(--off)';
+ o+=`<circle cx="1000" cy="410" r="20" fill="var(--bg)" stroke="${dgc}" stroke-width="3" class="${s.dg==='start'?'pulse':''}"/><text x="1000" y="416" text-anchor="middle" font-size="18" fill="${dgc}">~</text><text x="1028" y="404" font-size="12" font-weight="700">DG 160 kVA</text><text x="1028" y="420" font-size="12" fill="var(--mute)">${{off:'off',start:'starting…',on:'running',cool:'cooling, off-load'}[s.dg]}</text>`;
+ o+=`<rect x="972" y="445" width="56" height="22" rx="3" fill="var(--bg)" stroke="var(--dg)" stroke-width="1.5"/><text x="1000" y="460" text-anchor="middle" font-size="11" font-weight="700">AMF</text>`;
+ o+=`<rect x="945" y="572" width="30" height="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="960" y="587" text-anchor="middle" font-size="11">~/=</text>`;
+ o+=`<g stroke="var(--dc)" stroke-width="2.5"><path d="M1036,572V592M1046,577V587M1056,572V592M1066,577V587"/></g>`;
+ o+=`<line x1="612" y1="513" x2="988" y2="513" stroke="var(--il)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="800" y="508" text-anchor="middle" font-size="11" fill="var(--il)">interlock</text>`;
+ o+=`<line x1="433" y1="153" x2="647" y2="153" stroke="var(--il)" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="133" y1="384" x2="327" y2="384" stroke="var(--il)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ for(const [k,[x,y,l,h]] of Object.entries(BRK)){const v=s[k],w=h?24:26,hh=h?20:26;
+  o+=`<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" fill="${v==='c'?'currentColor':'var(--bg)'}" stroke="${v==='t'?'var(--mv)':'currentColor'}" stroke-width="${v==='t'?3.5:2}" class="${v==='t'?'pulse':''}"/>`;
+  if(v==='t')o+=`<text x="${x+16}" y="${y+4}" font-size="11" font-weight="700" fill="var(--mv)">TRIP</text>`;
+  else{const L=k==='I1'||k==='C1';o+=`<text x="${h?x:L?x-17:x+17}" y="${h?y+26:y+4}" text-anchor="${h?'middle':L?'end':'start'}" font-size="11" fill="var(--mute)">${l}</text>`}}
+ const T=(x,y,t,a,w,c)=>`<text x="${x}" y="${y}" text-anchor="${a||'start'}" font-size="${c||13}" font-weight="${w||400}">${t}</text>`;
+ o+=T(370,26,'EB 33 kV','end',700)+T(400,62,'PT-1','end')+T(680,62,'PT-2')+T(1060,190,'HT panel 11 kV bus','end',700)+T(136,296,'Aux TF-1')+T(356,296,'Aux TF-2')+T(470,405,'LT panel 415 V','start',700)+T(270,468,'EOPD 1-3','middle',400,12)+T(410,468,'Spares','middle',400,12)+T(660,532,'Emergency panel','start',700);
+ [['Lighting',640],['EOT crane',720],['Drain pumps',800],['AC',880]].forEach(([l,x])=>o+=T(x,603,l,'middle',400,12));
+ o+=T(620,640,'110 V DC battery: trip coils, relays, soft starters, SCADA, PLC — always live','start',400,12);
+ if(step.f){const [x,y]=step.f;o+=`<g class="pulse"><path d="M${x-4},${y-18}L${x+8},${y-2}L${x},${y-2}L${x+6},${y+16}L${x-8},${y-4}L${x},${y-4}Z" fill="#ffd400" stroke="#111" stroke-width="1"/></g>`}
+ if(step.r)for(const [x,y,t,k] of step.r){const w=t.length*6.6+16;o+=`<g><rect x="${x-w/2}" y="${y-13}" width="${w}" height="20" rx="10" fill="${k==='trip'?'var(--mv)':k==='ok'?'var(--ct)':'var(--ink)'}"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg)">${t}</text></g>`}
+ $('simsvg').innerHTML=o;
+ $('simno').textContent=`${st.n} · step ${sStep+1} of ${st.steps.length}`;
+ $('simt').textContent=step.t;$('simd').textContent=step.d;
+ $('simprev').disabled=sStep===0;$('simnext').disabled=sStep===st.steps.length-1;
+ document.querySelectorAll('#simtabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sIdx));
+}
+$('simtabs').innerHTML=STORIES.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.n}</button>`).join('');
+$('simtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopPlay();sIdx=+b.dataset.i;sStep=0;drawSim()});
+const stopPlay=()=>{clearInterval(sTimer);sTimer=null;$('simplay').textContent='Play all'};
+$('simprev').addEventListener('click',()=>{stopPlay();if(sStep>0){sStep--;drawSim()}});
+$('simnext').addEventListener('click',()=>{stopPlay();if(sStep<STORIES[sIdx].steps.length-1){sStep++;drawSim()}});
+$('simplay').addEventListener('click',()=>{if(sTimer){stopPlay();return}sStep=0;drawSim();$('simplay').textContent='Pause';sTimer=setInterval(()=>{if(sStep<STORIES[sIdx].steps.length-1){sStep++;drawSim()}else stopPlay()},4500)});
+drawSim();
+
+/* ================= relay lab ================= */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let chainT=[];
+function setChain(items){chainT.forEach(clearTimeout);chainT=[];$('chain').innerHTML=items.map((t,i)=>`<div data-c="${i}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');$('chainmsg').textContent='';$('chainmsg').className='msg'}
+function runChain(stop,msg,bad){chainT.forEach(clearTimeout);chainT=[];const els=[...$('chain').children];els.forEach(e=>e.className='');
+ els.forEach((e,i)=>{if(stop!=null&&i>stop)return;chainT.push(setTimeout(()=>{e.className=(stop!=null&&i===stop&&bad)?'x':'go'},RM?0:i*550))});
+ chainT.push(setTimeout(()=>{$('chainmsg').textContent=msg;$('chainmsg').className=bad?'msg bad':'msg'},RM?0:(Math.min(stop??99,els.length-1)+1)*550))}
+const STD=[['CT / PT','sense'],['Relay','decides'],['86','latches trip'],['Trip coil','110 V DC'],['Breaker','opens'],['Alarm','lamp + window']];
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+function meterRow(arr){return `<div class="readout">${arr.map(([l,v,c])=>`<div><span>${l}</span><b style="${c?'color:'+c:''}">${v}</b></div>`).join('')}</div>`}
+
+const LABS=[
+{n:'50/51 Overcurrent',r(){
+ return `<div class="grid2"><div><svg id="oc" viewBox="0 0 520 330" role="img" aria-label="Log-log IDMT curve of trip time against multiple of setting, with a dot for the chosen current."></svg></div>
+ <div><p>Example: <b>F2, aux transformer-1 feeder</b> (250 kVA, about 13 A full load), CT 50/5 A. Teaching settings: 51 picks up at <b>16 A</b>, standard-inverse curve, TMS 0.15; 50 instantaneous at <b>200 A</b> (0.05 s), above the transformer's switch-on inrush.</p>
+ <label class="lab" for="ocI">Current in the 11 kV conductor: <b id="ocIv"></b></label><input type="range" id="ocI" min="0" max="600" step="2" value="40">
+ <div id="ocR"></div><div class="btns"><button type="button" id="ocRun">Apply this current</button></div>
+ <p class="small mute">Rule of the inverse curve: the bigger the overcurrent, the faster it trips. A small overload is given time to pass (a motor starting, a transformer being switched on). A short circuit is cleared at once by 50.</p></div></div>`},
+ init(){const I=$('ocI');const up=()=>{const v=+I.value,M=v/16,ct=v*5/50;let t=null,el='No pick-up';if(v>=200){t=0.05;el='50 instantaneous'}else if(M>1){t=0.14*0.15/(M**0.02-1);el='51 time-delayed'}
+  $('ocIv').textContent=fmt(v)+' A';
+  $('ocR').innerHTML=meterRow([['CT secondary',fmt(ct,2)+' A'],['Multiple of setting',fmt(M,1)+' ×'],['Element',el,t?'var(--mv)':'var(--ct)'],['Trip time',t?fmt(t,2)+' s':'never',t?'var(--mv)':'var(--ct)']]);
+  drawOC(M,t);return t};
+  I.addEventListener('input',up);up();setChain(STD);
+  $('ocRun').addEventListener('click',()=>{const t=up();if(!t){runChain(0,'Current is below the 16 A setting: the relay just watches. No trip.',false);return}const bar=$('octime');if(bar){bar.style.transition='none';bar.style.width='0';bar.offsetWidth;bar.style.transition=`width ${RM?0:Math.min(t,4)}s linear`;bar.style.width='100%'}
+   setTimeout(()=>runChain(null,`Tripped after ${fmt(t,2)} s by ${+$('ocI').value>=200?'50 (instantaneous)':'51 (time delayed)'}. F2 VCB is open and locked out by 86.`),RM?0:Math.min(t,4)*1000)})}},
+{n:'50N/51N Earth fault',r(){
+ return `<div class="grid2"><div><svg id="ef" viewBox="0 0 420 360" role="img" aria-label="Phasor diagram of R, Y and B phase currents and their sum, the residual current."></svg></div>
+ <div><p>The three CT secondaries are joined in star. In a healthy circuit the three phase currents cancel, so nothing flows in the common return wire. The earth-fault relay sits in that wire. When current leaks to earth, the three no longer cancel and the leftover, the <b>residual current</b>, flows through 51N.</p>
+ <div class="btns" id="efb"><button type="button" data-k="0" aria-pressed="true">Balanced load</button><button type="button" data-k="1">Slightly unbalanced</button><button type="button" data-k="2">Y phase to earth</button></div>
+ <label class="lab" for="efI">Earth fault current: <b id="efIv"></b></label><input type="range" id="efI" min="0" max="200" step="1" value="60">
+ <div id="efR"></div><div class="btns"><button type="button" id="efRun">Check the relay</button></div>
+ <p class="small mute">Teaching setting: 51N picks up at 10 A residual. On Veerlapalem-II the SLD shows 50N and 51N on every HT outgoing feeder and on the LT and Emergency incomers.</p></div></div>`},
+ init(){let k=0;const up=()=>{const f=+$('efI').value;$('efIv').textContent=f+' A';
+  const m=k===0?[100,100,100]:k===1?[100,88,108]:[100,100+f,100];
+  const ang=[90,-30,210].map(a=>a*Math.PI/180);let sx=0,sy=0;m.forEach((v,i)=>{sx+=v*Math.cos(ang[i]);sy+=v*Math.sin(ang[i])});const res=Math.hypot(sx,sy);
+  const cx=210,cy=180,sc=1.1,cols=['#d32f2f','#e0a800','#1565c0'];let o=`<circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>`;
+  m.forEach((v,i)=>{const x=cx+v*sc*Math.cos(ang[i]),y=cy-v*sc*Math.sin(ang[i]);o+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${cols[i]}" stroke-width="4" marker-end="url(#ah${i})"/><text x="${x+(x>cx?8:-8)}" y="${y+(y>cy?16:-6)}" text-anchor="${x>cx?'start':'end'}" font-weight="700" fill="${cols[i]}">${'RYB'[i]} ${fmt(v)} A</text>`});
+  if(res>0.5)o+=`<line x1="${cx}" y1="${cy}" x2="${cx+sx*sc}" y2="${cy-sy*sc}" stroke="var(--il)" stroke-width="5" stroke-dasharray="7 4"/><text x="${cx+sx*sc+8}" y="${cy-sy*sc-8}" font-weight="700" fill="var(--il)">sum ${fmt(res)} A</text>`;
+  else o+=`<text x="${cx+60}" y="${cy-60}" fill="var(--ct)" font-weight="700">sum = 0</text>`;
+  $('ef').innerHTML=`<defs>${cols.map((c,i)=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`+o;
+  $('efR').innerHTML=meterRow([['Residual current',fmt(res)+' A',res>=10?'var(--mv)':'var(--ct)'],['51N setting','10 A'],['Result',res>=10?'Earth fault: TRIP':'Healthy',res>=10?'var(--mv)':'var(--ct)']]);
+  $('efI').disabled=k!==2;return res};
+  $('efb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;[...$('efb').children].forEach(x=>x.setAttribute('aria-pressed',x===b));up()});
+  $('efI').addEventListener('input',up);up();setChain(STD);
+  $('efRun').addEventListener('click',()=>{const r=up();r>=10?runChain(null,`Residual ${fmt(r)} A is above 10 A: 51N operates, the feeder trips and the earth fault is cleared.`):runChain(0,'Residual current is below the setting: no trip. A little unbalance is normal.',false)})}},
+{n:'87B Bus differential',r(){
+ return `<div class="grid2"><div><svg id="bd" viewBox="0 0 540 340" role="img" aria-label="Busbar with incomer current entering and feeder currents leaving, inside a dashed protection zone bounded by the CTs."></svg></div>
+ <div><p>87B draws a <b>zone</b> around the busbar, bounded by the CTs of all 11 cubicles. It adds up every current entering and leaving. Electricity cannot pile up on a busbar, so <b>in − out = 0</b> unless the fault is <b>inside</b> the zone.</p>
+ <div class="btns" id="bdb"><button type="button" data-k="0" aria-pressed="true">Normal running</button><button type="button" data-k="1">Fault on F4 cable (outside)</button><button type="button" data-k="2">Fault on busbar (inside)</button></div>
+ <div id="bdR"></div><div class="btns"><button type="button" id="bdRun">Check 87B</button></div>
+ <p class="small mute">This is why the Advisor said the bus CT is not needed (condition A2 on the HT sheet): the zone is defined by the feeder and incomer CTs. On Veerlapalem-II every cubicle has its own separate 150/5 A PS CT just for 87B.</p></div></div>`},
+ init(){let k=0;const D=[{in:95,out:[8,26,26,26,9]},{in:2200,out:[0,2185,5,5,5]},{in:2200,out:[0,0,0,0,0]}];
+  const up=()=>{const d=D[k],so=d.out.reduce((a,b)=>a+b,0),diff=d.in-so,trip=diff>100;
+   const xs=[90,180,270,360,450],lab=['F2','F4','F7','F8','F11'];let o=`<rect x="40" y="70" width="460" height="150" rx="8" fill="${trip?'var(--mvbg)':'none'}" stroke="var(--il)" stroke-width="2" stroke-dasharray="8 5"/><text x="48" y="90" font-size="12" fill="var(--il)" font-weight="700">87B zone</text>`;
+   o+=`<line x1="50" y1="140" x2="490" y2="140" stroke="var(--mv)" stroke-width="8"/>`;
+   o+=`<line x1="270" y1="10" x2="270" y2="140" stroke="var(--mv)" stroke-width="4" class="flow"/><ellipse cx="270" cy="74" rx="14" ry="5" fill="none" stroke="var(--ct)" stroke-width="3"/><text x="290" y="40" font-weight="700">I/C in: ${fmt(d.in)} A</text>`;
+   xs.forEach((x,i)=>{const v=d.out[i];o+=`<line x1="${x}" y1="140" x2="${x}" y2="300" stroke="var(--mv)" stroke-width="${v>1000?7:3.5}" class="${v>0?'flow':''}" ${v>0?'':'stroke-opacity=".35"'}/><ellipse cx="${x}" cy="210" rx="13" ry="5" fill="none" stroke="var(--ct)" stroke-width="3"/><text x="${x}" y="322" text-anchor="middle" font-weight="700" font-size="13">${lab[i]}</text><text x="${x}" y="338" text-anchor="middle" font-size="12" fill="var(--mute)">${fmt(v)} A</text>`});
+   if(k===1)o+=`<path d="M176,266L190,282L182,282L188,298L172,280L180,280Z" fill="#ffd400" stroke="#111" class="pulse"/>`;
+   if(k===2)o+=`<path d="M136,122L150,138L142,138L148,154L132,136L140,136Z" fill="#ffd400" stroke="#111" class="pulse"/>`;
+   $('bd').innerHTML=o;
+   $('bdR').innerHTML=meterRow([['Current in',fmt(d.in)+' A'],['Current out',fmt(so)+' A'],['In − out',fmt(diff)+' A',trip?'var(--mv)':'var(--ct)'],['87B',trip?'TRIP whole board':'Stable',trip?'var(--mv)':'var(--ct)']]);return trip};
+  $('bdb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;[...$('bdb').children].forEach(x=>x.setAttribute('aria-pressed',x===b));up()});up();
+  setChain([['All 11 CTs','summed'],['87B','in ≠ out'],['86B','bus lockout'],['All trip coils','110 V DC'],['All HT breakers','open'],['Alarm','bus-zone trip']]);
+  $('bdRun').addEventListener('click',()=>{const t=up();t?runChain(null,'Fault is inside the zone: 87B trips every breaker on the HT board at once. Nothing can be re-closed until the 86B lockout is reset.'):runChain(1,k===1?'In equals out, so the fault is outside the bus. 87B stays stable and lets F4\'s own relay clear it. Only Motor-1 is lost.':'In equals out: healthy. 87B does nothing.',false)})}},
+{n:'87T Transformer differential',r(){
+ return `<div class="grid2"><div><svg id="td" viewBox="0 0 520 260" role="img" aria-label="Power transformer with CTs on the 33 kV and 11 kV sides; currents compared in per unit."></svg></div>
+ <div><p>Same idea as 87B, but the zone is the <b>power transformer</b>. The 33 kV side carries 1/3 of the current of the 11 kV side, so the relay compares them in <b>per unit</b> (as a fraction of rated current). Healthy or external fault: both sides match. Fault inside the tank: they don't.</p>
+ <div class="btns" id="tdb"><button type="button" data-k="0" aria-pressed="true">Full load</button><button type="button" data-k="1">Fault on 11 kV bus (outside)</button><button type="button" data-k="2">Winding fault (inside)</button><button type="button" data-k="3">Switching on (inrush)</button></div>
+ <div id="tdR"></div><div class="btns"><button type="button" id="tdRun">Check 87T</button></div>
+ <p class="small mute">On the HT sheet, core-3 (class PS) of each incomer CT is the 11 kV side input to 87T.</p></div></div>`},
+ init(){let k=0;const D=[[44,131,0],[350,1050,0],[300,0,0],[200,0,1]];
+  const up=()=>{const [h,l,inr]=D[k],ph=h/43.7,pl=l/131,diff=Math.abs(ph-pl),trip=diff>0.3&&!inr;
+   let o=`<rect x="20" y="40" width="480" height="150" rx="8" fill="${trip?'var(--mvbg)':'none'}" stroke="var(--il)" stroke-width="2" stroke-dasharray="8 5"/><text x="28" y="58" font-size="12" fill="var(--il)" font-weight="700">87T zone</text>`;
+   o+=`<line x1="0" y1="120" x2="220" y2="120" stroke="var(--hv)" stroke-width="5" class="${h?'flow':''}"/><line x1="300" y1="120" x2="520" y2="120" stroke="var(--mv)" stroke-width="${l>500?8:5}" class="${l?'flow':''}" ${l?'':'stroke-opacity=".35"'}/>`;
+   o+=`<circle cx="240" cy="120" r="26" fill="none" stroke="var(--hv)" stroke-width="3"/><circle cx="280" cy="120" r="26" fill="none" stroke="var(--mv)" stroke-width="3"/>`;
+   o+=`<ellipse cx="110" cy="120" rx="5" ry="14" fill="none" stroke="var(--ct)" stroke-width="3"/><ellipse cx="410" cy="120" rx="5" ry="14" fill="none" stroke="var(--ct)" stroke-width="3"/>`;
+   o+=`<text x="110" y="100" text-anchor="middle" font-weight="700">33 kV: ${fmt(h)} A</text><text x="410" y="100" text-anchor="middle" font-weight="700">11 kV: ${fmt(l)} A</text><text x="110" y="160" text-anchor="middle" fill="var(--mute)">= ${fmt(ph,2)} pu</text><text x="410" y="160" text-anchor="middle" fill="var(--mute)">= ${fmt(pl,2)} pu</text><text x="260" y="226" text-anchor="middle" font-size="13">PT-1, 33/11 kV, 2500 kVA</text>`;
+   if(k===1)o+=`<path d="M500,96L514,112L506,112L512,128L496,110L504,110Z" fill="#ffd400" stroke="#111" class="pulse"/>`;
+   if(k===2)o+=`<path d="M254,96L268,112L260,112L266,128L250,110L258,110Z" fill="#ffd400" stroke="#111" class="pulse"/>`;
+   $('td').innerHTML=o;
+   $('tdR').innerHTML=meterRow([['Difference',fmt(diff,2)+' pu',trip?'var(--mv)':'var(--ct)'],['Setting (teaching)','0.30 pu'],['87T',trip?'TRIP':inr?'Blocked: inrush (2nd harmonic)':'Stable',trip?'var(--mv)':'var(--ct)']]);return [trip,inr]};
+  $('tdb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;[...$('tdb').children].forEach(x=>x.setAttribute('aria-pressed',x===b));up()});up();
+  setChain([['CTs both sides','compare'],['87T','mismatch'],['86','lockout'],['Trip coils','110 V DC'],['I/C VCB + 33 kV breaker','open'],['Alarm','87T flag']]);
+  $('tdRun').addEventListener('click',()=>{const [t,i]=up();t?runChain(null,'Fault inside the transformer: 87T trips the incomer and the 33 kV side breaker. The transformer is locked out for testing.'):runChain(1,i?'Only the 33 kV side carries current while the transformer magnetises. That looks like a fault, but the inrush current is rich in the 2nd harmonic, so 87T recognises it and blocks. No trip.':'Both sides match in per unit: healthy or an outside fault. 87T stays stable.',false)})}},
+{n:'27/59 Voltage',r(){
+ return `<div class="grid2"><div><svg id="uv" viewBox="0 0 520 170" role="img" aria-label="Voltage bar from 0 to 14 kV with undervoltage and overvoltage zones and the present value marked."></svg></div>
+ <div><p>The PT gives the relay a copy of the bus voltage (11 kV becomes 110 V). <b>27</b> acts when voltage stays too low, <b>59</b> when it stays too high. Both have a time delay so a brief dip while a motor starts does not trip anything.</p>
+ <label class="lab" for="uvV">11 kV bus voltage: <b id="uvVv"></b></label><input type="range" id="uvV" min="0" max="14" step="0.1" value="11">
+ <div id="uvR"></div><div class="btns"><button type="button" id="uvRun">Hold this voltage</button></div>
+ <p class="small mute">Why trip motors on undervoltage? A motor on low voltage draws more current and overheats. And if supply vanishes and returns, three 400 kW motors restarting together would cause a big inrush and voltage dip. Teaching settings: 27 at 80 %, 59 at 110 %, both 2 s.</p></div></div>`},
+ init(){const up=()=>{const v=+$('uvV').value,pc=v/11*100,z=pc<80?'27 under voltage':pc>110?'59 over voltage':'Normal band';
+   $('uvVv').textContent=fmt(v,1)+' kV';const X=x=>20+x/14*480;
+   $('uv').innerHTML=`<rect x="${X(0)}" y="60" width="${X(8.8)-X(0)}" height="40" fill="var(--mvbg)" stroke="var(--mv)"/><rect x="${X(8.8)}" y="60" width="${X(12.1)-X(8.8)}" height="40" fill="var(--lvbg)" stroke="var(--ct)"/><rect x="${X(12.1)}" y="60" width="${X(14)-X(12.1)}" height="40" fill="var(--mvbg)" stroke="var(--mv)"/>
+   <text x="${X(4.4)}" y="85" text-anchor="middle" font-weight="700" fill="var(--mv)">27 zone</text><text x="${X(10.45)}" y="85" text-anchor="middle" font-weight="700" fill="var(--ct)">healthy</text><text x="${X(13.05)}" y="85" text-anchor="middle" font-weight="700" fill="var(--mv)">59</text>
+   ${[0,8.8,11,12.1,14].map(t=>`<text x="${X(t)}" y="120" text-anchor="middle" font-size="12" fill="var(--mute)">${t} kV</text>`).join('')}
+   <polygon points="${X(v)-9},40 ${X(v)+9},40 ${X(v)},58" fill="currentColor"/><text x="${X(v)}" y="32" text-anchor="middle" font-weight="700">${fmt(v,1)} kV (${fmt(pc)} %)</text>
+   <text x="20" y="152" font-size="12" fill="var(--mute)">PT secondary now: ${fmt(v*10,0)} V of 110 V</text>`;
+   $('uvR').innerHTML=meterRow([['Zone',z,pc<80||pc>110?'var(--mv)':'var(--ct)'],['Delay',pc<80||pc>110?'2 s':'—']]);return pc<80||pc>110};
+  $('uvV').addEventListener('input',up);up();setChain(STD);
+  $('uvRun').addEventListener('click',()=>{up()?runChain(null,'Voltage stayed outside the band for 2 s: the relay trips (incomer, or the motors), and the annunciator names it.'):runChain(0,'Voltage is in the healthy band: no action.',false)})}},
+{n:'99 Motor protection',r(){
+ return `<div class="grid2"><div><svg id="mp" viewBox="0 0 440 260" role="img" aria-label="Pump motor with live readings of current, power and winding temperature."></svg></div>
+ <div><p>The <b>99 motor protection relay (MPR)</b> on F3, F4, F7 and F8 is one numerical relay doing about a dozen jobs. It watches the motor's current, voltage, power and, through the 8-channel temperature scanner (23), the winding and bearing temperatures. Pick what goes wrong:</p>
+ <div class="btns" id="mpb"></div><div id="mpR"></div></div></div>`},
+ init(){const C=[
+  ['Normal running','—',26,400,78,0,'Healthy','Motor at full load, about 26 A. Every element is below its setting.'],
+  ['Pump runs dry','32 under power',15,100,80,1,'Trip after delay','Water supply to the pump is lost, so the motor suddenly needs far less power. 32 sees power below its setting and trips before the pump seals and bearings are damaged.'],
+  ['Rotor locked at start','50/51, 49',160,0,110,1,'Trip in a few seconds','The pump is jammed. The motor draws starting current (about 6 times normal) without speeding up. The relay\'s locked-rotor element trips before the winding burns.'],
+  ['One phase lost','46 negative sequence',36,380,95,1,'Trip','A fuse, joint or cable phase fails. The currents become unbalanced; the "negative sequence" part heats the rotor very fast. 46 trips.'],
+  ['Long overload','49 thermal, 23 scanner',31,480,140,2,'Alarm, then trip','The motor is 20 % overloaded. 49 keeps a thermal model of the winding: alarm at about 90 % of its thermal limit, trip at 100 %. The temperature scanner (23) confirms with real winding temperature.'],
+  ['Stator winding to earth','64S, 50N/51N',27,390,80,1,'Trip instantly','Insulation of one phase winding fails to the motor body. Earth current appears; 64S / 50N trips at once.'],
+  ['Supply voltage sags','27 under voltage',30,390,85,1,'Trip after delay','The 11 kV bus stays below about 80 % for longer than the delay. A motor on low voltage draws more current and overheats, so the MPR takes it off (note 16: under voltage is one of its functions).'],
+  ['Grid frequency falls','81L under frequency',26,370,78,1,'Trip after delay','The grid is overloaded and frequency drops below its setting. The pump slows and loses head, so 81L takes it off.'],
+  ['Fault inside the winding','87M motor differential',180,0,90,1,'Trip instantly','87M compares current at the line end (panel CT) and the motor end (50/5 A PS CT). A difference means an internal short; it trips with no delay.']];
+  $('mpb').innerHTML=C.map((c,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+  setChain([['CT / PT / RTD','sense'],['99 MPR','decides'],['86','lockout'],['Trip coil','110 V DC'],['Motor VCB','opens'],['Alarm','annunciator']]);
+  const draw=(k,stopped)=>{const c=C[k];const hot=c[4]>120?'var(--mv)':c[4]>95?'var(--pt)':'var(--ct)';
+   $('mp').innerHTML=`<line x1="40" y1="0" x2="40" y2="130" stroke="var(--mv)" stroke-width="4" class="${stopped?'':'flow'}" ${stopped?'stroke-opacity=".3"':''}/>
+   <rect x="70" y="90" width="170" height="110" rx="14" fill="var(--bg)" stroke="${hot}" stroke-width="3"/><line x1="40" y1="130" x2="70" y2="130" stroke="var(--mv)" stroke-width="4"/>
+   <g class="${stopped||c[3]===0?'':'spin'}" style="transform-origin:155px 145px"><circle cx="155" cy="145" r="34" fill="none" stroke="currentColor" stroke-width="2"/><path d="M155,111V179M121,145H189M131,121L179,169M179,121L131,169" stroke="currentColor" stroke-width="2"/></g>
+   <rect x="240" y="135" width="60" height="20" fill="currentColor"/><text x="155" y="225" text-anchor="middle" font-weight="700">M-1, 400 kW</text>
+   <text x="320" y="110" font-size="13" fill="var(--mute)">current</text><text x="320" y="130" font-weight="700" font-size="18">${fmt(stopped?0:c[2])} A</text>
+   <text x="320" y="160" font-size="13" fill="var(--mute)">power</text><text x="320" y="180" font-weight="700" font-size="18">${fmt(stopped?0:c[3])} kW</text>
+   <text x="320" y="210" font-size="13" fill="var(--mute)">winding</text><text x="320" y="230" font-weight="700" font-size="18" fill="${hot}">${c[4]} °C</text>
+   ${stopped?'<text x="155" y="60" text-anchor="middle" font-weight="700" fill="var(--mv)" font-size="18">TRIPPED</text>':''}`;
+   $('mpR').innerHTML=`<p style="margin-top:12px"><b>${c[1]==='—'?'No element operates':'Element: '+c[1]}</b> · ${c[6]}</p><p>${c[7]}</p>`};
+  draw(0,false);
+  $('mpb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;[...$('mpb').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw(k,false);
+   if(C[k][5]===0){runChain(0,'Everything inside its settings. The MPR keeps watching.',false);return}
+   runChain(null,C[k][5]===2?'First the "thermal alarm" window lights so the operator can reduce load; if nothing changes, 49 trips the motor.':`${C[k][1]} operated: Motor-1 VCB is open and locked out by 86.`);
+   setTimeout(()=>draw(k,true),RM?0:2800)})}},
+{n:'86, 95, 80 Trip chain',r(){
+ return `<div><p>Every relay's decision is worthless if the breaker cannot actually open. These three devices guard the trip chain itself. Break something, then press <b>Fault!</b>.</p>
+ <div class="btns" id="tcb"><button type="button" data-k="w" aria-pressed="false">Break the trip-coil wire</button><button type="button" data-k="d" aria-pressed="false">Lose the 110 V DC supply</button><button type="button" id="tcRun">Fault!</button></div>
+ <div id="tcR"></div>
+ <ul class="plain small" style="margin-top:14px"><li><b>86 master trip</b>: receives the trip from any relay, energises the trip coil, and latches. Its flag stays down and blocks closing until someone resets it by hand, so nobody re-energises a faulty circuit by mistake.</li><li><b>95-1, 95-2 trip circuit supervision</b>: pass a tiny current through each trip coil all the time (breaker open or closed). If a wire breaks, lamps 5/8 "trip circuit healthy" go off and the alarm sounds, before a fault finds the problem.</li><li><b>80 DC fail</b>: alarms the moment the 110 V DC is lost. Buzzer 10 and push button PB8 "DC fail accept" belong to it.</li></ul></div>`},
+ init(){let w=false,d=false;const up=()=>{$('tcR').innerHTML=meterRow([['Lamp 5/8 trip circuit healthy',w||d?'OFF':'ON',w||d?'var(--mv)':'var(--ct)'],['95 TCS',w?'ALARM':'normal',w?'var(--mv)':'var(--ct)'],['80 DC fail',d?'ALARM + buzzer':'normal',d?'var(--mv)':'var(--ct)']])};
+  setChain(STD);up();
+  $('tcb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='w')w=!w;else d=!d;b.setAttribute('aria-pressed',b.dataset.k==='w'?w:d);up();$('chainmsg').textContent=w||d?'An alarm is up. In real life: attend to it now, before a fault comes.':'';$('chainmsg').className='msg'});
+  $('tcRun').addEventListener('click',()=>{if(!w&&!d){runChain(null,'Chain healthy: the breaker opened and the fault was cleared.');return}runChain(3,`${d?'No DC: the trip coil has no supply.':'Trip-coil wire broken.'} The breaker stays closed! The upstream breaker (I/C or breaker failure 50Z) must clear the fault, so a much bigger part of the station goes dark. This is exactly why 95 and 80 alarm in advance.`,true)})}},
+{n:'Who trips first',r(){
+ return `<div class="grid2"><div id="dsc"></div>
+ <div><p><b>Discrimination</b> (grading) means only the breaker nearest to the fault opens. Every relay upstream sees the same fault current, but each is set a step slower than the one below it. If the nearest breaker fails, the next one up clears it as <b>backup</b>.</p>
+ <label class="lab" for="dsF">Where is the fault?</label><select id="dsF"><option value="0">EOPD-1 drive cable (LT F3)</option><option value="1">LT busbar</option><option value="2">Aux TF-1 (HT F2)</option><option value="3">Motor-1 cable (HT F4)</option></select>
+ <label class="chk"><input type="checkbox" id="dsS"> The first breaker is stuck and does not open</label>
+ <div class="btns"><button type="button" id="dsRun">Start the fault</button></div><p class="msg" id="dsM" aria-live="polite"></p>
+ <p class="small mute">Times are typical teaching values; the real grading is set in the relay setting chart.</p></div></div>`},
+ init(){const F=[[['LT F3 MCB 32 A',0.01],['LT I/C-1 ACB 51',0.35],['HT F2 VCB 51',0.65],['HT I/C-1 VCB 51',0.95]],[['LT I/C-1 ACB 51',0.35],['HT F2 VCB 51',0.65],['HT I/C-1 VCB 51',0.95]],[['HT F2 VCB 50',0.05],['HT I/C-1 VCB 51',0.95]],[['HT F4 VCB 99/50',0.06],['50Z → HT I/C-1',0.21],['HT I/C-1 VCB 51',0.95]]];
+  let raf=null;const draw=(tt,done)=>{const f=F[+$('dsF').value],mx=1.1;$('dsc').innerHTML=`<div class="tl">${f.map(([n,t],i)=>`<div class="tlr"><span>${n}</span><div class="tlb"><i style="width:${t/mx*100}%" class="${done===i?'hit':''}"></i><b style="left:${Math.min(tt,mx)/mx*100}%"></b></div><em>${t} s</em></div>`).join('')}</div>`};
+  const reset=()=>{cancelAnimationFrame(raf);draw(0,-1);$('dsM').textContent=''};
+  $('dsF').addEventListener('change',reset);$('dsS').addEventListener('change',reset);reset();setChain([['Fault current','flows through all'],['Every relay','starts timing'],['Nearest device','trips first'],['Upstream relays','see current vanish'],['Upstream relays','reset'],['Result','only that circuit off']]);
+  $('dsRun').addEventListener('click',()=>{cancelAnimationFrame(raf);const f=F[+$('dsF').value],k=$('dsS').checked&&f.length>1?1:0,tEnd=f[k][1],t0=performance.now(),slow=RM?0:4;
+   const tick=now=>{const tt=slow?(now-t0)/1000/slow:tEnd;if(tt<tEnd){draw(tt,-1);raf=requestAnimationFrame(tick)}else{draw(tEnd,k);$('dsM').textContent=k?`${f[0][0]} did not open. After ${tEnd} s, ${f[1][0]} cleared it as backup. More of the station is off, but the fault is gone.`:`${f[0][0]} cleared the fault in ${tEnd} s. Every relay above it was still timing, saw the current vanish, and reset. Nothing else went off.`;runChain(null,'')}};
+   raf=requestAnimationFrame(tick)})}}
+];
+let labI=0;
+$('labtabs').innerHTML=LABS.map((l,i)=>`<button type="button" role="tab" data-i="${i}">${l.n}</button>`).join('');
+function showLab(i){labI=i;document.querySelectorAll('#labtabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('labpanel').innerHTML=LABS[i].r();LABS[i].init()}
+$('labtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showLab(+b.dataset.i)});
+showLab(0);
+function drawOC(M,t){const W=520,H=330,L=60,R=500,Tp=20,B=280,lx=x=>L+(Math.log10(x)-0)/(Math.log10(40))*(R-L),ly=y=>B-(Math.log10(y)+2)/(Math.log10(20)+2)*(B-Tp);
+ let p='';for(let m=1.05;m<=12.5;m*=1.05){const tt=0.14*0.15/(m**0.02-1);p+=(p?'L':'M')+lx(m).toFixed(1)+','+ly(Math.min(tt,20)).toFixed(1)}p+=`L${lx(12.5)},${ly(0.05)}L${lx(40)},${ly(0.05)}`;
+ const gx=[1,2,5,10,20,40].map(v=>`<line x1="${lx(v)}" y1="${Tp}" x2="${lx(v)}" y2="${B}" stroke="var(--line)"/><text x="${lx(v)}" y="${B+16}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}×</text>`).join('');
+ const gy=[0.01,0.1,1,10].map(v=>`<line x1="${L}" y1="${ly(v)}" x2="${R}" y2="${ly(v)}" stroke="var(--line)"/><text x="${L-6}" y="${ly(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v} s</text>`).join('');
+ const dot=t?`<circle cx="${lx(Math.min(M,40))}" cy="${ly(t)}" r="8" fill="var(--mv)" stroke="var(--bg)" stroke-width="2"/>`:'';
+ $('oc').innerHTML=`${gx}${gy}<path d="${p}" fill="none" stroke="var(--ct)" stroke-width="3"/><text x="${lx(3)}" y="${ly(0.9)}" font-size="13" fill="var(--ct)" font-weight="700">51 curve</text><text x="${lx(14)}" y="${ly(0.05)-8}" font-size="13" fill="var(--ct)" font-weight="700">50 instant</text>${dot}<text x="${(L+R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">current as a multiple of the 16 A setting</text>`;
+ if(!$('octrack')){const d=document.createElement('div');d.id='octrack';d.className='octrack';d.innerHTML='<i id="octime"></i>';$('oc').after(d)}}
+
+/* ================= emergency panel ================= */
+const EMF=[
+['Spare','MCB 4P 32 A','spare','Spare feeder.',[['Breaker','MCB 4-pole 32 A'],['CT','50/5 A, class 1.0'],['Ammeter','0-50-100 A']]],
+['AC','MCB 4P 32 A','load','Air conditioning (control room). Four-pole because single-phase AC units use the neutral.',[['Breaker','MCB 4-pole 32 A'],['CT','50/5 A']]],
+['Drain M-1','MCCB 32 A + DOL','dol','Drainage pump-1, 5 kW. Keeps seepage water out of the pump house sump. Through a DOL starter panel (16 A contactor, OLR) and junction box; 2 kVAR capacitor at the motor.',[['Breaker','MCCB 3P 32 A, MFM'],['Starter','DOL, 16 A contactor, OLR'],['Cable','1R × 3.5C × 16 sq mm'],['Motor','5 kW + 2 kVAR']]],
+['Drain M-2','MCCB 32 A + DOL','dol','Drainage pump-2, 5 kW, same arrangement as M-1 (standby or duty share).',[['Breaker','MCCB 3P 32 A'],['Starter','DOL, 16 A contactor'],['Motor','5 kW + 2 kVAR']]],
+['Dewater M-1','MCCB 32 A + DOL','dol','Dewatering pump-1, 10 kW. Empties the pump sump / well for maintenance.',[['Breaker','MCCB 3P 32 A'],['Starter','DOL, 25 A contactor'],['Cable','1R × 3.5C × 25 sq mm'],['Motor','10 kW + 5 kVAR']]],
+['Dewater M-2','MCCB 32 A + DOL','dol','Dewatering pump-2, 10 kW.',[['Breaker','MCCB 3P 32 A'],['Starter','DOL, 25 A contactor'],['Motor','10 kW + 5 kVAR']]],
+['Spare','MCCB 63 A','spare','Spare feeder.',[['Breaker','MCCB 3P 63 A']]],
+['Spare','MCCB 63 A','spare','Spare feeder.',[['Breaker','MCCB 3P 63 A']]],
+['Spare','MCCB 125 A','spare','Large spare feeder.',[['Breaker','MCCB 4P 125 A'],['CT','150/5 A']]],
+['Charger','MCCB 125 A','chg','Battery charger (FCBC panel): 40 A isolator, charger, then the 110 V DC bus, battery and DCDB. See the DC system below.',[['Breaker','MCCB 4P 125 A'],['CT','150/5 A'],['Goes to','FCBC battery charger panel']]],
+['Indoor light','MCCB 63 A','load','Indoor lighting.',[['Breaker','MCCB 3P 63 A'],['CT','75/5 A']]],
+['Outdoor light','MCCB 63 A','load','Outdoor and yard lighting.',[['Breaker','MCCB 3P 63 A']]],
+['PH light','MCCB 63 A','load','Pump house hall lighting.',[['Breaker','MCCB 3P 63 A']]],
+['SWGR light','MCCB 63 A','load','Switchgear room lighting, so the HT and LT panels can be operated in a blackout.',[['Breaker','MCCB 3P 63 A']]],
+['EOT crane','MCCB 63 A','load','Supply to the EOT crane, so heavy parts can still be handled during an EB outage.',[['Breaker','MCCB 3P 63 A'],['CT','75/5 A']]],
+['Spare','MCCB 63 A','spare','Spare feeder.',[['Breaker','MCCB 3P 63 A']]],
+['Spare','MCCB 63 A','spare','Spare feeder.',[['Breaker','MCCB 3P 63 A']]],
+['Spare','MCCB 63 A','spare','Spare feeder.',[['Breaker','MCCB 3P 63 A']]]];
+const EMI={m:{t:'Incomer-1: mains from LT panel F1',p:'Normal supply. Comes from LT feeder F1 by 1R × 3.5C × 240 sq mm cable, through a 250 A 4-pole MCCB, then a 250 A power contactor that the AMF opens and closes.',r:[['MCCB','4P 250 A'],['Contactor','250 A, interlocked with DG'],['CT','250/5 A: core-1 metering (TVM, kW, kVAR, A), core-2 for 50, 51, 50N, 51N, core-3 spare'],['Voltage','27/59 relay, voltmeter 0-500 V, R-Y-B lamps']]},
+ d:{t:'Incomer-2: 160 kVA DG through AMF',p:'Backup supply. The AMF panel starts the DG when mains fails and controls both contactors so the two sources are never paralleled.',r:[['Source','160 kVA, 415 V DG set (about 223 A at full load)'],['Cable','1R × 3.5C × 240 sq mm'],['MCCB','4P 250 A'],['Contactor','250 A, interlocked with mains'],['Protection','50, 51, 50N, 51N; 27/59']]}};
+let emSel='m',em={mains:1,dg:'off',c1:1,c2:0},emBusy=false;
+const ex=i=>40+i*53;
+function drawEM(){
+ const live=em.c1&&em.mains||em.c2&&em.dg==='on',bc=live?(em.c2?'var(--dg)':'var(--lv)'):'var(--off)';
+ const ml=em.mains?'var(--lv)':'var(--off)',dl=em.dg==='on'?'var(--dg)':'var(--off)';
+ let o=`<g class="hit${emSel==='m'?' on':''}" tabindex="0" role="button" aria-label="${EMI.m.t}" data-e="m"><rect class="sel" x="360" y="2" width="120" height="186" fill="transparent"/>
+ <text x="420" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--lv)">from LT F1</text>
+ <line x1="420" y1="22" x2="420" y2="120" stroke="${ml}" stroke-width="4" class="${em.mains?'flow':''}"/><line x1="420" y1="140" x2="420" y2="190" stroke="${em.c1&&em.mains?'var(--lv)':'var(--off)'}" stroke-width="4"/>
+ <rect x="406" y="62" width="28" height="28" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="440" y="80" font-size="11">MCCB 250 A</text>
+ <g stroke="currentColor" stroke-width="3"><line x1="406" y1="${em.c1?122:116}" x2="434" y2="${em.c1?122:116}"/><line x1="406" y1="138" x2="434" y2="138"/></g><text x="440" y="134" font-size="11">${em.c1?'contactor ON':'contactor OFF'}</text>
+ </g>
+ <g class="hit${emSel==='d'?' on':''}" tabindex="0" role="button" aria-label="${EMI.d.t}" data-e="d"><rect class="sel" x="560" y="2" width="160" height="186" fill="transparent"/>
+ <circle cx="620" cy="22" r="17" fill="var(--bg)" stroke="${em.dg==='off'?'var(--off)':'var(--dg)'}" stroke-width="3" class="${em.dg==='start'?'pulse':''}"/><text x="620" y="28" text-anchor="middle" font-size="16" fill="var(--dg)">~</text>
+ <text x="644" y="20" font-size="12" font-weight="700">DG 160 kVA</text><text x="644" y="35" font-size="11" fill="var(--mute)">${{off:'off',start:'starting…',on:'running',cool:'cooling'}[em.dg]}</text>
+ <rect x="596" y="44" width="48" height="16" fill="var(--bg)" stroke="var(--dg)"/><text x="620" y="56" text-anchor="middle" font-size="10" font-weight="700">AMF</text>
+ <line x1="620" y1="60" x2="620" y2="120" stroke="${dl}" stroke-width="4" class="${em.dg==='on'?'flow':''}"/><line x1="620" y1="140" x2="620" y2="190" stroke="${em.c2&&em.dg==='on'?'var(--dg)':'var(--off)'}" stroke-width="4"/>
+ <rect x="606" y="62" width="28" height="28" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="640" y="80" font-size="11">MCCB 250 A</text>
+ <g stroke="currentColor" stroke-width="3"><line x1="606" y1="${em.c2?122:116}" x2="634" y2="${em.c2?122:116}"/><line x1="606" y1="138" x2="634" y2="138"/></g><text x="640" y="134" font-size="11">${em.c2?'contactor ON':'contactor OFF'}</text></g>
+ <line x1="434" y1="128" x2="606" y2="128" stroke="var(--il)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="520" y="150" text-anchor="middle" font-size="11" fill="var(--il)">electrical interlock</text>
+ <line x1="20" y1="190" x2="980" y2="190" stroke="${bc}" stroke-width="8"/><text x="20" y="180" font-size="12" fill="var(--mute)">415 V bus 250 A</text>`;
+ EMF.forEach((f,i)=>{const x=ex(i),sp=f[2]==='spare',c=live&&!sp?bc:'var(--off)';
+  o+=`<g class="hit${emSel===i?' on':''}" tabindex="0" role="button" aria-label="${f[0]}" data-e="${i}"><rect class="sel" x="${x-25}" y="196" width="50" height="270" fill="transparent"/>
+  <line x1="${x}" y1="190" x2="${x}" y2="330" stroke="${c}" stroke-width="3" ${sp?'stroke-dasharray="5 4"':''} class="${live&&!sp?'flow':''}"/>
+  <rect x="${x-8}" y="212" width="16" height="22" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><ellipse cx="${x}" cy="252" rx="8" ry="3.5" fill="none" stroke="var(--ct)" stroke-width="2"/>
+  ${f[2]==='dol'?`<rect x="${x-14}" y="268" width="28" height="16" fill="var(--bg)" stroke="var(--ct)" stroke-width="1.3"/><text x="${x}" y="280" text-anchor="middle" font-size="9" font-weight="700">DOL</text><circle cx="${x}" cy="318" r="11" fill="var(--bg)" stroke="${c}" stroke-width="2"/><text x="${x}" y="322" text-anchor="middle" font-size="10" font-weight="700">M</text>`:''}
+  ${f[2]==='chg'?`<rect x="${x-12}" y="300" width="24" height="18" fill="var(--bg)" stroke="var(--dc)" stroke-width="1.6"/><text x="${x}" y="313" text-anchor="middle" font-size="9">~/=</text>`:''}
+  <text transform="translate(${x+4},342) rotate(60)" font-size="12" font-weight="700">${f[0]}</text></g>`});
+ $('emsvg').innerHTML=o;
+ const d=typeof emSel==='number'?{t:`Feeder ${emSel+1} · ${EMF[emSel][0]}`,p:EMF[emSel][3],r:EMF[emSel][4]}:EMI[emSel];info($('eminfo'),d);
+}
+$('emsvg').addEventListener('click',e=>{const g=e.target.closest('[data-e]');if(!g)return;const v=g.dataset.e;emSel=isNaN(+v)?v:+v;drawEM()});
+$('emsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-e]');if(g){e.preventDefault();const v=g.dataset.e;emSel=isNaN(+v)?v:+v;drawEM();$('emsvg').querySelector(`[data-e="${v}"]`)?.focus()}}});
+function seq(steps,done){emBusy=true;$('emfail').disabled=$('emback').disabled=true;$('emlog').innerHTML='';let t=0;
+ steps.forEach(([dt,txt,patch])=>{t+=RM?0:dt*1000;setTimeout(()=>{Object.assign(em,patch);drawEM();const li=document.createElement('li');li.textContent=txt;$('emlog').append(li)},t)});
+ setTimeout(()=>{emBusy=false;done()},t+50)}
+$('emfail').addEventListener('click',()=>seq([
+ [0,'EB / mains supply lost: incomer-1 voltage falls to zero. Bus is dead.',{mains:0}],
+ [1.4,'27 undervoltage on incomer-1 confirms the failure (time delay rules out a brief dip).',{}],
+ [1.4,'AMF opens the mains contactor.',{c1:0}],
+ [1.2,'AMF cranks the DG.',{dg:'start'}],
+ [2.2,'DG reaches 415 V, 50 Hz.',{dg:'on'}],
+ [1.2,'AMF checks the mains contactor is open (interlock), then closes the DG contactor. Bus is live on DG.',{c2:1}],
+ [1.0,'Lighting, crane, drainage and dewatering pumps (must be restarted), AC and battery charger are back on DG.',{}]],
+ ()=>{$('emback').disabled=false}));
+$('emback').addEventListener('click',()=>seq([
+ [0,'Mains returns: voltage is back on incomer-1 side, up to the open mains contactor.',{mains:1}],
+ [1.6,'AMF waits for mains to stay healthy for its set time.',{}],
+ [1.4,'AMF opens the DG contactor. Bus is dead for a moment.',{c2:0}],
+ [1.0,'Interlock satisfied: AMF closes the mains contactor. Bus is live on mains.',{c1:1}],
+ [1.0,'DG runs off-load for a few minutes to cool down.',{dg:'cool'}],
+ [2.0,'DG stops. AMF is ready for the next failure.',{dg:'off'}]],
+ ()=>{$('emfail').disabled=false}));
+drawEM();
+}
+</script>
+</body>
+</html>

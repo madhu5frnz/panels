@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BW LIS HT and LT panels explained</title>
-<meta name="claude:search" content="A beginner's illustrated guide to reading the single line diagrams (SLDs) of a lift irrigation pump house's 415 V LT panel, emergency panel and 220 V DC system, with the 11 kV HT panel section to follow. Every symbol is explained with a water-pipe comparison, and animated diagrams show current flowing through the whole pump house, a relay tripping a breaker step by step for overloads, short circuits and earth faults, a DOL pump starter, and a mains failure with DG changeover.">
+<meta name="claude:search" content="A beginner's illustrated guide to reading the single line diagrams (SLDs) of a lift irrigation pump house's 11 kV HT panel, 415 V LT panel, emergency panel and 220 V DC system. Every symbol is explained with a water-pipe comparison, and animated diagrams show current flowing through the whole pump house, a relay tripping a breaker step by step for overloads, short circuits and earth faults, a DOL pump starter, and a mains failure with DG changeover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -106,26 +106,28 @@ input[type=range]{accent-color:var(--lv)}
 
 <header class="hero">
 <div class="wrap">
-<h1>From the 11 kV bus to every light and pump: the BW LIS panels, from scratch</h1>
-<p class="lead">At Bothalapalem–Wadapally LIS the <b style="color:var(--mv)">11 kV HT panel</b> runs the main pump motors. Two of its feeders drop power to 415 V through auxiliary transformers, and the <b style="color:var(--lv)">LT panel</b> shares it out. The <b style="color:var(--dg)">emergency panel</b> and a DG set keep the essentials alive in a blackout, and a 220 V battery keeps every breaker able to trip.</p>
+<h1>From the 132 kV grid to every pump and light: the BW LIS panels, from scratch</h1>
+<p class="lead">At Bothalapalem–Wadapally LIS, power arrives at 132 kV and is stepped down to 11 kV. The <b style="color:var(--mv)">HT panel</b> shares it out to the two 4000 kW pump motors. Two of its feeders drop power to 415 V through auxiliary transformers, and the <b style="color:var(--lv)">LT panel</b> shares it out. The <b style="color:var(--dg)">emergency panel</b> and a DG set keep the essentials alive in a blackout, and a 220 V battery keeps every breaker able to trip.</p>
 
 <figure style="margin:20px 0 0">
 <div class="wide"><svg viewBox="0 0 1000 350" role="img" aria-label="Power flow at BW LIS: grid supply to the 11 kV HT panel feeding the main pump motors; HT feeders F2 and F8 feed two 500 kVA auxiliary transformers to the 415 V LT panel, which feeds station loads and the emergency panel; a 250 kVA DG backs up the emergency panel; a battery charger and 220 V battery feed the DC board.">
 <g font-size="14">
-<rect x="10" y="38" width="130" height="74" rx="4" fill="var(--hvbg)" stroke="var(--hv)" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="75" y="68" text-anchor="middle" font-weight="700" fill="var(--hv)">Grid supply</text>
-<text x="75" y="88" text-anchor="middle" fill="var(--mute)" font-size="13">on HT sheet</text>
-<line class="flow" x1="140" y1="75" x2="338" y2="75" stroke="var(--mv)" stroke-width="5"/>
-<text x="240" y="62" text-anchor="middle" fill="var(--mute)" font-size="13">incomers</text>
-<rect x="340" y="28" width="250" height="100" rx="4" fill="var(--mvbg)" stroke="var(--mv)" stroke-width="2.5" stroke-dasharray="8 5"/>
+<rect x="10" y="38" width="130" height="74" rx="4" fill="var(--hvbg)" stroke="var(--hv)" stroke-width="2"/>
+<text x="75" y="68" text-anchor="middle" font-weight="700" fill="var(--hv)">EB grid</text>
+<text x="75" y="88" text-anchor="middle" fill="var(--hv)">132 kV</text>
+<line class="flow" x1="140" y1="75" x2="198" y2="75" stroke="var(--hv)" stroke-width="5"/>
+<circle cx="220" cy="75" r="22" fill="none" stroke="var(--hv)" stroke-width="3"/><circle cx="250" cy="75" r="22" fill="none" stroke="var(--mv)" stroke-width="3"/>
+<text x="235" y="126" text-anchor="middle" font-weight="700">2 power transformers</text><text x="235" y="144" text-anchor="middle" fill="var(--mute)">132 → 11 kV, 12 MVA each</text>
+<line class="flow" x1="272" y1="75" x2="338" y2="75" stroke="var(--mv)" stroke-width="5"/>
+<rect x="340" y="28" width="250" height="100" rx="4" fill="var(--mvbg)" stroke="var(--mv)" stroke-width="2.5"/>
 <line x1="355" y1="96" x2="575" y2="96" stroke="var(--mv)" stroke-width="6"/>
 <text x="465" y="58" text-anchor="middle" font-weight="700" font-size="20" fill="var(--mv)">HT panel · 11 kV</text>
-<text x="465" y="80" text-anchor="middle" fill="var(--mute)">sheet 01/03 awaited</text>
+<text x="465" y="80" text-anchor="middle">10 cubicles, one busbar</text>
 <path class="flow" d="M590,75 H650 V48 H722 M650,75 V112 H722" fill="none" stroke="var(--mv)" stroke-width="5"/>
 <circle cx="746" cy="48" r="22" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/><text x="746" y="54" text-anchor="middle" font-weight="700" font-size="18">M</text>
 <circle cx="746" cy="112" r="22" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/><text x="746" y="118" text-anchor="middle" font-weight="700" font-size="18">M</text>
-<text x="780" y="44" font-weight="700">Pump motor-1</text><text x="780" y="62" fill="var(--mute)">11 kV, soft starter</text>
-<text x="780" y="108" font-weight="700">Pump motor-2</text><text x="780" y="126" fill="var(--mute)">11 kV, soft starter</text>
+<text x="780" y="44" font-weight="700">Pump motor-1</text><text x="780" y="62" fill="var(--mute)">11 kV, 4000 kW</text>
+<text x="780" y="108" font-weight="700">Pump motor-2</text><text x="780" y="126" fill="var(--mute)">11 kV, 4000 kW</text><text x="780" y="158" fill="var(--mute)" font-size="13">+ 170 kVAR capacitor bank</text>
 <line class="flow" x1="465" y1="128" x2="465" y2="168" stroke="var(--mv)" stroke-width="4"/>
 <text x="455" y="152" text-anchor="end" fill="var(--mute)" font-size="13">HT F2 and F8</text>
 <circle cx="465" cy="184" r="16" fill="none" stroke="var(--mv)" stroke-width="3"/>
@@ -153,13 +155,13 @@ input[type=range]{accent-color:var(--lv)}
 <line x1="135" y1="218" x2="135" y2="252" stroke="var(--dg)" stroke-width="4" stroke-dasharray="5 4"/>
 </g>
 </svg></div>
-<figcaption class="small mute" style="margin-top:8px">The whole BW pump house on one page. The dashed red box is the HT panel: its drawing (sheet 01/03) is still to come, so that part shows only what the LT and emergency sheets tell us. Colours: red 11 kV, blue 415 V, gold DG and DC.</figcaption>
+<figcaption class="small mute" style="margin-top:8px">The whole BW pump house (2 × 4 MW) on one page. Colours: purple 132 kV, red 11 kV, blue 415 V, gold DG and DC.</figcaption>
 </figure>
 </div>
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#basics">Basics</a><a href="#symbols">Symbols</a><a href="#flow">Current flow</a><a href="#ht">HT panel</a><a href="#lt">LT panel</a><a href="#incomer">Inside an incomer</a><a href="#ct">How a CT works</a><a href="#relaysim">Relay in action</a><a href="#earth">Earth fault</a><a href="#relays">Relay numbers</a><a href="#emergency">Emergency panel</a><a href="#dol">Pump starter</a><a href="#dc">DC system</a><a href="#drawing">Reading the sheet</a><a href="#check">Points to check</a><a href="#glossary">Glossary</a>
+<a href="#basics">Basics</a><a href="#symbols">Symbols</a><a href="#flow">Current flow</a><a href="#ht">HT panel</a><a href="#motor">Motor feeder</a><a href="#busdiff">Bus differential</a><a href="#lt">LT panel</a><a href="#incomer">Inside an incomer</a><a href="#ct">How a CT works</a><a href="#relaysim">Relay in action</a><a href="#earth">Earth fault</a><a href="#relays">Relay numbers</a><a href="#emergency">Emergency panel</a><a href="#dol">Pump starter</a><a href="#dc">DC system</a><a href="#drawing">Reading the sheet</a><a href="#advisor">Advisor conditions</a><a href="#check">Points to check</a><a href="#glossary">Glossary</a>
 </nav>
 
 <main>
@@ -224,20 +226,111 @@ input[type=range]{accent-color:var(--lv)}
 </div>
 <div class="info" id="flinfo" aria-live="polite"></div>
 </div>
-<p class="small mute" style="margin-top:12px">The HT panel part is drawn from what the LT and emergency sheets say about it; its own details come with sheet 01/03.</p>
+
 </div></section>
 <section id="ht" style="background:var(--mvbg)"><div class="wrap">
-<h2>The HT panel: waiting for sheet 01/03</h2>
-<div class="wait">
-<p><b>This section needs the BW HT SLD (IE/J070/B/SLD/25-26, page 01/03).</b> Only the LT panel (page 02/03) and emergency panel (page 03/03) have been shared so far. Once page 01/03 comes in, this becomes a clickable HT board like the LT one below: every cubicle, breaker, CT and relay, with the incomer interlock.</p>
-<p style="margin-bottom:.4em"><b>What the other two BW sheets already tell us about the HT side:</b></p>
-<ul class="plain">
-<li>The HT bus is <b>11 kV</b>: the auxiliary transformers are 11/0.415 kV.</li>
-<li><b>HT feeder F2</b> feeds auxiliary transformer-1 and <b>HT feeder F8</b> feeds auxiliary transformer-2, both 500 kVA dry type. The same feeder numbers are used at DBC.</li>
-<li>The DC board on the emergency sheet has an MCB each for the <b>HT panel</b> and for <b>soft starter-1 and soft starter-2</b>, so there are two main pump motors, each started through a soft starter. The DC board labels them "4000 KW SOFTSTARTER". Treat the motor rating as unconfirmed until the HT sheet shows it.</li>
-</ul>
+<h2>The HT panel: ten cubicles on one 11 kV busbar</h2>
+<p>The HT panel ("11 kV indoor switchgear") is a row of ten steel cubicles, F1 to F10 from left to right, exactly as on sheet 01/03. One aluminium busbar (1000 A, 40 kA for 1 s, 100 × 10 mm) runs through all of them. Two cubicles bring power <b>in</b> (incomers F5 and F6, each from a 132/11 kV, 12 MVA power transformer); eight send it <b>out</b>. <b>Click any cubicle</b> to read what it does, and click an incomer's breaker to open or close it.</p>
+<div class="grid2 g21">
+<div class="board"><div class="wide"><svg id="htsvg" viewBox="0 0 1000 430" role="img" aria-label="Interactive HT panel: incomers F5 and F6 from the top feed an 11 kV busbar; eight outgoing feeders F1 to F4 and F7 to F10 go down to capacitor, auxiliary transformers, motors and spares."></svg></div>
+<p id="htmsg" class="msg" aria-live="polite"></p>
+<div class="btns"><button id="b1" type="button">Close or open I/C-1 VCB</button><button id="b2" type="button">Close or open I/C-2 VCB</button></div>
+</div>
+<div class="info" id="htinfo" aria-live="polite" style="border-color:var(--mv)"></div>
+</div>
+<div class="note"><p><b>Why only one incomer at a time?</b> Notes 7, 11 and 15 on the HT sheet say the incomers are "energized individually for power redundancy only, not for any kind of paralleling operation", with an electrical and mechanical interlock between the two incomer VCBs (the dashed line). Two 12 MVA transformers in parallel would roughly double the fault current the switchgear must break. So one incomer feeds the board and the other stands by. Try closing both above.</p></div>
+<div class="nums">
+<div><span class="big" style="color:var(--mv)">≈ 630 A</span><p>Full load of one 12 MVA transformer at 11 kV. The incomer VCB is rated 1000 A, its CT 700/5 A.</p></div>
+<div><span class="big" style="color:var(--mv)">≈ 240 A</span><p>What one 4000 kW pump motor draws at 11 kV. Its feeder VCB is 630 A, its CT 600/5 A.</p></div>
+<div><span class="big" style="color:var(--mv)">≈ 26 A</span><p>A 500 kVA auxiliary transformer at 11 kV. Its feeder CT is only 75/5 A.</p></div>
 </div>
 </div></section>
+
+<section id="motor"><div class="wrap">
+<h2>Inside a motor feeder: busbar to pump</h2>
+<div class="grid2">
+<figure style="margin:0">
+<svg viewBox="0 0 540 560" role="img" aria-label="HT motor feeder F4 from top to bottom: busbar, 630 A VCB, feeder PT, CT 600/5 with four cores to meters, MPR 99, spare and excitation panel, 87B CT, 3R x 3C x 185 cable, motor-end CT for motor differential, motor M-1 4000 kW with field winding fed by excitation transformer and panel, FCMA soft starter.">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--il)"/></marker></defs>
+<g font-size="13.5">
+<line x1="40" y1="24" x2="500" y2="24" stroke="var(--mv)" stroke-width="8"/><text x="500" y="14" text-anchor="end" fill="var(--mv)" font-weight="700">11 kV busbar</text>
+<line x1="150" y1="24" x2="150" y2="470" stroke="var(--mv)" stroke-width="4"/>
+<rect x="132" y="50" width="36" height="42" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/><text x="150" y="76" text-anchor="middle" font-size="12" font-weight="700">52</text>
+<text x="126" y="68" text-anchor="end" font-weight="700">1  VCB</text><text x="126" y="84" text-anchor="end" fill="var(--mute)" font-size="12.5">630 A, 40 kA</text>
+<circle cx="150" cy="118" r="5" fill="var(--mv)"/><line x1="150" y1="118" x2="96" y2="118" stroke="var(--pt)" stroke-width="2"/>
+<circle cx="84" cy="118" r="10" fill="none" stroke="var(--pt)" stroke-width="2"/><circle cx="84" cy="131" r="10" fill="none" stroke="var(--pt)" stroke-width="2"/>
+<text x="70" y="160" text-anchor="middle" font-weight="700">2  PT</text><text x="70" y="176" text-anchor="middle" fill="var(--mute)" font-size="12.5">→ 27/59, 0-12 kV</text>
+<g fill="none" stroke="var(--ct)" stroke-width="2.5"><ellipse cx="150" cy="196" rx="14" ry="6"/><ellipse cx="150" cy="214" rx="14" ry="6"/><ellipse cx="150" cy="232" rx="14" ry="6"/><ellipse cx="150" cy="250" rx="14" ry="6"/></g>
+<text x="126" y="222" text-anchor="end" font-weight="700">3  CT, 4 cores</text><text x="126" y="238" text-anchor="end" fill="var(--mute)" font-size="12.5">600/5 A</text>
+<g stroke="var(--ct)" stroke-width="1.5"><line x1="164" y1="196" x2="290" y2="196"/><line x1="164" y1="214" x2="290" y2="214"/><line x1="164" y1="232" x2="290" y2="232"/><line x1="164" y1="250" x2="290" y2="250"/></g>
+<rect x="290" y="182" width="230" height="80" rx="3" fill="var(--bg)" stroke="var(--line)"/>
+<text x="300" y="200" font-size="12.5"><tspan font-weight="700">core 1</tspan> → MFM, kW, kVAR, cos φ, A</text>
+<text x="300" y="218" font-size="12.5"><tspan font-weight="700">core 2</tspan> 5P10 → 99 MPR</text>
+<text x="300" y="236" font-size="12.5"><tspan font-weight="700">core 3</tspan> → spare</text>
+<text x="300" y="254" font-size="12.5"><tspan font-weight="700">core 4</tspan> → excitation panel</text>
+<rect x="340" y="100" width="160" height="40" rx="3" fill="var(--bg)" stroke="var(--il)" stroke-width="2"/><text x="420" y="125" text-anchor="middle" font-weight="700" fill="var(--il)">99 MPR → 86</text>
+<path d="M420,182 V144" fill="none" stroke="var(--il)" stroke-width="2" marker-end="url(#ar3)"/>
+<path d="M340,120 Q240,110 172,80" fill="none" stroke="var(--il)" stroke-width="2" marker-end="url(#ar3)"/><text x="250" y="96" fill="var(--il)" font-size="12">trip, 220 V DC</text>
+<ellipse cx="150" cy="290" rx="14" ry="6" fill="none" stroke="var(--ct)" stroke-width="2.5"/><line x1="164" y1="290" x2="290" y2="290" stroke="var(--ct)" stroke-width="1.5"/>
+<text x="296" y="295" font-size="12.5">700/5 A PS → 87B bus differential</text><text x="126" y="295" text-anchor="end" font-weight="700">4  87B CT</text>
+<g stroke="var(--mv)" stroke-width="2"><line x1="140" y1="318" x2="160" y2="326"/><line x1="140" y1="326" x2="160" y2="334"/></g>
+<text x="126" y="330" text-anchor="end" font-weight="700">5  Cable</text><text x="126" y="346" text-anchor="end" fill="var(--mute)" font-size="12.5">3R × 3C × 185 sq mm</text>
+<rect x="132" y="356" width="36" height="24" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="150" y="373" text-anchor="middle" font-size="10" font-weight="700">FCMA</text>
+<text x="176" y="372" font-size="12.5">6  soft starter, 11 kV, 4000 kW</text>
+<ellipse cx="150" cy="402" rx="14" ry="6" fill="none" stroke="var(--ct)" stroke-width="2.5"/><line x1="164" y1="402" x2="290" y2="402" stroke="var(--ct)" stroke-width="1.5"/>
+<text x="296" y="407" font-size="12.5">motor-end CT 600/5 A → 99 (87M)</text>
+<circle cx="150" cy="494" r="26" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/><text x="150" y="500" text-anchor="middle" font-weight="700" font-size="18">M</text>
+<text x="112" y="490" text-anchor="end" font-weight="700">7  Motor M-1</text><text x="112" y="506" text-anchor="end" fill="var(--mute)" font-size="12.5">11 kV, 4000 kW</text>
+<path d="M176,494 H230" stroke="#8d6e63" stroke-width="2.5" fill="none"/><path d="M230,484 q6,5 0,10 q6,5 0,10" stroke="#8d6e63" stroke-width="2" fill="none"/>
+<rect x="280" y="470" width="120" height="44" rx="3" fill="var(--bg)" stroke="#8d6e63" stroke-width="2"/><text x="340" y="490" text-anchor="middle" font-weight="700">excitation</text><text x="340" y="506" text-anchor="middle" font-size="12">panel-1 (DC field)</text>
+<path d="M236,494 H280" stroke="#8d6e63" stroke-width="2.5" fill="none"/>
+<path d="M150,140 H470 V470" fill="none" stroke="#8d6e63" stroke-width="2" stroke-dasharray="5 4"/><text x="476" y="320" font-size="12" fill="#8d6e63" transform="rotate(90 476 320)">excitation T/F, 1R × 3C × 50</text>
+<text x="252" y="540" text-anchor="middle" font-size="12" fill="var(--mute)">field winding of the synchronous motor</text>
+</g></svg>
+<figcaption class="small mute">Motor feeder F4 (M-1), simplified. F7 (M-2) is the same; F3 is a fully equipped spare.</figcaption>
+</figure>
+<div>
+<ol class="plain">
+<li><b>VCB (marked 52).</b> A vacuum circuit breaker on a wheeled truck: racked to <i>service</i>, <i>test</i> or <i>isolated</i>. Lamps show VCB ON, OFF, AUTO TRIP, SPRING CHARGED, TEST and SERVICE, and trip circuit healthy for coil-1 and coil-2. It closes, trips and charges its spring on 220 V DC (control supply box on the sheet), so it still trips when AC is gone.</li>
+<li><b>Feeder PT.</b> Every BW feeder has its own PT (11 kV/√3 / 110 V/√3) for its 27/59 relay, voltmeter and the voltage input of its meters and MPR.</li>
+<li><b>CT with four cores.</b> 600/5 A: 240 A of motor current becomes 2 A. Core 1 (class 0.5) meters; core 2 (5P10) feeds the motor protection relay 99; core 3 spare; core 4 goes to the excitation panel.</li>
+<li><b>87B CT.</b> A separate 700/5 A PS-class CT whose only job is the bus differential relay (next section).</li>
+<li><b>Cable</b> to the motor: 3 runs of 3-core 185 sq mm 11 kV aluminium XLPE.</li>
+<li><b>FCMA soft starter</b> (11 kV, 4000 kW). Starts the pump gently, so the motor does not pull 5 to 6 times its current from the grid at switch-on.</li>
+<li><b>Motor and its field.</b> A synchronous motor: the stator is fed at 11 kV, the rotor needs DC in its field winding, supplied by the excitation panel through a small excitation transformer tapped off the feeder. A second CT at the motor end lets relay 99 compare current going in and coming out of the winding (87M motor differential).</li>
+</ol>
+<p class="small mute">Drawing note: M-2's excitation transformer is written "21KV/**V" and M-1's "11KV/**V"; the secondary voltage is blank on both. 21 kV is a typo; ask for both to be completed.</p>
+</div>
+</div>
+<h3 style="margin-top:26px">What the motor protection relay (99) watches</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Code</th><th>Protection</th><th>Pump-house situation that sets it off</th></tr></thead>
+<tbody>
+<tr><td class="code">32</td><td>Under power</td><td>Pump runs dry or loses suction (sump level low, valve closed), so the motor draws too little power.</td></tr>
+<tr><td class="code">40</td><td>Field failure</td><td>Excitation panel trips or the field circuit opens; a synchronous motor then slips out of step.</td></tr>
+<tr><td class="code">46</td><td>Negative phase sequence</td><td>One phase missing or the three voltages badly unbalanced; the rotor overheats.</td></tr>
+<tr><td class="code">49</td><td>Thermal overload</td><td>Motor runs above full load for too long (choked impeller, high head).</td></tr>
+<tr><td class="code">50 / 51</td><td>Overcurrent</td><td>Cable or winding short circuit (50), locked rotor or overload (51).</td></tr>
+<tr><td class="code">50N / 51N</td><td>Earth fault</td><td>Cable or winding insulation breaks down to earth.</td></tr>
+<tr><td class="code">64R / 64S</td><td>Rotor / stator earth fault</td><td>Insulation failure inside the rotor field or stator winding.</td></tr>
+<tr><td class="code">81H / 81L</td><td>Over / under frequency</td><td>Grid frequency out of range.</td></tr>
+<tr><td class="code">50Z</td><td>Breaker failure</td><td>The VCB was told to trip but did not; the relay trips the incomer instead.</td></tr>
+<tr><td class="code">87M</td><td>Motor differential</td><td>Current in ≠ current out of the winding: an internal winding fault.</td></tr>
+<tr><td class="code">23</td><td>Temperature scanner (separate)</td><td>8 channels of winding and bearing temperature; alarm, then trip.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="busdiff" style="background:var(--panel)"><div class="wrap">
+<h2>Bus differential (87B): what goes in must come out</h2>
+<p>The busbar is like a junction box in a pipe network: the water flowing in must equal the water flowing out. Relay <b>87B</b> adds up the currents from the 87B CTs of all ten cubicles. If the busbar is healthy the sum is zero. If something on the busbar itself fails, current flows in but goes into the fault instead of out of a feeder, the sum is no longer zero, and 87B trips <b>every</b> breaker on the board at once through its 86 lockout. Try the three cases.</p>
+<div class="btns"><button type="button" data-bd="ok">Healthy running</button><button type="button" data-bd="out">Fault on M-1 cable (outside the bus)</button><button type="button" data-bd="in">Fault on the busbar itself</button></div>
+<div class="grid2 g21" style="margin-top:14px">
+<div class="board"><div class="wide"><svg id="bdsvg" viewBox="0 0 800 330" role="img" aria-label="Busbar with current arrows from the incomer and to each feeder, and the 87B sum."></svg></div></div>
+<div class="info" id="bdinfo" aria-live="polite" style="border-color:var(--mv)"></div>
+</div>
+<p class="small mute" style="margin-top:12px">The R3 sheet also draws a CT on the busbar itself (700/5 A, near F6) wired to 87B. The Advisor asked for it to be removed, because the feeder CTs already give the complete in-and-out sum.</p>
+</div></section>
+
 
 <section id="lt" style="background:var(--lvbg)"><div class="wrap">
 <h2>The LT panel: two halves joined by a bus coupler</h2>
@@ -369,7 +462,7 @@ input[type=range]{accent-color:var(--lv)}
 </div></section>
 <section id="relays"><div class="wrap">
 <h2>Relay numbers are a standard code</h2>
-<p>The circles with numbers in them (50, 51, 86…) are ANSI device numbers, used worldwide. The LT and emergency sheets use only these few. "N" after a number means the earth (neutral) version of it. The HT sheet will add more, such as motor protection.</p>
+<p>The circles with numbers in them (50, 51, 86…) are ANSI device numbers, used worldwide. "N" after a number means the earth (neutral) version of it. The motor relay 99 has its own table in the motor feeder section.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Code</th><th>Name</th><th>What it watches for, in plain words</th><th>Where on BW</th></tr></thead>
 <tbody id="relaybody"></tbody>
@@ -444,7 +537,7 @@ input[type=range]{accent-color:var(--lv)}
 
 <section id="drawing"><div class="wrap">
 <h2>Reading the BW sheets</h2>
-<p>Both BW sheets are drawing IE/J070/B/SLD/25-26, revision R3 of 29.07.2026, by Integrated Engineering for Kaveri–Santha–MEIL (JV). The "B" in the number is Bothalapalem; DBC sheets carry "D". Page 02/03 is the LT panel and page 03/03 the emergency panel; page 01/03 is the HT panel.</p>
+<p>All three BW sheets are drawing IE/J070/B/SLD/25-26, revision R3 of 29.07.2026, by Integrated Engineering for Kaveri–Santha–MEIL (JV). The "B" in the number is Bothalapalem; DBC sheets carry "D". Page 01/03 is the HT panel, 02/03 the LT panel and 03/03 the emergency panel. All three carry the Advisor's green signature of 23.10.2026.</p>
 <h3>Where things are on the sheet</h3>
 <ul class="plain">
 <li><b>Top centre:</b> the supply arrives (incomers). Follow it down to the long horizontal busbar.</li>
@@ -470,15 +563,34 @@ input[type=range]{accent-color:var(--lv)}
 </tbody></table></div>
 </div></section>
 
+<section id="advisor" style="background:var(--dgbg)"><div class="wrap">
+<h2>What the Advisor (LIS) asked to change, in plain words</h2>
+<p>Lr. No. ADV/LIS/AEE7/BP LIS/HT LT SLD/D.No.531/2026 dt 23.10.2026, to the CE Irrigation Nalgonda (ref. CE Lr. No. CE/Irr/DCE/OT3/AEE5/Div.3/4 LIS/3419 dt 29.09.2026), vetted the revised HT and LT SLDs of Bothalapalem–Wadapally LIS (2 × 4 MW). They were found generally in order and cleared for approval with these conditions. They match the DBC letter (D.No.532) word for word. On the HT sheet the "50N, 51N" additions are already hand-written in green on feeders F1, F2, F8, F9 and F10.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Applies to</th><th>Condition</th><th>Why, in plain words</th></tr></thead>
+<tbody>
+<tr><td>HT and LT</td><td>Fuses for the bus-bar phase indication lamps</td><td>So a shorted lamp cannot become a fault on the busbar.</td></tr>
+<tr><td>HT and LT</td><td>Individual CTs instead of cores for all feeders</td><td>One failed CT then takes out only one function, not metering and protection together.</td></tr>
+<tr><td>HT</td><td>Remove the CT on the busbar; connect the CTs of all incomers and outgoing feeders to 87B, which operates when their sum exceeds the set limit</td><td>Bus differential works by comparing everything going in with everything going out (see the 87B section). A CT on the bus itself adds nothing.</td></tr>
+<tr><td>HT</td><td>50N and 51N on the outgoing feeders</td><td>Dedicated earth-fault protection on every outgoing circuit, not only on the motors' MPR.</td></tr>
+<tr><td>LT</td><td>Bus coupler CTs for protection, measurement and spare</td><td>So the coupler is protected and metered like the incomers (point B6).</td></tr>
+<tr><td>LT</td><td>The two 100 A spare feeders: one for a 415 V capacitor bank, the other as its spare</td><td>Power factor correction on the LT side (point B7).</td></tr>
+<tr><td>Emergency</td><td>No comments</td><td>Cleared as drawn.</td></tr>
+</tbody></table></div>
+</div></section>
 <section id="check"><div class="wrap">
 <h2>Points to check on the BW sheets</h2>
-<p>These came out of the 18 Nov 2026 check of the BW sheets against the 500 kVA transformer documents (JC 9302). Several mirror what the Advisor (LIS) asked for on the DBC sheets.</p>
+<p>B1 to B8 came out of the 18 Nov 2026 check of the BW LT and emergency sheets against the 500 kVA transformer documents (JC 9302). H1 to H4 are from the HT sheet.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>No.</th><th>What the sheet shows</th><th>Why it matters, in plain words</th></tr></thead>
 <tbody>
 <tr><td>B1</td><td>LT incomers drawn as 2R × 3.5C × 400 sq mm cable; the transformer GA shows an LV bus duct</td><td>Both cannot be right. One drawing must change before the transformer is built.</td></tr>
 <tr><td>B2</td><td>Incomer earth-fault relay (51N) works from the three phase CTs; the transformer's neutral CT (700/1) is not used</td><td>On a 4-wire system, normal unbalanced neutral current can trip it falsely. Using the neutral CT is the cleaner way.</td></tr>
-<tr><td>B3</td><td>Transformer winding temperature and door-switch trips belong to HT feeders F2 and F8</td><td>Can only be checked on the HT sheet, which has not been shared.</td></tr>
+<tr><td>B3</td><td>Transformer winding temperature and door-switch trips belong to HT feeders F2 and F8</td><td>The HT sheet shows only 50/51, 86, 80 and 95 on F2 and F8: no winding-temperature (49/26) or door-switch trip inputs. Ask for them to be added.</td></tr>
+<tr><td>H1</td><td>HT: bus CT (700/5 A) still drawn and wired to 87B</td><td>Advisor condition: remove it; 87B sums the feeder CTs.</td></tr>
+<tr><td>H2</td><td>HT: CTs drawn as one CT with 3 to 5 cores</td><td>Advisor condition: individual CTs for every feeder.</td></tr>
+<tr><td>H3</td><td>HT: M-2 excitation transformer "21KV/**V"; secondary voltage blank on both</td><td>Typo for 11 kV; the excitation voltage must be stated.</td></tr>
+<tr><td>H4</td><td>HT: motor-end CT cores are class PS on M-1 but 5P10 on M-2</td><td>The two motors should match; 87M needs PS class.</td></tr>
 <tr><td>B4</td><td>Note 1c: ACB fault level 50 kA, but the bus is 25 kA</td><td>Should match. The calculated fault at the LT bus is about 15.5 kA, so 25 kA is enough.</td></tr>
 <tr><td>B5</td><td>ACB poles (3 or 4) and transformer neutral earthing not shown</td><td>Decides how the neutral is switched and earthed.</td></tr>
 <tr><td>B6</td><td>Incomer CT drawn as one CT with three cores; no CT on the bus coupler</td><td>For DBC the Advisor asked for separate CTs and bus coupler CTs; the same applies here.</td></tr>
@@ -511,7 +623,7 @@ input[type=range]{accent-color:var(--lv)}
 </div></section>
 </main>
 
-<footer><div class="wrap">Source: BW LIS (Bothalapalem–Wadapally LIS) LT SLD page 02/03 and Emergency panel SLD page 03/03, drawing IE/J070/B/SLD/25-26 R3 dt 29.07.2026. HT SLD page 01/03 not yet received. Simplified for learning; the signed drawing governs.</div></footer>
+<footer><div class="wrap">Source: BW LIS (Bothalapalem–Wadapally LIS) HT SLD page 01/03, LT SLD page 02/03 and Emergency panel SLD page 03/03, drawing IE/J070/B/SLD/25-26 R3 dt 29.07.2026, and Advisor (LIS) Lr. D.No.531/2026 dt 23.10.2026. Simplified for learning; the signed drawing governs.</div></footer>
 
 <script>
 {
@@ -539,12 +651,18 @@ $('syms').innerHTML=syms.map(([n,s,m,a])=>`<div class="sym">${s}<div><b>${n}</b>
 
 /* ---------- relays ---------- */
 const relays=[
-['50 / 51','Instantaneous / time overcurrent (IDMT)','A big fault current trips at once (50); a moderate overload trips after a delay that shortens as the current rises (51).','LT incomers F6, F8; emergency incomers'],
+['50 / 51','Instantaneous / time overcurrent (IDMT)','A big fault current trips at once (50); a moderate overload trips after a delay that shortens as the current rises (51).','HT incomers and outgoing feeders; LT incomers; emergency incomers'],
 ['50N / 51N','Earth fault, instant / time','Current leaking to earth.','LT incomers F6, F8; emergency incomers'],
 ['27 / 59','Under / over voltage','Supply voltage too low or too high.','LT incomers, right bus section, emergency incomers'],
-['86','Master trip (lockout)','Receives every trip and holds the breaker open until someone presses reset.','LT incomers'],
+['86','Master trip (lockout)','Receives every trip and holds the breaker open until someone presses reset.','Every HT cubicle; LT incomers'],
 ['95','Trip circuit supervision','Watches the trip coil wiring, healthy or broken.','LT incomers'],
 ['80','DC fail','The DC control supply is lost.','LT incomers'],
+['87T','Transformer differential','Compares current in and out of the 12 MVA power transformer; a difference means an internal fault.','HT incomers F5, F6'],
+['87B','Bus differential','Adds all currents into and out of the 11 kV busbar; if they do not cancel, the fault is on the bus and the whole board trips.','All ten HT cubicles'],
+['64N','Restricted earth fault','Earth fault inside the power transformer\'s 11 kV winding zone.','HT incomers F5, F6'],
+['99','Motor protection relay','One numerical relay with 32, 40, 46, 49, 50, 51, 50N, 51N, 64R, 64S, 81H/L, 50Z, 87M.','Motor feeders F3, F4, F7'],
+['23','Temperature scanner','8-channel winding and bearing temperature.','Motor feeders'],
+['51 / 64','Capacitor overcurrent and earth fault','Fault inside the capacitor bank.','HT F10'],
 ['OLR','Overload relay (not a number, but same job as 49)','Motor drawing too much current for too long.','Drainage and dewatering pump starters']
 ];
 $('relaybody').innerHTML=relays.map(r=>`<tr><td class="code">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="mute">${r[3]}</td></tr>`).join('');
@@ -724,8 +842,8 @@ dcb:['M430,434 H700','dg'],bat:['M520,434 V468','dg'],dcdb:['M640,434 V470','dg'
 const ALLN=['gi','htbus','m1','m2','f2','f8','tf1','tf2','ltl','ltr','eopd','scada','f3','emb','pump','light','chg','dcb','bat','dcdb','dct'];
 const SC={
 normal:{t:'Normal day',steps:[
-['Grid to the 11 kV bus','Power arrives from the grid and passes through the HT incomer breaker onto the 11 kV busbar. (The exact incomer arrangement is on HT sheet 01/03.)',['gi','htbus']],
-['HT bus to the pump motors','Most of the power goes straight down the motor feeders to the two main pumps, through their soft starters. This is the "big pipe".',['m1','m2']],
+['Grid to the 11 kV bus','Power arrives from the EB grid at 132 kV, is stepped down to 11 kV by power transformer-1 (12 MVA), and passes through incomer VCB F5 onto the 11 kV busbar. Incomer F6 from transformer-2 stands by, interlocked open.',['gi','htbus']],
+['HT bus to the pump motors','Most of the power goes straight down motor feeders F4 and F7 to the two 4000 kW pumps (about 240 A each), through their soft starters. This is the "big pipe".',['m1','m2']],
 ['HT F2 and F8 to the auxiliary transformers','Two small HT feeders, F2 and F8, feed the two 500 kVA auxiliary transformers. Each steps 11 kV down to 415 V.',['f2','f8']],
 ['Transformers to the two LT halves','Each transformer feeds its own LT incomer ACB: TF-1 the left half through F6, TF-2 the right half through F8. Bus coupler F7 stays open (condition-1).',['tf1','tf2','ltl','ltr']],
 ['LT feeders','From the two halves, current goes out to the EOPD drives on the left, and to SCADA, the UPS and the PLC on the right.',['eopd','scada']],
@@ -756,7 +874,7 @@ function drawFlow(){
  const L=liveSet(), dgMode=sc==='grid';
  const col=k=>({mv:'var(--mv)',lv:'var(--lv)',dg:'var(--dg)',em:dgMode?'var(--dg)':'var(--lv)'})[k];
  let s=`<g font-size="12.5">
- <rect x="10" y="30" width="100" height="50" rx="4" fill="var(--hvbg)" stroke="var(--hv)" stroke-width="2" stroke-dasharray="5 4"/><text x="60" y="52" text-anchor="middle" font-weight="700" fill="var(--hv)">Grid</text><text x="60" y="68" text-anchor="middle" fill="var(--mute)" font-size="11">(HT sheet)</text>
+ <rect x="10" y="30" width="100" height="50" rx="4" fill="var(--hvbg)" stroke="var(--hv)" stroke-width="2" stroke-dasharray="5 4"/><text x="60" y="52" text-anchor="middle" font-weight="700" fill="var(--hv)">Grid</text><text x="60" y="68" text-anchor="middle" fill="var(--mute)" font-size="11">132 kV EB</text>
  <text x="470" y="48" text-anchor="middle" fill="var(--mv)" font-weight="700">11 kV HT bus</text><text x="720" y="196" text-anchor="middle" fill="var(--mute)" font-size="11">main pumps</text>
  <text x="160" y="220" fill="var(--lv)" font-weight="700">LT left half</text><text x="640" y="220" text-anchor="end" fill="var(--lv)" font-weight="700">LT right half</text>
  <text x="60" y="400" fill="var(--mute)">emergency bus</text>
@@ -955,6 +1073,100 @@ $('dsp').addEventListener('click',()=>{run=false;heat=0;clearInterval(ht);$('dms
 $('dol1').addEventListener('click',()=>{if(!run){$('dmsg').textContent='Start the pump first.';return}clearInterval(ht);heat=0.2;$('dmsg').textContent='Jammed pump: motor draws far above its rated current. The OLR is heating up…';drawDOL();ht=setInterval(()=>{heat+=0.2;if(heat>=1){clearInterval(ht);olr=true;run=false;heat=0.8;$('dmsg').textContent='OLR tripped: its contact opened the coil circuit and the pump stopped, before the motor winding burned.'}drawDOL()},500)});
 $('drs').addEventListener('click',()=>{olr=false;heat=0;$('dmsg').textContent='OLR reset. Clear the jam, then press Start.';drawDOL()});
 drawDOL();
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+function info(el,d){el.innerHTML=`<h3>${d.t}</h3><p>${d.p}</p><dl>${d.r.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
+const AUXP=[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','75/5 A: core-1 class 0.5 metering, core-2 5P10 → 50/51, core-3 spare'],['87B CT','700/5 A, class PS'],['Relays','50, 51, 86, 80, 95-1, 95-2; 50N/51N added by the Advisor'],['Meters','MFM, kW, kVAR, cos φ, ammeter 0-50-100 A; own PT with 27/59']];
+const MOTP=[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','600/5 A, four cores'],['Protection','99 MPR, 86, 80, 95-1, 95-2, 23 temperature scanner'],['Meters','MFM, kW, kVAR, cos φ, ammeter 0-100-300 A']];
+const HT=[
+{n:1,k:'cap',lab:'Cap spare',t:'F1 · Bus capacitor spare',p:'A ready spare cubicle, for a second capacitor bank or to stand in for F10.',r:AUXP.concat([['Normally','Open (spare)']])},
+{n:2,k:'aux',lab:'Aux TF-1',t:'F2 · Auxiliary transformer-1',p:'Feeds a 500 kVA dry-type transformer that steps 11 kV down to 415 V. Its output is LT panel incomer-1 (F6). This is how the whole LT side gets power.',r:AUXP.concat([['Cable','1R × 3C × 50 sq mm 11 kV Al XLPE'],['Goes to','LT panel I/C-1']])},
+{n:3,k:'mot',lab:'Motor spare',t:'F3 · Motor feeder spare',p:'A fully equipped motor cubicle with its own MPR, kept spare so a third pump or a replacement can be connected without new switchgear.',r:MOTP.concat([['Normally','Open (spare)']])},
+{n:4,k:'mot',lab:'Motor-1',t:'F4 · Motor-1 (M-1)',p:'The first main pump: an 11 kV, 4000 kW synchronous motor, started through an FCMA soft starter, with its own excitation transformer and excitation panel for the rotor field. See the walk-through below.',r:MOTP.concat([['Full load','About 240 A'],['Cable','3R × 3C × 185 sq mm 11 kV Al XLPE'],['Motor-end CT','600/5 A, class PS, to 99 for 87M']])},
+{n:5,k:'inc',lab:'I/C-1',t:'F5 · Incomer-1',p:'Brings 11 kV in from 132/11 kV, 12 MVA power transformer-1. All station load passes through it.',r:[['From','132/11 kV, 12 MVA power transformer-1 (EB)'],['Cable','3R × 3C × 300 sq mm 11 kV Al XLPE'],['Breaker','11 kV, 1000 A, 40 kA VCB'],['CT','700/5-5 A, five cores: class 0.5 metering, 5P10 50/51, PS 87T, PS 87B, 5P10 spare'],['PT','11 kV/√3 / 110 V/√3: class 1.0 metering, 3P protection'],['Relays','50/51, 87T, 87B, 64N, 27/59, 86, 80, 95-1, 95-2'],['Meters','TVM, kW, kVAR, cos φ, ammeter 0-500-1000 A, voltmeter 0-12 kV'],['Interlock','Cannot close while I/C-2 is closed']]},
+{n:6,k:'inc',lab:'I/C-2',t:'F6 · Incomer-2',p:'Identical to incomer-1, from 132/11 kV, 12 MVA power transformer-2. It is the standby: the two are never paralleled.',r:[['From','132/11 kV, 12 MVA power transformer-2'],['Cable','3R × 3C × 300 sq mm'],['Breaker','11 kV, 1000 A, 40 kA VCB'],['CT','700/5-5 A, five cores'],['Relays','50/51, 87T, 87B, 64N, 27/59, 86, 80, 95-1, 95-2'],['Interlock','Cannot close while I/C-1 is closed']]},
+{n:7,k:'mot',lab:'Motor-2',t:'F7 · Motor-2 (M-2)',p:'The second main pump, the same as M-1: 11 kV, 4000 kW, FCMA soft starter, excitation panel-2.',r:MOTP.concat([['Cable','3R × 3C × 185 sq mm'],['Drawing note','Excitation T/F reads "21KV/**V": typo for 11 kV, secondary blank']])},
+{n:8,k:'aux',lab:'Aux TF-2',t:'F8 · Auxiliary transformer-2',p:'The second 500 kVA, 11/0.415 kV dry-type transformer. Its output is LT panel incomer-2 (F8), so the LT side has two independent sources.',r:AUXP.concat([['Cable','1R × 3C × 50 sq mm'],['Goes to','LT panel I/C-2']])},
+{n:9,k:'aux',lab:'Aux spare',t:'F9 · Aux transformer spare feeder',p:'Spare cubicle for a future or replacement auxiliary transformer.',r:AUXP.concat([['Normally','Open (spare)']])},
+{n:10,k:'cap',lab:'Capacitor',t:'F10 · Bus capacitor 170 kVAR',p:'A capacitor bank on the 11 kV bus to improve power factor. After the VCB come an 11 kV, 400 A vacuum contactor (for frequent switching) and a 20 A HRC fuse unit.',r:AUXP.concat([['Then','11 kV 400 A vacuum contactor, 20 A HRC fuse'],['Bank protection','51 and 64 on its own 75/5 A CT'],['Size','170 kVAR']])}
+];
+const BP={t:'Busbar, bus PT and 87B',p:'The busbar is 1000 A, 40 kA for 1 s, 100 × 10 mm aluminium. A bus PT (3 single-phase units, 11 kV/√3 / 110 V/√3) feeds 27/59, the bus voltmeter and the R-Y-B lamps. Relay 87B gathers the 87B CTs from F1 to F10.',r:[['Bus rating','1000 A, 40 kA / 1 s, 11 kV'],['Bus PT','Core-1 class 0.1, core-2 class 3P'],['Relays','27/59, 87B'],['Advisor','Remove the bus CT drawn for 87B']]};
+let ic1=true,ic2=false,htSel=4;
+const hx=i=>60+(i-1)*98;
+function drawHT(){
+ const live=ic1||ic2,c=live?'var(--mv)':'var(--off)';
+ let s=`<g class="hit${htSel===0?' on':''}" tabindex="0" role="button" aria-label="Busbar and bus PT" data-h="0"><rect class="sel" x="20" y="164" width="960" height="22" fill="transparent" stroke="none"/><line x1="30" y1="175" x2="970" y2="175" stroke="${c}" stroke-width="9"/><text x="30" y="160" font-size="13" fill="var(--mute)">11 kV busbar 1000 A</text></g>`;
+ HT.forEach(f=>{
+  const x=hx(f.n),on=htSel===f.n;
+  if(f.k==='inc'){
+   const cl=f.n===5?ic1:ic2,cc=cl?'var(--mv)':'var(--off)';
+   s+=`<g class="hit${on?' on':''}" tabindex="0" role="button" aria-label="${f.t}" data-h="${f.n}"><rect class="sel" x="${x-40}" y="6" width="80" height="166" fill="transparent" stroke="none"/>
+   <text x="${x}" y="18" text-anchor="middle" font-size="12" fill="var(--hv)" font-weight="700">PT-${f.n-4} 12 MVA</text>
+   <circle cx="${x}" cy="36" r="11" fill="none" stroke="var(--hv)" stroke-width="2.5"/><circle cx="${x}" cy="52" r="11" fill="none" stroke="var(--mv)" stroke-width="2.5"/>
+   <line x1="${x}" y1="63" x2="${x}" y2="94" stroke="var(--mv)" stroke-width="4"/><line x1="${x}" y1="126" x2="${x}" y2="175" stroke="${cc}" stroke-width="4"/>
+   <rect data-b="${f.n}" x="${x-15}" y="94" width="30" height="32" fill="${cl?'var(--mv)':'var(--bg)'}" stroke="currentColor" stroke-width="2"/>
+   <text x="${x}" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="${cl?'#fff':'currentColor'}" pointer-events="none">${cl?'ON':'OFF'}</text>
+   <text x="${x+20}" y="150" font-size="13" font-weight="700">F${f.n}</text></g>`;
+  }else{
+   const sp=/spare/i.test(f.lab),fc=(live&&!sp)?'var(--mv)':'var(--off)';
+   let load='';
+   if(f.k==='mot')load=`<circle cx="${x}" cy="350" r="20" fill="var(--bg)" stroke="${fc}" stroke-width="2.5"/><text x="${x}" y="356" text-anchor="middle" font-weight="700" font-size="16">M</text>`;
+   else if(f.k==='aux')load=`<circle cx="${x}" cy="338" r="12" fill="none" stroke="${fc}" stroke-width="2.5"/><circle cx="${x}" cy="356" r="12" fill="none" stroke="${(live&&!sp)?'var(--lv)':'var(--off)'}" stroke-width="2.5"/>`;
+   else load=`<line x1="${x-14}" y1="340" x2="${x+14}" y2="340" stroke="currentColor" stroke-width="2.5"/><line x1="${x-14}" y1="350" x2="${x+14}" y2="350" stroke="currentColor" stroke-width="2.5"/><line x1="${x}" y1="350" x2="${x}" y2="364" stroke="currentColor" stroke-width="2"/>`;
+   s+=`<g class="hit${on?' on':''}" tabindex="0" role="button" aria-label="${f.t}" data-h="${f.n}"><rect class="sel" x="${x-44}" y="190" width="88" height="236" fill="transparent" stroke="none"/>
+   <text x="${x}" y="206" text-anchor="middle" font-size="13" font-weight="700">F${f.n}</text>
+   <line x1="${x}" y1="175" x2="${x}" y2="${f.k==='mot'?330:f.k==='aux'?326:340}" stroke="${fc}" stroke-width="3.5" ${sp?'stroke-dasharray="6 5"':''}/>
+   <rect x="${x-13}" y="218" width="26" height="30" fill="${sp?'var(--bg)':(live?'var(--mv)':'var(--bg)')}" stroke="currentColor" stroke-width="2"/>
+   <ellipse cx="${x}" cy="272" rx="11" ry="4.5" fill="none" stroke="var(--ct)" stroke-width="2"/><ellipse cx="${x}" cy="286" rx="11" ry="4.5" fill="none" stroke="var(--ct)" stroke-width="2"/>
+   ${load}<text x="${x}" y="398" text-anchor="middle" font-size="13" font-weight="700">${f.lab}</text>
+   <text x="${x}" y="416" text-anchor="middle" font-size="11.5" fill="var(--mute)">630 A VCB</text></g>`;
+  }
+ });
+ s+=`<line x1="${hx(5)+16}" y1="110" x2="${hx(6)-16}" y2="110" stroke="var(--il)" stroke-width="2" stroke-dasharray="6 4"/><text x="${(hx(5)+hx(6))/2}" y="88" text-anchor="middle" font-size="11" fill="var(--il)">interlock</text>`;
+ $('htsvg').innerHTML=s;
+ info($('htinfo'),htSel===0?BP:HT.find(f=>f.n===htSel));
+ $('b1').setAttribute('aria-pressed',ic1);$('b2').setAttribute('aria-pressed',ic2);
+}
+function toggleIC(n){
+ const m=$('htmsg');m.className='msg';
+ if(n===5){if(!ic1&&ic2){m.className='msg bad';m.textContent='Blocked by interlock: open I/C-2 first. The two incomers are never paralleled.';return}ic1=!ic1}
+ else{if(!ic2&&ic1){m.className='msg bad';m.textContent='Blocked by interlock: open I/C-1 first. The two incomers are never paralleled.';return}ic2=!ic2}
+ m.textContent=(ic1||ic2)?`Bus is live from ${ic1?'I/C-1':'I/C-2'}. All working feeders are supplied.`:'Both incomers open: the 11 kV bus is dead; the pumps stop and the LT side loses supply.';
+ drawHT();
+}
+$('htsvg').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){htSel=+b.dataset.b;toggleIC(+b.dataset.b);drawHT();return}const g=e.target.closest('[data-h]');if(g){htSel=+g.dataset.h;drawHT()}});
+$('htsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-h]');if(g){e.preventDefault();htSel=+g.dataset.h;drawHT();$('htsvg').querySelector(`[data-h="${htSel}"]`)?.focus()}}});
+$('b1').addEventListener('click',()=>{htSel=5;toggleIC(5)});
+$('b2').addEventListener('click',()=>{htSel=6;toggleIC(6)});
+drawHT();
+
+/* ---------- 87B ---------- */
+const BD={
+ok:{t:'Healthy running',I:{inc:540,m1:240,m2:240,t1:26,t2:26,cap:8,bus:0},p:'Incomer brings 540 A in. Out go 240 A to each motor, 26 A to each aux transformer and 8 A to the capacitor. In minus out = 0, so 87B stays quiet.'},
+out:{t:'Fault on M-1 cable: outside the 87B zone',I:{inc:9540,m1:9240,m2:240,t1:26,t2:26,cap:8,bus:0},p:'A short circuit on M-1\'s cable draws about 9000 A extra. But that current enters through the incomer CT and leaves through the F4 CT, so in minus out is still 0. 87B correctly stays quiet; M-1\'s own relay 99 (element 50) trips only F4.'},
+in:{t:'Fault on the busbar itself',I:{inc:9540,m1:240,m2:240,t1:26,t2:26,cap:8,bus:9000},p:'Now about 9000 A enters through the incomer but leaves through no feeder CT: it goes straight into the fault on the bus. In minus out = 9000 A. 87B operates in a few cycles and its 86 lockout trips every VCB on the board, because nothing on a faulted busbar can be saved.'}
+};
+let bd='ok';
+function drawBD(){
+ const d=BD[bd],I=d.I,out=I.m1+I.m2+I.t1+I.t2+I.cap,sum=I.inc-out,trip=sum>100;
+ const ar=(x,y1,y2,v,lab,col)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${trip?'var(--off)':col}" stroke-width="${v>1000?7:4}" class="${trip?'':'fl'}"/><text x="${x}" y="${y2>y1?y2+18:y2-8}" text-anchor="middle" font-size="12.5" font-weight="700">${lab}</text><text x="${x}" y="${y2>y1?y2+34:y2-24}" text-anchor="middle" font-size="12.5" fill="${v>1000?'var(--il)':'var(--mute)'}">${v.toLocaleString('en-IN')} A</text>`;
+ let s=`<g><line x1="120" y1="30" x2="120" y2="134" stroke="${trip?'var(--off)':'var(--mv)'}" stroke-width="${I.inc>1000?7:4}" class="${trip?'':'fl'}"/><text x="108" y="70" text-anchor="end" font-size="12.5" font-weight="700">I/C-1 in</text><text x="108" y="88" text-anchor="end" font-size="12.5" fill="${I.inc>1000?'var(--il)':'var(--mute)'}">${I.inc.toLocaleString('en-IN')} A</text>
+ <line x1="60" y1="140" x2="740" y2="140" stroke="${trip?'var(--off)':'var(--mv)'}" stroke-width="10"/>
+ ${ar(260,150,230,I.m1,'M-1 out','var(--mv)')}${ar(370,150,230,I.m2,'M-2 out','var(--mv)')}${ar(480,150,230,I.t1,'TF-1 out','var(--mv)')}${ar(590,150,230,I.t2,'TF-2 out','var(--mv)')}${ar(690,150,230,I.cap,'Cap out','var(--mv)')}`;
+ if(bd==='out')s+=`<path d="M248,200 l14,8 -8,4 14,10" fill="none" stroke="var(--il)" stroke-width="3"/>`;
+ if(bd==='in')s+=`<path d="M420,112 l14,10 -8,4 14,12" fill="none" stroke="var(--il)" stroke-width="3"/><text x="444" y="112" fill="var(--il)" font-weight="700" font-size="13">bus fault</text>`;
+ s+=`<rect x="200" y="20" width="400" height="62" rx="6" fill="${trip?'var(--il)':'var(--bg)'}" stroke="var(--il)" stroke-width="2"/>
+ <text x="400" y="44" text-anchor="middle" font-weight="700" fill="${trip?'#fff':'currentColor'}">87B: in ${I.inc.toLocaleString('en-IN')} − out ${out.toLocaleString('en-IN')} = ${sum.toLocaleString('en-IN')} A</text>
+ <text x="400" y="66" text-anchor="middle" font-size="13" fill="${trip?'#fff':'var(--ct)'}">${trip?'OPERATED: 86 trips all ten VCBs':'balanced: no operation'}</text></g>`;
+ $('bdsvg').innerHTML=s;
+ $('bdinfo').innerHTML=`<h3>${d.t}</h3><p>${d.p}</p>`;
+ document.querySelectorAll('[data-bd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bd===bd));
+}
+document.querySelectorAll('[data-bd]').forEach(b=>b.addEventListener('click',()=>{bd=b.dataset.bd;drawBD()}));
+drawBD();
 }
 </script>
 </body>

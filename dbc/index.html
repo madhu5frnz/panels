@@ -275,7 +275,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <h2>Inside one feeder: follow the line from busbar to load</h2>
 <div class="grid2">
 <figure style="margin:0">
-<svg viewBox="0 0 520 470" role="img" aria-label="One HT motor feeder from top to bottom: busbar, vacuum circuit breaker with lamps, PT for voltage, CT with three cores to meter, relay and spare, bus differential CT, cable, soft starter and motor. Relay output goes to master trip relay 86 and back to the breaker trip coil.">
+<svg viewBox="0 0 520 510" role="img" aria-label="One HT motor feeder from top to bottom: busbar, vacuum circuit breaker with lamps, PT for voltage, CT with four cores to meter, relay, spare and excitation panel, bus differential CT, cable, soft starter and motor. Relay output goes to master trip relay 86 and back to the breaker trip coil.">
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--il)"/></marker></defs>
 <g font-size="14">
 <line x1="40" y1="30" x2="480" y2="30" stroke="var(--mv)" stroke-width="8"/>
@@ -290,18 +290,20 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <circle cx="78" cy="150" r="11" fill="none" stroke="var(--pt)" stroke-width="2"/><circle cx="78" cy="164" r="11" fill="none" stroke="var(--pt)" stroke-width="2"/>
 <text x="62" y="192" text-anchor="middle" font-weight="700">2  PT</text>
 <text x="62" y="208" text-anchor="middle" fill="var(--mute)" font-size="13">voltage copy</text>
-<g fill="none" stroke="var(--ct)" stroke-width="2.5"><ellipse cx="150" cy="230" rx="14" ry="6"/><ellipse cx="150" cy="246" rx="14" ry="6"/><ellipse cx="150" cy="262" rx="14" ry="6"/></g>
-<text x="128" y="244" text-anchor="end" font-weight="700">3  CT, 3 cores</text>
+<g fill="none" stroke="var(--ct)" stroke-width="2.5"><ellipse cx="150" cy="230" rx="14" ry="6"/><ellipse cx="150" cy="246" rx="14" ry="6"/><ellipse cx="150" cy="262" rx="14" ry="6"/><ellipse cx="150" cy="278" rx="14" ry="6"/></g>
+<line x1="164" y1="278" x2="290" y2="278" stroke="var(--ct)" stroke-width="1.5"/>
+<text x="128" y="244" text-anchor="end" font-weight="700">3  CT, 4 cores</text>
 <text x="128" y="262" text-anchor="end" fill="var(--mute)" font-size="13">800/5 A</text>
 <line x1="164" y1="230" x2="290" y2="230" stroke="var(--ct)" stroke-width="1.5"/>
 <line x1="164" y1="246" x2="290" y2="246" stroke="var(--ct)" stroke-width="1.5"/>
 <line x1="164" y1="262" x2="290" y2="262" stroke="var(--ct)" stroke-width="1.5"/>
 <line x1="90" y1="158" x2="300" y2="158" stroke="var(--pt)" stroke-width="1.5" stroke-dasharray="3 3"/>
 <line x1="300" y1="158" x2="300" y2="208" stroke="var(--pt)" stroke-width="1.5" stroke-dasharray="3 3"/>
-<rect x="290" y="208" width="190" height="64" rx="3" fill="var(--bg)" stroke="var(--line)"/>
+<rect x="290" y="208" width="210" height="82" rx="3" fill="var(--bg)" stroke="var(--line)"/>
 <text x="300" y="226" font-size="13"><tspan font-weight="700">core 1</tspan> → meters (A, V, kW, pf)</text>
 <text x="300" y="244" font-size="13"><tspan font-weight="700">core 2</tspan> → relay 99 (MPR)</text>
 <text x="300" y="262" font-size="13"><tspan font-weight="700">core 3</tspan> → spare</text>
+<text x="300" y="280" font-size="13"><tspan font-weight="700">core 4</tspan> → excitation panel</text>
 <rect x="330" y="96" width="130" height="40" rx="3" fill="var(--bg)" stroke="var(--il)" stroke-width="2"/>
 <text x="395" y="121" text-anchor="middle" font-weight="700" fill="var(--il)">86 master trip</text>
 <path d="M395,208 V140" fill="none" stroke="var(--il)" stroke-width="2" marker-end="url(#ar2)"/>
@@ -310,16 +312,19 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <text x="404" y="180" fill="var(--il)" font-size="12">"fault!"</text>
 <ellipse cx="150" cy="306" rx="14" ry="6" fill="none" stroke="var(--ct)" stroke-width="2.5"/>
 <line x1="164" y1="306" x2="290" y2="306" stroke="var(--ct)" stroke-width="1.5"/>
-<text x="296" y="311" font-size="13">→ 87B bus differential</text>
+<text x="296" y="318" font-size="13">→ 87B bus differential</text>
 <text x="128" y="311" text-anchor="end" font-weight="700">4  CT for 87B</text>
 <g stroke="var(--mv)" stroke-width="2"><line x1="140" y1="336" x2="160" y2="344"/><line x1="140" y1="344" x2="160" y2="352"/></g>
 <text x="128" y="350" text-anchor="end" font-weight="700">5  Cable</text>
-<text x="128" y="366" text-anchor="end" fill="var(--mute)" font-size="13">11 kV Al XLPE</text>
-<rect x="134" y="374" width="32" height="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
-<text x="176" y="389" font-size="13">FCMA soft starter</text>
-<circle cx="150" cy="430" r="24" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/>
-<text x="150" y="436" text-anchor="middle" font-weight="700" font-size="18">M</text>
-<text x="186" y="436" font-weight="700">6  Motor 5600 kW</text>
+<text x="128" y="366" text-anchor="end" fill="var(--mute)" font-size="13">2R × 3C × 300 sq mm</text>
+<circle cx="150" cy="396" r="24" fill="var(--bg)" stroke="var(--mv)" stroke-width="3"/>
+<text x="150" y="402" text-anchor="middle" font-weight="700" font-size="18">M</text>
+<text x="186" y="394" font-weight="700">6  Motor 5600 kW</text>
+<text x="186" y="411" fill="var(--mute)" font-size="12">motor-end CT 800/5 A → 99 (87M)</text>
+<line x1="150" y1="420" x2="150" y2="446" stroke="var(--mv)" stroke-width="3"/>
+<rect x="134" y="446" width="32" height="22" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150" y1="468" x2="150" y2="482" stroke="currentColor" stroke-width="2"/><path d="M138,482H162M142,488H158M146,494H154" stroke="currentColor" stroke-width="2"/>
+<text x="176" y="462" font-size="13">FCMA soft starter, on the star-point</text><text x="176" y="478" font-size="13">(neutral) side of the winding, then earth</text>
 </g>
 </svg>
 <figcaption class="small mute">Motor feeder F4 (M-1), simplified. Numbers follow the order you meet things walking down the line.</figcaption>
@@ -327,11 +332,11 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <div>
 <ol class="plain">
 <li><b>Breaker (VCB).</b> A vacuum circuit breaker mounted on a wheeled truck. It can be racked to <i>service</i> (connected), <i>test</i> (control wiring only, for trial operations) or <i>isolated</i>. Lamps on the door show ON, OFF, AUTO TRIP, SPRING CHARGED, TEST and SERVICE. It closes and trips with 220 V DC, so it still trips when AC is gone.</li>
-<li><b>PT (potential transformer).</b> Steps 11 kV down to 110 V so meters and relays can read voltage safely.</li>
+<li><b>PT (potential transformer).</b> Steps 11 kV down to 110 V so meters and relays can read voltage safely. On DBC every HT cubicle has its own PT, which also feeds a 27/59 under/over-voltage relay.</li>
 <li><b>CT with several cores.</b> "800/5 A" means 800 A in the main conductor makes 5 A in the secondary. Each <b>core</b> is a separate winding with its own job: class 0.5 cores are precise for metering; 5P10 cores stay within 5 % up to 10 times rated current, which is what relays need during a fault; PS cores are special-class for differential protection.</li>
 <li><b>CT for 87B.</b> Every feeder has one more CT whose only job is the bus differential relay (explained below).</li>
 <li><b>Cable</b> to the load. Its size is written beside the line, for example "4R × 3C × 300 sq mm" means 4 runs of 3-core 300 sq mm cable.</li>
-<li><b>Load.</b> Here the pump motor, started gently by the FCMA soft starter, with its own excitation panel for the rotor field.</li>
+<li><b>Load.</b> Here the pump motor. On the drawing the FCMA soft starter sits on the <b>star-point (neutral) side</b> of the motor winding, between the winding ends and earth, and helps the motor start smoothly. The excitation panel (fed by its own small excitation transformer from this feeder) supplies the rotor field. A second CT at the motor end feeds the motor differential (87M) inside relay 99.</li>
 </ol>
 </div>
 </div>
@@ -368,7 +373,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 
 <section id="lt" style="background:var(--lvbg)"><div class="wrap">
 <h2>The LT panel: two halves joined by a bus coupler</h2>
-<p>The LT panel (the "station auxiliary board") is fed by the two 500 kVA auxiliary transformers hanging off HT feeders F2 and F8. Unlike the HT panel, its busbar (1000 A, 25 kA) is <b>split in two halves</b>, each with its own incomer, joined by a <b>bus coupler</b> breaker (F7). This lets either transformer feed the whole board. <b>Click a feeder</b> to read about it, and use the three buttons to try the switching conditions.</p>
+<p>The LT panel (the "station auxiliary board") is fed by the two 500 kVA auxiliary transformers hanging off HT feeders F2 and F8. Unlike the HT panel, its busbar (1000 A, 100 × 10 mm Al) is <b>split in two halves</b>, each with its own incomer, joined by a <b>bus coupler</b> breaker (F7). This lets either transformer feed the whole board. Only the two incomers carry protection relays (51, 51N, 50, 50N on core-2, plus 27/59, 86, 95, 80); every outgoing feeder is protected by the built-in thermal and short-circuit releases of its own MCCB or MCB (note 9). Fault levels: ACBs 50 kA, MCCBs 25 kA for 1 s. <b>Click a feeder</b> to read about it, and use the three buttons to try the switching conditions.</p>
 <div class="grid2 g21">
 <div class="board"><div class="wide"><svg id="ltsvg" viewBox="0 0 1000 430" role="img" aria-label="Interactive LT panel: incomers F6 and F8 feed left and right bus sections, bus coupler F7 between them, feeders F1 to F5 on the left and F9 to F13 on the right."></svg></div>
 <p id="ltmsg" class="msg" aria-live="polite"></p>
@@ -584,6 +589,7 @@ const relays=[
 ['40','Field failure','The rotor field (excitation) is lost.','Inside MPR'],
 ['46','Negative phase sequence','Unbalanced or missing phase, which overheats the rotor.','Inside MPR'],
 ['49','Thermal overload','Motor running too hot for too long.','Inside MPR'],
+['64N','Restricted earth fault (REF)','An earth fault inside the power transformer\'s 11 kV star winding, caught very sensitively.','HT incomers F5, F6'],
 ['64R / 64S','Rotor / stator earth fault','Insulation of the rotor or stator winding failing to earth.','Inside MPR'],
 ['81H / 81L','Over / under frequency','Grid frequency out of range.','Inside MPR'],
 ['50Z','Breaker failure','The breaker was told to trip but did not; trips the upstream breaker instead.','Inside MPR'],
@@ -602,8 +608,8 @@ const HT=[
 {n:1,k:'cap',lab:'Cap spare',t:'F1 · Bus capacitor spare',p:'A ready-made spare cubicle, to be used if a second capacitor bank is added or F10 is out of service.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','75/5 A: metering core, 5P10 protection core, spare core'],['Protection','50/51, 86, 80, 95-1/95-2'],['Normally','Open (spare)']]},
 {n:2,k:'aux',lab:'Aux TF-1',t:'F2 · Auxiliary transformer-1',p:'Feeds a 500 kVA dry-type transformer that steps 11 kV down to 415 V. Its output is LT panel incomer-1. This is how the whole LT side gets power.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','75/5 A (500 kVA is only about 26 A at 11 kV)'],['Cable','1R × 3C × 50 sq mm 11 kV Al XLPE'],['Protection','50/51, 86, 80, 95-1/95-2'],['Goes to','LT panel I/C-1 (F6)']]},
 {n:3,k:'mot',lab:'Motor spare',t:'F3 · Motor feeder spare',p:'A fully equipped motor cubicle kept spare, so a third pump or a replacement can be connected without new switchgear.',r:[['Breaker','11 kV, 800 A, 40 kA VCB'],['CT','800/5 A'],['Protection','99 MPR, 86, 80, 95-1/95-2'],['Normally','Open (spare)']]},
-{n:4,k:'mot',lab:'Motor-1',t:'F4 · Motor-1 (M-1)',p:'The first main pump. 11 kV, 5600 kW synchronous motor, started through an FCMA soft starter, with its own excitation transformer and excitation panel for the rotor field.',r:[['Breaker','11 kV, 800 A, 40 kA VCB'],['CT','800/5 A, three cores in panel plus motor-end CTs for differential'],['Full load','About 300 A'],['Protection','99 MPR (many functions), 86, 80, 95-1/95-2, 23 temperature scanner'],['Meters','MFM, kW, kVAR, pf, ammeter 0-300-600 A']]},
-{n:5,k:'inc',lab:'I/C-1',t:'F5 · Incomer-1',p:'Brings 11 kV in from 132/11 kV, 20 MVA power transformer-1. It is the largest breaker on the board because all the station load passes through it.',r:[['Breaker','11 kV, 1250 A, 40 kA VCB'],['Cable','4R × 3C × 300 sq mm 11 kV Al XLPE'],['CT','1200/5-5 A, five cores: metering, 50/51, 87T, 87B, spare protection'],['PT','11 kV/√3 / 110 V/√3, feeds meters and 27/59'],['Meters','TVM (energy), kW, kVAR, pf, ammeter 0-600-1200 A'],['Interlock','Cannot close while I/C-2 is closed']]},
+{n:4,k:'mot',lab:'Motor-1',t:'F4 · Motor-1 (M-1)',p:'The first main pump. 11 kV, 5600 kW synchronous motor, started through an FCMA soft starter, with its own excitation transformer and excitation panel for the rotor field.',r:[['Breaker','11 kV, 800 A, 40 kA VCB'],['CT','800/5 A, four cores: metering, 99 MPR, spare, core-4 to excitation panel; plus a motor-end 800/5 A CT to 99 for 87M'],['Cable','2R × 3C × 300 sq mm 11 kV Al XLPE'],['Full load','About 300 A'],['Protection','99 MPR (many functions), 86, 80, 95-1/95-2, 23 temperature scanner'],['Meters','MFM, kW, kVAR, pf, ammeter 0-300-600 A']]},
+{n:5,k:'inc',lab:'I/C-1',t:'F5 · Incomer-1',p:'Brings 11 kV in from 132/11 kV, 20 MVA power transformer-1. It is the largest breaker on the board because all the station load passes through it.',r:[['Breaker','11 kV, 1250 A, 40 kA VCB'],['Cable','4R × 3C × 300 sq mm 11 kV Al XLPE'],['CT','1200/5-5 A, five cores: metering, 50/51, 87T, 87B, spare protection'],['PT','11 kV/√3 / 110 V/√3, feeds meters and 27/59'],['Relays','50/51, 87T, 87B, 64N (restricted earth fault), 86, 80, 95-1/95-2'],['Meters','TVM (energy), kW, kVAR, pf, ammeter 0-600-1200 A'],['Interlock','Cannot close while I/C-2 is closed']]},
 {n:6,k:'inc',lab:'I/C-2',t:'F6 · Incomer-2',p:'Identical to incomer-1, from power transformer-2. It is the standby: the two are never paralleled.',r:[['Breaker','11 kV, 1250 A, 40 kA VCB'],['Cable','4R × 3C × 300 sq mm 11 kV Al XLPE'],['CT','1200/5-5 A, five cores'],['Interlock','Cannot close while I/C-1 is closed']]},
 {n:7,k:'mot',lab:'Motor-2',t:'F7 · Motor-2 (M-2)',p:'The second main pump, the same as M-1: 11 kV, 5600 kW, FCMA soft starter, excitation panel-2.',r:[['Breaker','11 kV, 800 A, 40 kA VCB'],['CT','800/5 A'],['Protection','99 MPR, 86, 80, 95-1/95-2, 23'],['Drawing note','Excitation TF reads "21KV/**V" on R3, likely a typo for 11 kV']]},
 {n:8,k:'aux',lab:'Aux TF-2',t:'F8 · Auxiliary transformer-2',p:'The second 500 kVA, 11/0.415 kV dry-type transformer. Its output is LT panel incomer-2, so the LT side has two independent sources.',r:[['Breaker','11 kV, 630 A, 40 kA VCB'],['CT','75/5 A'],['Goes to','LT panel I/C-2 (F8)']]},
@@ -674,7 +680,7 @@ const LT=[
 {n:1,x:60,s:'L',lab:'Spare',d:'100 A MCCB',t:'F1 · Spare (100 A)',p:'Spare feeder. The Advisor asked that one of F1/F2 be used for a 415 V capacitor bank.',r:[['Breaker','MCCB 3-pole 100 A'],['CT','100/5 A, class 0.5'],['Ammeter','0-100-200 A']]},
 {n:2,x:130,s:'L',lab:'Spare',d:'100 A MCCB',t:'F2 · Spare (100 A)',p:'Spare feeder, to be kept as the spare for the capacitor bank feeder.',r:[['Breaker','MCCB 3-pole 100 A'],['CT','100/5 A, class 0.5']]},
 {n:3,x:200,s:'L',lab:'Emergency',d:'400 A MCCB',t:'F3 · Emergency panel',p:'The biggest LT outgoing feeder. Supplies the emergency panel (lighting, crane, drainage pumps, battery charger), which can also run on the DG.',r:[['Breaker','MCCB 4-pole 400 A (includes neutral)'],['CT','400/5 A, class 0.5'],['Ammeter','0-200-400 A'],['Goes to','Emergency panel I/C-1']]},
-{n:4,x:270,s:'L',lab:'EOPD-1',d:'32 A + RDOL',t:'F4 · EOPD-1',p:'Feeds a motor-operated EOPD drive that must run both ways, so it has a reversing DOL starter (RDOL) after the MCB.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL (reversing direct-on-line)'],['CT','50/5 A']]},
+{n:4,x:270,s:'L',lab:'EOPD-1',d:'32 A + RDOL',t:'F4 · EOPD-1',p:'Feeds a motor-operated EOPD drive that must run both ways, so it has a reverse DOL starter (RDOL) after the MCB, with PB1 forward start, PB2 reverse start, PB3 stop and PB4 start push buttons.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL (reversing direct-on-line)'],['CT','50/5 A']]},
 {n:5,x:340,s:'L',lab:'EOPD-2',d:'32 A + RDOL',t:'F5 · EOPD-2',p:'Second EOPD drive, same arrangement as F4.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL'],['CT','50/5 A']]},
 {n:9,x:660,s:'R',lab:'EOPD spare',d:'32 A + RDOL',t:'F9 · EOPD spare',p:'Spare EOPD feeder with its own RDOL starter.',r:[['Breaker','MCB 3-pole 32 A'],['Starter','RDOL']]},
 {n:10,x:730,s:'R',lab:'Spare',d:'400 A MCCB',t:'F10 · Spare (400 A)',p:'A large spare, the same size as the emergency panel feeder.',r:[['Breaker','MCCB 4-pole 400 A'],['CT','400/5 A'],['Ammeter','0-300-600 A']]},
