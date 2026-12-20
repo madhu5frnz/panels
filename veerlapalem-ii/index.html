@@ -121,6 +121,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.info dl{grid-template-columns:minmax(0,1fr)}.info dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}}
 .fout{opacity:0}@media(prefers-reduced-motion:no-preference){.fout{opacity:.9}}
+.simbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.simbar span{flex:1;min-width:14em;font-size:14.5px;color:var(--mute)}.simbar span b{color:var(--ink)}.simbar .go2{background:var(--mv);color:#fff;border-color:var(--mv);font-weight:700}.simbar .go2:disabled{background:var(--bg);color:var(--ink);border-color:var(--line)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -255,7 +256,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <div class="keyrow small mute"><span><i style="background:var(--hv)"></i>33 kV</span><span><i style="background:var(--mv)"></i>11 kV</span><span><i style="background:var(--lv)"></i>415 V</span><span><i style="background:var(--dg)"></i>DG</span><span><i style="background:var(--dc)"></i>110 V DC</span><span><i style="background:var(--flt)"></i>fault current</span></div>
 <p class="small mute">Breakers: filled square is closed, hollow is open, red outline with "TRIP" means a relay opened it.</p>
 </div>
-<div class="board"><div class="wide"><svg id="simsvg" viewBox="0 0 1100 660" role="img" aria-label="Animated single line diagram of the whole station showing which parts are live for the chosen story and step."></svg></div></div>
+<div class="board"><div class="wide"><svg id="simsvg" viewBox="0 0 1100 660" role="img" aria-label="Animated single line diagram of the whole station showing which parts are live for the chosen story and step."></svg></div><div class="simbar"><button type="button" id="simprev2">◀ Previous</button><span id="simno2"></span><button type="button" id="simnext2" class="go2">Next step ▶</button><button type="button" id="simplay2">▶ Play all</button></div></div>
 </div>
 </div></section>
 
@@ -851,20 +852,23 @@ function drawSim(){
  const prevS=sStep>0?st.steps[sStep-1]:null, cleared=!step.fp&&Object.values(s).includes('t')&&(!!step.f||!!(prevS&&prevS.fp));
  if(cleared&&prevS&&prevS.fp)for(const f of prevS.fp){const [n,ix]=f.split(':');const ok=ix?ix.split(',').map(Number):null;NODES[n].forEach(([d],j)=>{if(!ok||ok.includes(j))o+=`<path d="${d}" fill="none" stroke="var(--flt)" stroke-width="7" class="fout"/>`})}
  if(step.f){const [x,y]=step.f;o+=`<g class="${cleared?'':'pulse'}"><path d="M${x-4},${y-18}L${x+8},${y-2}L${x},${y-2}L${x+6},${y+16}L${x-8},${y-4}L${x},${y-4}Z" fill="${cleared?'var(--off)':'#ffd400'}" stroke="#111" stroke-width="1"/></g>`}
- if(step.f||cleared)o+=cleared?`<g><rect x="14" y="622" width="440" height="28" rx="14" fill="var(--ct)"/><text x="234" y="641" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Breaker tripped: no current flows into the fault now</text></g>`:`<g class="pulse"><rect x="14" y="622" width="440" height="28" rx="14" fill="var(--flt)"/><text x="234" y="641" text-anchor="middle" font-size="13" font-weight="700" fill="#111">FAULT: fault current flowing (orange), breaker still closed</text></g>`;
+ if(step.f||cleared)o+=cleared?`<g><rect x="14" y="622" width="440" height="28" rx="14" fill="var(--ct)"/><text x="234" y="641" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Breaker tripped: no current flows into the fault now</text></g>`:`<g class="pulse"><rect x="14" y="622" width="560" height="28" rx="14" fill="var(--flt)"/><text x="294" y="641" text-anchor="middle" font-size="13" font-weight="700" fill="#111">FAULT: current is flowing into the fault. Press Next step ▶ to see the trip</text></g>`;
  if(step.r)for(const [x,y,t,k] of step.r){const w=t.length*6.6+16;o+=`<g><rect x="${x-w/2}" y="${y-13}" width="${w}" height="20" rx="10" fill="${k==='trip'?'var(--mv)':k==='ok'?'var(--ct)':'var(--ink)'}"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg)">${t}</text></g>`}
  $('simsvg').innerHTML=o;
  $('simno').textContent=`${st.n} · step ${sStep+1} of ${st.steps.length}`;
  $('simt').textContent=step.t;$('simd').textContent=step.d;
  $('simprev').disabled=sStep===0;$('simnext').disabled=sStep===st.steps.length-1;
+ $('simprev2').disabled=sStep===0;$('simnext2').disabled=sStep===st.steps.length-1;$('simno2').innerHTML=`Step ${sStep+1} of ${st.steps.length}: <b>${step.t}</b>`;
  document.querySelectorAll('#simtabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sIdx));
 }
 $('simtabs').innerHTML=STORIES.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.n}</button>`).join('');
-$('simtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopPlay();sIdx=+b.dataset.i;sStep=0;drawSim()});
+$('simtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopPlay();sIdx=+b.dataset.i;sStep=0;drawSim();$('simplay').click()});
 const stopPlay=()=>{clearInterval(sTimer);sTimer=null;$('simplay').textContent='Play all'};
 $('simprev').addEventListener('click',()=>{stopPlay();if(sStep>0){sStep--;drawSim()}});
 $('simnext').addEventListener('click',()=>{stopPlay();if(sStep<STORIES[sIdx].steps.length-1){sStep++;drawSim()}});
 $('simplay').addEventListener('click',()=>{if(sTimer){stopPlay();return}sStep=0;drawSim();$('simplay').textContent='Pause';sTimer=setInterval(()=>{if(sStep<STORIES[sIdx].steps.length-1){sStep++;drawSim()}else stopPlay()},4500)});
+['prev','next','play'].forEach(k=>$('sim'+k+'2').addEventListener('click',()=>$('sim'+k).click()));
+new MutationObserver(()=>{$('simplay2').textContent=$('simplay').textContent==='Pause'?'❚❚ Pause':'▶ Play all'}).observe($('simplay'),{childList:true,characterData:true,subtree:true});
 drawSim();
 
 /* ================= relay lab ================= */
