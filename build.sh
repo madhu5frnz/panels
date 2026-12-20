@@ -17,7 +17,8 @@ bar=('<style>.lisbar{background:#0e1726;color:#e8edf5;font:500 14px/1 system-ui,
  'header.lisbar nav a[aria-current]{background:#f5b301;color:#0e1726}</style>'
  f'<header class="lisbar"><a class="brand" href="../"><i></i>LIS Panel Guides</a><nav aria-label="Schemes">{items}</nav></header>')
 s=open(src,encoding="utf-8").read()
-s=s.replace("</head>",'<link rel="stylesheet" href="../theme.css">\n</head>',1)
+THEME=False  # set True to load ../theme.css (the restyle madhu did not like)
+if THEME: s=s.replace("</head>",'<link rel="stylesheet" href="../theme.css">\n</head>',1)
 s=s.replace("<body>","<body>\n"+bar,1)
 open(dst,"w",encoding="utf-8").write(s)
 PY
