@@ -1,15 +1,91 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIS pump house panel guides</title>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<title>LIS Panel Guides: HT, LT and emergency panels explained</title>
+<meta name="description" content="Beginner-friendly interactive guides to the HT, LT and emergency panel single line diagrams of DBC, BW and Veerlapalem-II lift irrigation schemes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head>
-<body><main>
-<h1>LIS pump house panel guides</h1>
-<p class="lede">Beginner-friendly, interactive guides to the single line diagrams (SLDs) of the HT, LT and emergency panels in our lift irrigation pump houses. Each one starts from the grid supply and walks through every breaker, relay and feeder down to the pump motors.</p>
-<div class="cards">
-<a class="card" href="dbc/" style="--c:var(--mv)"><h2>DBC LIS</h2><p>11 kV HT panel, 415 V LT panel and emergency panel. Drawing IE/J070/D/SLD/25-26 R3.</p><span class="tag">Ready</span></a>
-<a class="card" href="bw/" style="--c:var(--lv)"><h2>BW LIS</h2><p>Bothalapalem–Wadapally. 11 kV HT panel with two 4000 kW motors, 415 V LT, emergency and DC panels, with current-flow and relay-trip animations. Drawing IE/J070/B/SLD/25-26 R3.</p><span class="tag">Ready</span></a>
-<a class="card" href="veerlapalem-ii/" style="--c:var(--hv)"><h2>Veerlapalem-II LIS</h2><p>33 kV supply, 11 kV HT panel with three 400 kW motors, 415 V LT panel and emergency panel. Drawing IE/J070/V/SLD/25-26 R3.</p><span class="tag">Ready</span></a>
-</div>
-<footer>Relay settings shown in the guides are worked examples for learning, not approved settings. Always go by the approved drawings and relay setting charts on site.</footer>
-</main></body></html>
+<body>
+<div class="hero"><div class="wrap">
+ <div class="top"><a class="brand" href="./"><i></i>LIS Panel Guides</a>
+  <nav><a href="dbc/">DBC</a><a href="bw/">BW</a><a href="veerlapalem-ii/">Veerlapalem-II</a></nav></div>
+ <div class="hero-grid">
+  <div>
+   <span class="eyebrow">Lift irrigation · electrical</span>
+   <h1>Read a pump house SLD from grid to motor.</h1>
+   <p>Step-by-step, interactive guides to the HT, LT and emergency panels of three lift irrigation schemes. Every symbol, breaker, relay and interlock explained from scratch, with current-flow animations you can play with.</p>
+   <div class="btns"><a class="btn primary" href="#schemes">Choose a scheme →</a><a class="btn ghost" href="#inside">What's inside</a></div>
+  </div>
+  <figure style="margin:0">
+   <svg class="sld" viewBox="0 0 520 300" role="img" aria-label="Simplified single line diagram: grid supply through power transformers to the 11 kV bus, pump motors and the 415 V auxiliary supply">
+    <g fill="none" stroke-width="3" stroke-linecap="round">
+     <path d="M40 40H119" stroke="#8e44ad"/><path class="flow" d="M40 40H119" stroke="#e7c6ff"/>
+     <path d="M169 40H250V78" stroke="#e0393e"/><path class="flow" d="M169 40H250V78" stroke="#ffc2c4"/>
+     <path d="M250 98V120" stroke="#e0393e"/>
+     <path d="M70 120H470" stroke="#e0393e" stroke-width="6"/>
+     <path d="M140 120V200M260 120V200M380 120V200" stroke="#e0393e"/><path class="flow" d="M140 120V200M260 120V200M380 120V200" stroke="#ffc2c4"/>
+     <path d="M460 120V170" stroke="#e0393e"/><path d="M460 214V262H452" stroke="#1f6fd1"/><path class="flow" d="M460 214V262H452" stroke="#bcd7ff"/>
+    </g>
+    <text x="40" y="28" fill="#cfa5ea" font-size="13" font-family="system-ui">Grid</text>
+    <circle cx="135" cy="40" r="16" fill="none" stroke="#8e44ad" stroke-width="3"/><circle cx="153" cy="40" r="16" fill="none" stroke="#e0393e" stroke-width="3"/>
+    <text x="144" y="76" text-anchor="middle" fill="#9fb0c6" font-size="12" font-family="system-ui">Power T/F</text>
+    <rect x="240" y="78" width="20" height="20" rx="3" fill="#0b1320" stroke="#e0393e" stroke-width="3"/>
+    <text x="268" y="92" fill="#9fb0c6" font-size="12" font-family="system-ui">VCB</text>
+    <text x="70" y="142" fill="#ff9a9d" font-size="13" font-family="system-ui">11 kV bus</text>
+    <g font-family="system-ui" font-size="16" font-weight="700" text-anchor="middle">
+     <circle cx="140" cy="222" r="22" fill="#0b1320" stroke="#e0393e" stroke-width="3"/><text x="140" y="228" fill="#fff">M</text>
+     <circle cx="260" cy="222" r="22" fill="#0b1320" stroke="#e0393e" stroke-width="3"/><text x="260" y="228" fill="#fff">M</text>
+     <circle cx="380" cy="222" r="22" fill="#0b1320" stroke="#e0393e" stroke-width="3"/><text x="380" y="228" fill="#fff">M</text></g>
+    <circle cx="460" cy="184" r="14" fill="none" stroke="#e0393e" stroke-width="3"/><circle cx="460" cy="200" r="14" fill="none" stroke="#1f6fd1" stroke-width="3"/>
+    <text x="482" y="196" fill="#9fb0c6" font-size="12" font-family="system-ui">Aux</text>
+    <text x="446" y="266" text-anchor="end" fill="#8dbbff" font-size="13" font-family="system-ui">415 V LT panel</text>
+    <text x="260" y="268" text-anchor="middle" fill="#9fb0c6" font-size="12" font-family="system-ui">Pump motors</text>
+   </svg>
+   <div class="legend"><span><b style="background:#8e44ad"></b>132 / 33 kV</span><span><b style="background:#e0393e"></b>11 kV</span><span><b style="background:#1f6fd1"></b>415 V</span><span><b style="background:#f5b301"></b>DG and DC</span></div>
+  </figure>
+ </div>
+</div></div>
+
+<main class="wrap">
+<section id="schemes">
+ <h2>Pick a scheme</h2>
+ <p class="sub">Each guide follows that scheme's SLD drawings, sheets 01 to 03 (HT, LT and emergency).</p>
+ <div class="cards">
+  <a class="card" href="dbc/" style="--c:var(--mv)">
+   <div class="head"><h3>DBC LIS</h3><span class="badge">Complete</span></div>
+   <p class="full">Drawing IE/J070/D/SLD/25-26 R3</p>
+   <div class="stats"><div class="stat"><b>2 × 5.6 MW</b><small>11 kV pump motors</small></div><div class="stat"><b>2 × 20 MVA</b><small>132/11 kV transformers</small></div>
+    <div class="stat"><b>2 × 500 kVA</b><small>auxiliary transformers</small></div><div class="stat"><b>250 kVA</b><small>DG set</small></div></div>
+   <div class="chips"><span class="chip" style="background:var(--hv)">132 kV</span><span class="chip" style="background:var(--mv)">11 kV</span><span class="chip" style="background:var(--lv)">415 V</span></div>
+   <span class="go">Open DBC guide →</span></a>
+  <a class="card" href="bw/" style="--c:var(--lv)">
+   <div class="head"><h3>BW LIS</h3><span class="badge">Complete</span></div>
+   <p class="full">Bothalapalem–Wadapally · IE/J070/B/SLD/25-26 R3</p>
+   <div class="stats"><div class="stat"><b>2 × 4 MW</b><small>11 kV pump motors</small></div><div class="stat"><b>2 × 12 MVA</b><small>132/11 kV transformers</small></div>
+    <div class="stat"><b>2 × 500 kVA</b><small>auxiliary transformers</small></div><div class="stat"><b>250 kVA</b><small>DG set</small></div></div>
+   <div class="chips"><span class="chip" style="background:var(--hv)">132 kV</span><span class="chip" style="background:var(--mv)">11 kV</span><span class="chip" style="background:var(--lv)">415 V</span></div>
+   <span class="go">Open BW guide →</span></a>
+  <a class="card" href="veerlapalem-ii/" style="--c:var(--hv)">
+   <div class="head"><h3>Veerlapalem-II LIS</h3><span class="badge">Complete</span></div>
+   <p class="full">Drawing IE/J070/V/SLD/25-26 R3</p>
+   <div class="stats"><div class="stat"><b>3 × 400 kW</b><small>11 kV pump motors</small></div><div class="stat"><b>2 × 2.5 MVA</b><small>33/11 kV transformers</small></div>
+    <div class="stat"><b>2 × 250 kVA</b><small>auxiliary transformers</small></div><div class="stat"><b>160 kVA</b><small>DG set</small></div></div>
+   <div class="chips"><span class="chip" style="background:var(--hv)">33 kV</span><span class="chip" style="background:var(--mv)">11 kV</span><span class="chip" style="background:var(--lv)">415 V</span></div>
+   <span class="go">Open Veerlapalem-II guide →</span></a>
+ </div>
+</section>
+
+<section id="inside">
+ <h2>Inside every guide</h2>
+ <p class="sub">Written for someone seeing an SLD for the first time.</p>
+ <div class="feat">
+  <div class="f"><div class="ic">🔌</div><h4>Symbols, decoded</h4><p>Breakers, CTs, PTs and transformers explained with water-pipe comparisons.</p></div>
+  <div class="f"><div class="ic">⚡</div><h4>Current flow</h4><p>Clickable diagrams that show where power goes when breakers open and close.</p></div>
+  <div class="f"><div class="ic">🛡️</div><h4>Relays and trips</h4><p>What 50, 51, 87, 27 and the other relay numbers protect, and when they trip.</p></div>
+  <div class="f"><div class="ic">🔋</div><h4>Backup power</h4><p>How the DG set, AMF panel and station battery keep the pump house safe in a blackout.</p></div>
+ </div>
+ <p class="note"><b>Learning aid only.</b> Relay settings in the guides are worked examples, not approved settings. On site, always go by the approved drawings and relay setting charts.</p>
+</section>
+</main>
+<footer><div class="wrap">LIS Panel Guides · DBC, BW and Veerlapalem-II lift irrigation schemes</div></footer>
+</body></html>

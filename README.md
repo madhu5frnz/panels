@@ -12,4 +12,4 @@ Open `index.html` in any browser, or use the GitHub Pages link in the repository
 
 Relay settings shown in the guides are worked examples for learning, not approved settings.
 
-`build.sh` refreshes `dbc/`, `bw/` and `veerlapalem-ii/` from the working copies and adds the "All LIS guides" link to each.
+`build.sh` refreshes `dbc/`, `bw/` and `veerlapalem-ii/` from the working copies and adds the shared site bar to each.
