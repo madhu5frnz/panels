@@ -5,7 +5,7 @@ Interactive, beginner-level guides to the HT, LT and emergency panel single line
 | Scheme | Guide | Status |
 |---|---|---|
 | DBC LIS | [dbc/](dbc/) | Ready |
-| BW LIS (Bothalapalem–Wadapally) | [bw/](bw/) | LT, emergency and DC ready; HT page awaited |
+| BW LIS (Bothalapalem–Wadapally) | [bw/](bw/) | Ready |
 | Veerlapalem-II LIS | [veerlapalem-ii/](veerlapalem-ii/) | Ready |
 
 Open `index.html` in any browser, or use the GitHub Pages link in the repository's About box. Each guide is a single self-contained HTML file.
