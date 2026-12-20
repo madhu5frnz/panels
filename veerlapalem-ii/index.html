@@ -1116,5 +1116,106 @@ $('emback').addEventListener('click',()=>seq([
 drawEM();
 }
 </script>
+<!-- read-aloud:start -->
+<style>
+.ra-sec{display:inline-flex;align-items:center;gap:6px;font:500 14px/1 inherit;min-height:36px;padding:6px 12px;margin:0 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ra-sec:hover{border-color:var(--ink)}
+.ra-sec.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ra-fab{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;font:700 15px/1 inherit;min-height:48px;padding:12px 18px;border-radius:999px;border:0;background:#0e1726;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.ra-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0e1726;color:#e8edf5;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none}
+.ra-bar.show{display:block}
+.ra-row{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ra-bar button,.ra-bar select{font:600 15px/1 inherit;min-height:44px;min-width:44px;padding:8px 12px;border-radius:10px;border:1px solid #2c3d5c;background:#16233a;color:#fff;cursor:pointer}
+.ra-bar .ra-main{background:#f5b301;color:#0e1726;border-color:#f5b301;min-width:96px}
+.ra-now{flex:1 1 200px;min-width:0;font-size:14px;line-height:1.3}
+.ra-now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.ra-now span{color:#9fb0c6;font-size:12.5px}
+.ra-prog{height:3px;background:#22324d;border-radius:2px;margin:8px auto 0;max-width:1240px;overflow:hidden}.ra-prog i{display:block;height:100%;width:0;background:#f5b301;transition:width .3s}
+body.ra-open{padding-bottom:120px}
+.ra-cur{outline:3px solid #f5b301;outline-offset:-3px}
+@media print{.ra-sec,.ra-fab,.ra-bar{display:none!important}}
+</style>
+<button type="button" class="ra-fab" id="raFab" aria-label="Listen to the whole guide">🔊 Listen to this guide</button>
+<div class="ra-bar" id="raBar" role="region" aria-label="Read aloud player">
+ <div class="ra-row">
+  <button type="button" id="raPrev" aria-label="Previous section">⏮</button>
+  <button type="button" id="raPlay" class="ra-main" aria-label="Pause">❚❚ Pause</button>
+  <button type="button" id="raNext" aria-label="Next section">⏭</button>
+  <div class="ra-now" aria-live="polite"><b id="raTitle"></b><span id="raInfo"></span></div>
+  <select id="raRate" aria-label="Reading speed"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select>
+  <button type="button" id="raStop" aria-label="Stop and close">✕</button>
+ </div>
+ <div class="ra-prog"><i id="raBarFill"></i></div>
+</div>
+<script>
+(()=>{
+const S=window.speechSynthesis;const fab=document.getElementById('raFab');
+if(!S||!window.SpeechSynthesisUtterance){fab.remove();document.getElementById('raBar').remove();return}
+const $=i=>document.getElementById(i), bar=$('raBar');
+const secs=[...document.querySelectorAll('header.hero, section')].filter(s=>s.querySelector('h1,h2'));
+const titleOf=s=>(s.querySelector('h1,h2').textContent||'').trim();
+// Words a speech engine says badly, said the way an engineer would
+const say=t=>t
+ .replace(/(\d)\s*kVAR\b/g,'$1 kilo var').replace(/(\d)\s*kVA\b/g,'$1 K V A').replace(/(\d)\s*MVA\b/g,'$1 M V A')
+ .replace(/(\d)\s*kV\b/g,'$1 kilovolt').replace(/(\d)\s*kW\b/g,'$1 kilowatt').replace(/(\d)\s*MW\b/g,'$1 megawatt')
+ .replace(/(\d)\s*kA\b/g,'$1 kilo amps').replace(/(\d)\s*mA\b/g,'$1 milli amps').replace(/(\d)\s*A\b/g,'$1 amps').replace(/(\d)\s*V\b/g,'$1 volts')
+ .replace(/(\d)\s*Hz\b/g,'$1 hertz').replace(/(\d)\s*ms\b/g,'$1 milliseconds').replace(/sq\.?\s*mm/g,'square millimetre')
+ .replace(/(\d)\s*×\s*(\d)/g,'$1 by $2').replace(/×/g,' times ').replace(/→/g,' to ').replace(/≈/g,'about ').replace(/≠/g,' not equal to ')
+ .replace(/\bI\/C\b/g,'incomer').replace(/\bT\/F\b/g,'transformer').replace(/\bTF-/g,'transformer ').replace(/\bPT-(\d)/g,'P T $1')
+ .replace(/\bVCB\b/g,'V C B').replace(/\bACB\b/g,'A C B').replace(/\bMCCB\b/g,'M C C B').replace(/\bDG\b/g,'D G').replace(/\bLT\b/g,'L T').replace(/\bHT\b/g,'H T')
+ .replace(/\s+/g,' ').trim();
+function textOf(s){
+ const c=s.cloneNode(true);
+ c.querySelector('h1,h2')?.remove();
+ c.querySelectorAll('svg,script,style,button,nav,select,input,.ra-sec,.keyrow,.tabs,.btns,.simbar,[aria-hidden="true"]').forEach(e=>e.remove());
+ const box=document.createElement('div');box.style.cssText='position:absolute;left:-10000px;top:0;width:900px';box.setAttribute('aria-hidden','true');box.append(c);document.body.append(box);
+ const raw=box.innerText.replace(/\t+/g,', ');box.remove();
+ const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>/[.!?:;,]$/.test(x)?x:x+'.');
+ return say(lines.join(' '));
+}
+function chunks(t){ // short pieces: long utterances get cut off on some phones
+ const out=[];for(const sen of t.split(/(?<=[.!?])\s+/)){let s=sen.trim();if(!s||!/[a-z0-9]/i.test(s))continue;
+  while(s.length>220){let k=s.lastIndexOf(',',220);if(k<80)k=s.lastIndexOf(' ',220);out.push(s.slice(0,k+1));s=s.slice(k+1).trim()}
+  out.push(s)}return out}
+let voice=null;
+function pickVoice(){const v=S.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/India/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v[0]||null}
+pickVoice();S.onvoiceschanged=pickVoice;
+let si=0,ci=0,parts=[],playing=false,whole=true,gen=0;
+const rate=()=>+$('raRate').value;
+try{const r=localStorage.getItem('raRate');if(r)$('raRate').value=r}catch(e){}
+function mark(){document.querySelectorAll('.ra-cur').forEach(e=>e.classList.remove('ra-cur'));document.querySelectorAll('.ra-sec').forEach((b,i)=>{b.classList.toggle('on',playing&&+b.dataset.i===si);b.textContent=playing&&+b.dataset.i===si?'❚❚ Reading…':'🔊 Listen'})}
+function ui(){$('raTitle').textContent=titleOf(secs[si]);$('raInfo').textContent=`Section ${si+1} of ${secs.length}`+(whole?' · whole guide':' · this section only');
+ $('raPlay').textContent=playing?'❚❚ Pause':'▶ Play';$('raPlay').setAttribute('aria-label',playing?'Pause':'Play');
+ $('raBarFill').style.width=(parts.length?((si+ci/parts.length)/secs.length*100):0)+'%';mark()}
+function speak(){
+ const my=++gen;S.cancel();
+ if(ci>=parts.length){ if(whole&&si<secs.length-1){load(si+1);return speak()} playing=false;ui();return }
+ const u=new SpeechSynthesisUtterance(parts[ci]);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-IN';u.rate=rate();
+ u.onend=()=>{if(my!==gen||!playing)return;ci++;ui();speak()};
+ u.onerror=e=>{if(my!==gen||!playing||e.error==='interrupted'||e.error==='canceled')return;ci++;speak()};
+ setTimeout(()=>{if(my===gen)S.speak(u)},60);ui();
+}
+function load(i){si=i;ci=0;parts=chunks(say(titleOf(secs[i]))+'. '+textOf(secs[i]));
+ secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function open(i,w){whole=w;bar.classList.add('show');document.body.classList.add('ra-open');fab.style.display='none';load(i);playing=true;speak()}
+function pause(){playing=false;gen++;S.cancel();ui()}
+function resume(){playing=true;speak()}
+function stop(){pause();bar.classList.remove('show');document.body.classList.remove('ra-open');fab.style.display='';mark()}
+secs.forEach((s,i)=>{const h=s.querySelector('h1,h2'),b=document.createElement('button');b.type='button';b.className='ra-sec';b.dataset.i=i;b.textContent='🔊 Listen';b.setAttribute('aria-label','Listen to: '+titleOf(s));
+ h.insertAdjacentElement('afterend',b);
+ b.addEventListener('click',()=>{if(playing&&si===i){pause();return}open(i,true)})});
+fab.addEventListener('click',()=>open(0,true));
+$('raPlay').addEventListener('click',()=>playing?pause():resume());
+$('raPrev').addEventListener('click',()=>{const w=playing;load(ci>2||si===0?si:si-1);playing=true;if(!w)ui();speak()});
+$('raNext').addEventListener('click',()=>{if(si<secs.length-1){load(si+1);playing=true;speak()}});
+$('raStop').addEventListener('click',stop);
+$('raRate').addEventListener('change',()=>{try{localStorage.setItem('raRate',$('raRate').value)}catch(e){}if(playing)speak()});
+// Some browsers go silent after a while if never nudged; keep the queue alive
+setInterval(()=>{if(playing&&!S.speaking&&!S.pending)speak()},4000);
+addEventListener('pagehide',()=>S.cancel());
+})();
+</script>
+<!-- read-aloud:end -->
 </body>
 </html>
