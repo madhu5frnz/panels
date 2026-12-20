@@ -96,7 +96,7 @@ ol.plain li,ul.plain li{margin-bottom:.5em}
 footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.info dl{grid-template-columns:minmax(0,1fr)}.info dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}}
-@media(prefers-reduced-motion:no-preference){.fl{stroke-dasharray:9 7;animation:fl2 .9s linear infinite}.rev{animation-direction:reverse}.spin{animation:sp 1s linear infinite}@keyframes fl2{to{stroke-dashoffset:-16}}@keyframes sp{to{transform:rotate(360deg)}}}
+.fout{opacity:0}@media(prefers-reduced-motion:no-preference){.fl{stroke-dasharray:9 7;animation:fl2 .9s linear infinite}.ffl{stroke-dasharray:12 6;animation:fl2 .3s linear infinite}.pls{animation:pls 1s ease-in-out infinite}@keyframes pls{50%{opacity:.35}}.fout{animation:fo 1.6s ease-in forwards}@keyframes fo{0%,35%{opacity:.9}100%{opacity:0}}.rev{animation-direction:reverse}.spin{animation:sp 1s linear infinite}@keyframes fl2{to{stroke-dashoffset:-16}}@keyframes sp{to{transform:rotate(360deg)}}}
 input[type=range]{accent-color:var(--lv)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -899,8 +899,14 @@ function drawFlow(){
  <g stroke="currentColor" stroke-width="2"><line x1="504" y1="472" x2="536" y2="472"/><line x1="510" y1="479" x2="530" y2="479"/><line x1="504" y1="486" x2="536" y2="486"/></g><text x="520" y="506" text-anchor="middle" font-weight="700">battery 220 V</text>
  <rect x="600" y="470" width="80" height="26" rx="3" fill="var(--bg)" stroke="var(--dg)" stroke-width="2"/><text x="640" y="488" text-anchor="middle" font-weight="700">DCDB</text>
  <text x="780" y="250" text-anchor="end" font-size="11" fill="var(--dg)" transform="rotate(-90 780 250)">DC to trip coils of every breaker</text>`;
- if(sc==='fault'&&st>=1){s+=`<path d="M318,262 l14,10 -8,4 14,12" fill="none" stroke="var(--il)" stroke-width="3"/><text x="346" y="276" fill="var(--il)" font-weight="700">fault</text>`}
- if(sc==='fault'&&st>=2){s+=`<g stroke="var(--il)" stroke-width="3"><line x1="322" y1="236" x2="338" y2="252"/><line x1="338" y1="236" x2="322" y2="252"/></g><text x="346" y="250" fill="var(--il)" font-size="11">F4 MCB open</text>`}
+ if(sc==='fault'){
+  const FP=['M260,152 V230','M260,230 H330','M330,230 V270'], tripped=st>=2;
+  if(st===1)FP.forEach(d=>s+=`<path d="${d}" fill="none" stroke="#ef6c00" stroke-width="8" stroke-opacity=".9" class="ffl"/>`);
+  if(st===2)FP.forEach(d=>s+=`<path d="${d}" fill="none" stroke="#ef6c00" stroke-width="8" class="fout"/>`);
+  if(st>=1)s+=`<g class="${tripped?'':'pls'}"><path d="M322,262 l12,8 -7,3 12,10" fill="none" stroke="${tripped?'var(--off)':'var(--il)'}" stroke-width="3.5"/></g><text x="346" y="282" fill="${tripped?'var(--mute)':'var(--il)'}" font-weight="700">${tripped?'fault (isolated)':'fault'}</text>`;
+  s+=`<rect x="322" y="240" width="16" height="16" fill="${tripped?'var(--bg)':'currentColor'}" stroke="${tripped?'var(--il)':'currentColor'}" stroke-width="${tripped?3:1.5}"/><text x="316" y="253" text-anchor="end" font-size="11" font-weight="700" fill="${tripped?'var(--il)':'var(--mute)'}">${tripped?'F4 MCB TRIPPED':'F4 MCB'}</text>`;
+  if(st>=1)s+=tripped?`<g><rect x="150" y="470" width="330" height="26" rx="13" fill="#2e7d32"/><text x="315" y="488" text-anchor="middle" font-weight="700" fill="#fff">MCB tripped: no current into the fault</text></g>`:`<g class="pls"><rect x="150" y="470" width="330" height="26" rx="13" fill="#ef6c00"/><text x="315" y="488" text-anchor="middle" font-weight="700" fill="#111">FAULT current flowing (orange)</text></g>`;
+ }
  $('flsvg').innerHTML=s+'</g>';
  const S=SC[sc].steps[st];
  $('flinfo').innerHTML=`<p class="small mute" style="margin:0">${SC[sc].t} · step ${st+1} of ${SC[sc].steps.length}</p><h3>${S[0]}</h3><p>${S[1]}</p><ol class="plain small">${SC[sc].steps.map((x,i)=>`<li style="${i===st?'font-weight:700':'color:var(--mute)'}">${x[0]}</li>`).join('')}</ol>`;

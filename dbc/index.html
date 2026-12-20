@@ -116,10 +116,11 @@ select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 10px;b
 .log{font-size:14.5px;padding-left:1.4em;margin:12px 0 0;min-height:1.5em}.log li{margin-bottom:4px}
 .info.dg{border-color:var(--dg)}.labpanel{margin-top:14px}
 button:disabled{opacity:.45;cursor:default}
-@media(prefers-reduced-motion:no-preference){.fflow{stroke-dasharray:12 6;animation:fl .35s linear infinite}.spin{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.pulse{animation:pu 1s ease-in-out infinite}@keyframes pu{50%{opacity:.3}}}
+@media(prefers-reduced-motion:no-preference){.fflow{stroke-dasharray:12 6;animation:fl .35s linear infinite}.fout{animation:fo 1.6s ease-in forwards}@keyframes fo{0%,35%{opacity:.9}100%{opacity:0}}.spin{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.pulse{animation:pu 1s ease-in-out infinite}@keyframes pu{50%{opacity:.3}}}
 footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.info dl{grid-template-columns:minmax(0,1fr)}.info dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}}
+.fout{opacity:0}@media(prefers-reduced-motion:no-preference){.fout{opacity:.9}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -849,7 +850,10 @@ function drawSim(){
  o+=T(370,26,'EB grid 132 kV','end',700)+T(400,62,'PT-1','end')+T(680,62,'PT-2')+T(1060,190,'HT panel 11 kV bus','end',700)+T(136,296,'Aux TF-1')+T(356,296,'Aux TF-2')+T(40,388,'LT panel 415 V','start',700)+T(70,468,'EOPD','middle',400,12)+T(300,468,'SCADA, UPS','middle',400,12)+T(400,468,'PLC','middle',400,12)+T(660,532,'Emergency panel','start',700);
  [['Lighting',640],['EOT crane',720],['Drain pumps',800],['AC',880]].forEach(([l,x])=>o+=T(x,603,l,'middle',400,12));
  o+=T(620,640,'220 V DC battery: trip coils, relays, SCADA, PLC — always live','start',400,12);
- if(step.f){const [x,y]=step.f;o+=`<g class="pulse"><path d="M${x-4},${y-18}L${x+8},${y-2}L${x},${y-2}L${x+6},${y+16}L${x-8},${y-4}L${x},${y-4}Z" fill="#ffd400" stroke="#111" stroke-width="1"/></g>`}
+ const prevS=sStep>0?st.steps[sStep-1]:null, cleared=!step.fp&&Object.values(s).includes('t')&&(!!step.f||!!(prevS&&prevS.fp));
+ if(cleared&&prevS&&prevS.fp)for(const f of prevS.fp){const [n,ix]=f.split(':');const ok=ix?ix.split(',').map(Number):null;NODES[n].forEach(([d],j)=>{if(!ok||ok.includes(j))o+=`<path d="${d}" fill="none" stroke="var(--flt)" stroke-width="7" class="fout"/>`})}
+ if(step.f){const [x,y]=step.f;o+=`<g class="${cleared?'':'pulse'}"><path d="M${x-4},${y-18}L${x+8},${y-2}L${x},${y-2}L${x+6},${y+16}L${x-8},${y-4}L${x},${y-4}Z" fill="${cleared?'var(--off)':'#ffd400'}" stroke="#111" stroke-width="1"/></g>`}
+ if(step.f||cleared)o+=cleared?`<g><rect x="14" y="622" width="440" height="28" rx="14" fill="var(--ct)"/><text x="234" y="641" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Breaker tripped: no current flows into the fault now</text></g>`:`<g class="pulse"><rect x="14" y="622" width="440" height="28" rx="14" fill="var(--flt)"/><text x="234" y="641" text-anchor="middle" font-size="13" font-weight="700" fill="#111">FAULT: fault current flowing (orange), breaker still closed</text></g>`;
  if(step.r)for(const [x,y,t,k] of step.r){const w=t.length*6.6+16;o+=`<g><rect x="${x-w/2}" y="${y-13}" width="${w}" height="20" rx="10" fill="${k==='trip'?'var(--mv)':k==='ok'?'var(--ct)':'var(--ink)'}"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg)">${t}</text></g>`}
  $('simsvg').innerHTML=o;
  $('simno').textContent=`${st.n} · step ${sStep+1} of ${st.steps.length}`;
